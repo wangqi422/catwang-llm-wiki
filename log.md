@@ -1,4 +1,13 @@
 # 操作日志 | Operation Log
+## [2026-11-30 09:55] 周一 vault 自检 + AI 干货周报 Issue #15（W49 全流水线）
+
+- **Phase 0.1 weekly-audit（W49）**：扫 wiki/ 根目录 118 篇，按 5 项判活（used_by / surfaced_with / 入向链 / 14d mtime / active tag）→ 活跃 108 篇（91.5%，健康）/ 新标 REVIEW 10 篇 / 归档 0。10 篇均为 stub（karpathy、chunking、老王、芒格-穷查理宝典、塔勒布-反脆弱、卡尼曼-思考快与慢、数字生命卡兹克、llm wiki、2026-05-31-cref进阶、2026-05-31-s39海报风格选型），首标 REVIEW（frontmatter + 文件头软提示），未归档。报告 wiki/insights/weekly-audit-2026-W49.md。距上次审计 W27（07-06）中断 22 周后恢复。
+- **Phase 0.2 connection-surface（W49）**：知识层自 10-26 批量冻结后近 7 天无新增知识笔记；以审计新激活的 10 篇 stub 为扫描集合，交叉全库发现 4 条非显式连接（PRINCIPLE 1 / CONFLICT 1 / EVIDENCE 1 / PATTERN 1 ⭐⭐）：stub 三件套结构、芒格/塔勒布双命名重复簇、6 条失效 wikilink、入向链度量知名度而非价值。报告 wiki/insights/weekly-connections-2026-W49.md。关键发现已插入周报 MD「本周自我连接」小节。
+- **Phase 1 采集**：AI HOT news v1 `mode=all&window=7d` 3 页 300 条（11-24~11-30，实用类 117 条）+ aihot.news 首页热度榜 + 2 轮中英 WebSearch（deep-research skill / 支付宝 SkillPay）。⚠️ API 需 `--compressed`（406 Compression required）+ 浏览器 UA。
+- **Phase 2-3 产物**：MD `raw/daily-reports/AI_Practical_Weekly_Report_20261129.md`（10 条，三板块 4/3/3，主题「Agent 工艺下沉周」）；TOC H5 `docs/ai-daily/ai-weekly-card-20261129-toc.html`（Soft Editorial + TOC 侧边栏 + 粉色高亮，Issue #15）。已 grep 强制验证 `.back-archive-btn` class + `← 返回归档` 文案齐全，无废弃深色 FAB/archive-fab。
+- **Phase 4**：归档首页 DATA 顶部追加 weekly 条目 → git push（commit `10eb40d`）→ URL 强校验（首轮 404 → 跨日对照 11-30 H5/index 均 200 排除 Pages 故障 → gh run watch 46338060741 部署成功 → curl 200 size38565 + WebFetch 二次确认 title=Issue #15 / 11.23–11.29 / 10 卡 / 本周自我连接 / 返回归档）→ **企微推送受阻：企业微信授权窗口被关闭，hook 拦截，未改走其他通道，需用户重新授权后补推**。
+- **H5 在线地址**：https://wangqi422.github.io/catwang-llm-wiki/docs/ai-daily/ai-weekly-card-20261129-toc.html
+
 ## [2026-11-30 09:50] AIGC 每日速报 2026.11.30（第 114 期 · xiaoqi-ai-daily skill 全五阶段）
 
 - **第 114 期主线**：密码学防线告急、匿名身份被戳穿，AI 开始抢人类的键盘和工位 —— 21 位密码学泰斗成立独立审查组 CIRG 应对 AI 破密码传闻/Steve Weis 甩裸域名 cirg.org/Scott Aaronson 称即将宣布理论突破/Coinbase 降温称暂无实证(9.5/P0) + 马里兰大学等 AI 去匿名化：15136 份 ICML 匿名审稿 Claude Fable 5.2 猜对 55.4%/文字指纹/Reddit 命中 69%(9.3/P0) + 腾讯发布 AI 原生语音助手 Chatterfly「能动口绝不动手」/员工挑战一天不用键盘/本地存储(9.1/P0) + 阿里 Qwen-Audio-Jev 决策头一次前向直出判断/MMAU 79.23%/权重全开(8.9/P1) + 日本《AI 法》修正案：高性能 AI 服务商强制安全保障+事故报告+罚则/最高 1 亿日元/2027 提交(8.7/P1) + 上海 AI Lab 开源 π⁴ 四维视觉模型 0.5B 一次前向重建+跟踪/16 项几何评测第一(8.5/P1) + 优必选 Walker S3：2070 TOPS/8 小时作业/30 秒换电/国产化率 93%(8.3/P1) + 亚马逊拟卖自研 AI 芯片/年规模估算 500 亿/75 亿收 Decart 补软件(8.1/P2)；均分 8.8，三章节 3-3-2
