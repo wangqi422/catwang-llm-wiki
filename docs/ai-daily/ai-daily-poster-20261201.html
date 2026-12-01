@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>AIGC 日报 · 2026.12.01 · 海报</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2EEDF;--paper-2:#ECE6D2;--ink:#2A241B;--ink-soft:#5C5345;--ink-faint:rgba(42,36,27,0.35);--pink:#E1A4C2;--lemon:#D6DD63;--blush:#E8C9B6;--sage:#B7C7A8;--lilac:#C9BEDC;--card-bg:rgba(255,255,255,0.55);--border:rgba(42,36,27,0.14);--border-strong:rgba(42,36,27,0.3)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1440px;height:1920px;background:var(--paper);color:var(--ink);font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;font-weight:300;overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}
+
+.poster{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column}
+
+/* ── Header 区（对齐 H5 .header）── */
+.header{padding:72px 96px 0}
+.header-kicker{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:28px;color:var(--ink-soft);margin-bottom:18px;letter-spacing:0.01em}
+.header-row{display:flex;align-items:flex-start;justify-content:space-between}
+.header h1{font-family:"Cormorant Garamond","Noto Serif SC",serif;font-weight:500;font-size:110px;line-height:0.92;letter-spacing:-0.015em;color:var(--ink)}
+.header h1 em{font-style:italic;font-weight:400}
+.lead{font-family:"Noto Sans SC",sans-serif;font-size:26px;font-weight:400;line-height:1.55;color:var(--ink-soft);max-width:980px;margin-top:18px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.header-meta{display:flex;gap:20px;margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
+.header-meta span{font-family:"Work Sans",sans-serif;font-size:18px;font-weight:400;color:var(--ink-soft);letter-spacing:0.04em}
+.header-meta b{font-weight:500;color:var(--ink)}
+
+/* Swatches（对齐 H5 .swatches）*/
+.swatches{display:flex;gap:16px;padding-top:6px}
+.swatches i{width:36px;height:36px;border-radius:50%;display:block}
+
+/* ── Hero Highlight 区（对齐 H5 .section-highlight）── */
+.hero-highlight{background:var(--pink);margin:40px 0 0;padding:48px 96px}
+.hero-card{background:rgba(255,255,255,0.7);border-radius:28px;padding:40px 44px;display:flex;align-items:center;gap:36px}
+.hc-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:90px;line-height:0.85;color:var(--ink);flex-shrink:0}
+.hc-body{flex:1;display:flex;flex-direction:column;gap:16px}
+.hc-title{font-family:"Noto Sans SC",sans-serif;font-size:38px;font-weight:600;line-height:1.35;color:var(--ink)}
+.hc-title b{font-weight:700;color:var(--ink)}
+.hc-row{display:flex;align-items:center;gap:16px}
+.hc-tag{font-family:"Work Sans",sans-serif;font-size:16px;font-weight:400;letter-spacing:0.06em;color:var(--ink-soft);padding:6px 16px;border-radius:999px;background:var(--paper-2)}
+.hc-score{font-family:"Work Sans",sans-serif;font-size:16px;color:var(--ink-soft);letter-spacing:0.04em;margin-left:auto}
+
+/* ── Secondary Cards ── */
+.secondary-section{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:36px 96px 0}
+.sec-card{background:var(--card-bg);border-radius:28px;padding:28px 32px;display:flex;align-items:center;gap:22px}
+.sec-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:48px;line-height:1;color:var(--ink);flex-shrink:0;width:60px;text-align:center}
+.sec-title{font-family:"Noto Sans SC",sans-serif;font-size:24px;font-weight:600;line-height:1.45;color:var(--ink);flex:1}
+.sec-title b{font-weight:700}
+.sec-tag{font-family:"Work Sans",sans-serif;font-size:15px;color:var(--ink-soft);padding:5px 14px;border-radius:999px;background:var(--paper-2);flex-shrink:0;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── List ── */
+.list-section{padding:28px 96px 0;flex:1;display:flex;flex-direction:column}
+.list-header{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--ink-soft);margin-bottom:6px;letter-spacing:0.02em}
+.list-items{display:flex;flex-direction:column;flex:1}
+.list-item{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--border)}
+.list-item:last-child{border-bottom:none}
+.list-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--ink);width:40px;flex-shrink:0;opacity:0.45}
+.list-title{font-family:"Noto Sans SC",sans-serif;font-size:23px;font-weight:400;line-height:1.4;color:var(--ink);flex:1}
+.list-score{font-family:"Work Sans",sans-serif;font-size:18px;color:var(--ink-soft);letter-spacing:0.04em}
+
+/* ── Data Chips（对齐 H5 .data-strip）── */
+.data-strip{display:flex;gap:20px;padding:36px 96px 0}
+.chip{flex:1;border-radius:20px;padding:22px 20px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.chip:nth-child(1){background:var(--pink)}
+.chip:nth-child(2){background:var(--lemon)}
+.chip:nth-child(3){background:var(--blush)}
+.chip:nth-child(4){background:var(--sage)}
+.chip-label{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--ink);opacity:0.6}
+.chip-value{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:500;color:var(--ink)}
+
+/* ── 底部（对齐 H5 .edit-note + .footer）── */
+.bottom-section{padding:36px 96px 64px;margin-top:auto}
+.tagline{background:var(--paper-2);border-radius:20px;padding:28px 32px;margin-bottom:28px}
+.tagline p{font-family:"Cormorant Garamond","Noto Serif SC",serif;font-size:28px;font-weight:500;color:var(--ink);line-height:1.5;margin:0}
+.footer{display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid var(--border)}
+.footer-left{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--ink-soft)}
+.footer-right{font-family:"Work Sans",sans-serif;font-size:16px;color:var(--ink-faint)}
+</style>
+</head>
+<body>
+  <div class="poster">
+    <div class="header">
+      <div class="header-kicker">AI Daily Report · 2026.12.01 · 周二</div>
+      <div class="header-row">
+        <h1>AIGC <em>日报</em></h1>
+        <div class="swatches">
+          <i style="background:var(--pink)"></i>
+          <i style="background:var(--lemon)"></i>
+          <i style="background:var(--blush)"></i>
+          <i style="background:var(--sage)"></i>
+        </div>
+      </div>
+      <p class="lead">今天的 8 条，主线是AI 一边给自己踩刹车，一边把工具和入口往前推 —— 刹车线，Anthropic 把下一代预训练推迟六周、抛出五项立法原则…</p>
+      <div class="header-meta">
+        <span>精选 <b>8</b> 条</span>
+        <span>均分 <b>8.8</b></span>
+      </div>
+    </div>
+
+    <div class="hero-highlight">
+    <div class="hero-card">
+      <div class="hc-num">01</div>
+      <div class="hc-body">
+        <div class="hc-title"><b>Anthropic</b> 同日踩下两脚刹车：CEO Dario Amodei 发《We Must Pace the Frontier, Part 2》，把下一代前沿模型预训练至少推迟六周（原定 11 月→明年 1 月、不达安全标准继续拖）、百余名 RL/预训练/推理骨干转岗对齐安全、设 14 天 RSI 等待期，并提出强制风险评估、独立审计、员工级权限评估员、限制递归自我改进、能力门槛限速五项立法原则；同步官宣 Claude 找到针对后量子格密码 ML-KEM/ML-DSA 的渐近更快量子算法但强调无现实影响、21 位密码学家 CIRG 上线声明占位页；Altman 与 Brockman 随后发文《人类必须掌控未来》提议给超级智能设动态上限呼应，<b>Anthropic</b> 股价当日涨超 15%</div>
+        <div class="hc-row">
+          <span class="hc-tag">Dario Amodei 博客 / 腾讯新闻 / 同花顺 / 金融界 / Wired / IT之家</span>
+          <span class="hc-score">9.5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div class="secondary-section">
+<div class="sec-card">
+    <span class="sec-num">02</span>
+    <span class="sec-title">Cursor 被收购 108 天后正式更名 Grok Build，AI 编程窗口从零重写：SpaceX 将 SpaceXSI 与 Cursor 统一至 Grok Build 品牌，桌面端 Agents Window 摆脱 VS Code 内部架构、把耗时任务移到独立线程，响应速度提升 3 倍、整体速度 3–10 倍且内存更低，支持数百智能体并行；重写本身由一支工程师/PM/设计师小队用 Grok Build Projects 多智能体协作在数周内完成；Grok Build TUI 接入 <b>Anthropic</b>/Google/开源模型、可续接 Claude Code 与 Codex 会话；8 月 SpaceX 以 <b>600 亿美元</b>隐含估值收购 Anysphere，12 月 7 日起 @Cursor 需改 @Build</span>
+    <span class="sec-tag">Grok Build 官方 X / 凤凰网科技 / 新浪财经 / IT之家</span>
+  </div>
+<div class="sec-card">
+    <span class="sec-num">03</span>
+    <span class="sec-title">AWS 在 re:Invent 前夕推出 AI 原生办公三件套 Quick Docs / Quick Sheets / Quick Slides：把 Quick 从对话式助手升级为"工作操作系统"，以任务（而非文件）为单位，让员工与 AI 智能体在同一份文档中协作（可追踪修订与"代理光标"）；Quick Sheets 支持 500+ 函数与透视表、Rust 计算引擎核心由 AI 代理群"Swarmi"编写、可连 AWS 数据库自动更新；兼容导入导出 Word/Excel/PPT，Quick Docs 12 月预览、另两款 2027 年 1 月预览，商业版每用户每月约 3–40 美元；与惠普合作 2027 年在部分 AI PC 上云端+本地混合运行</span>
+    <span class="sec-tag">AWS / 界面新闻 / 东方财富 / 钛媒体</span>
+  </div>
+    </div>
+
+    <div class="list-section">
+      <div class="list-header">Also today</div>
+      <div class="list-items">
+<div class="list-item">
+    <span class="list-num">04</span>
+    <span class="list-title">阶跃星辰 12 月 1 日凌晨正式上线新一代旗舰基座模型 Step 5：Artificial Analysis 智能指数从上代预览版约 29 分升至 40 分（+11），智能体任务性能超越 Step 5 Preview，跑完整套评测平均输出 token 减少约 38%、每任务成本从 3.94 美元降到 2.53 美元；API 支持接入现有 agent harness；此前匿名模型 HungerG 登陆 OpenCode/Qoder 冲进周调用量前三，印奇认领其为 Step 5 早期测试版；定价维持每百万输入 7 元/输出 20 元、100 万上下文，1M 上下文，未开放权重</span>
+    <span class="list-score">8.9</span>
+  </div>
+<div class="list-item">
+    <span class="list-num">05</span>
+    <span class="list-title">英伟达宣布在以色列大规模扩建 AI 基础设施：联合 Crusoe、Highrise AI、Nebius、SDS AI 四家伙伴建设多个 AI 工厂，到 2030 年前分阶段部署超 20 万块 Blackwell 与 Rubin GPU、配套 Grace/Vera CPU 与高速网络；Crusoe 部署数万块 Rubin，Nebius 已签超 200 兆瓦电力，SDS AI 2027 年先部署 30240 块 Rubin 并逐步扩至 10 万块；媒体估算项目价值 200–300 亿美元。同日英伟达宣布扩大出口管制合规计划、新设首席合规官、要求非美 Neocloud 用 Fleet Intelligence 验证 GPU 身份与位置（已覆盖超 10 万块 GPU）</span>
+    <span class="list-score">8.7</span>
+  </div>
+<div class="list-item">
+    <span class="list-num">06</span>
+    <span class="list-title">Google 研究团队用 Gemini 4 Carbon 驱动的智能体系统，宣称证明困扰数学界 69 年的三维 Hadwiger 覆盖猜想：任意三维凸体可被 8 个更小的同位相似副本覆盖，达到 Hadwiger 1957 年猜想的紧上界（正方体需正好 8 个、每角一个）；核心思路来自"边界照明"方法，另一套智能体把思路在 Lean 4 中形式化，验证跨 34 个文件、13725 行代码、零未证明缺口；此前 3D 上界 1988 年为 34、2023 年 Prymak 降到 14，此次一步压到 8；论文 11 月 24 日上 arXiv、尚未同行评审，4 维及以上仍未解决</span>
+    <span class="list-score">8.5</span>
+  </div>
+<div class="list-item">
+    <span class="list-num">07</span>
+    <span class="list-title">字节跳动发布新一代音频创作模型 Seed Audio 1.5：首次引入视频参考，可按画面人物动作/场景/节奏自动匹配对白、音效与配乐；单次生成时长从约 2 分钟提升至最长 6 分钟、最多 6 个声音参考，支持时间戳精细控制语音/音乐/音效/环境声；可按人声/音乐/音效独立分轨、并再按角色或声源细分，方便接入专业混音流程；支持 30 个语种视频翻译配音、保留原音色/情绪/呼吸/笑声，纯人声分轨可用率超 96%；已接入即梦、剪映、LibTV、芒果灵创等，API 本周上线火山方舟</span>
+    <span class="list-score">8.3</span>
+  </div>
+<div class="list-item">
+    <span class="list-num">08</span>
+    <span class="list-title">阿里千问发布 Qwen-Audio-3.1-Live 全双工实时语音模型：采用双流交错架构，一路持续接收语音、一路同步生成回应，可边听边说、随时插话改需求而不打断；配套前后台 Harness 把实时对话放前台、复杂推理与工具调用交后台，同一会话最多 4 路任务并行、进度实时回灌对话；官方十项双工子测试综合 83.65，打断场景插话响应率 94.5%、话轮接管率 99.16%、附和时继续原话 96.94%、工具调用 F1 92.1；已上线千问 AI 平台并开放 API（Preview），提供 Responses / Client 两种接入模式，面向客服、车载、同传、数字人等场景</span>
+    <span class="list-score">8.1</span>
+  </div>
+      </div>
+    </div>
+
+    <div class="data-strip">
+<div class="chip"><span class="chip-label">精选</span><span class="chip-value">8 条</span></div>
+<div class="chip"><span class="chip-label">均分</span><span class="chip-value">8.8</span></div>
+<div class="chip"><span class="chip-label">日期</span><span class="chip-value">2026.12.01</span></div>
+<div class="chip"><span class="chip-label">周几</span><span class="chip-value">周二</span></div>
+    </div>
+
+    <div class="bottom-section">
+      <div class="tagline"><p>会造工具的手，第一次开始商量该不该踩刹车——而踩刹车的和踩油门的，是同一批人</p></div>
+      <div class="footer">
+        <span class="footer-left">小柒AI速递 · 每日上午推送</span>
+        <span class="footer-right">catwang-llm-wiki</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
