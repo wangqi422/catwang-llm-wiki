@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.02 &middot; 星期三 &middot; 第 116 期 &middot; 8 条速报</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Table · Attack · Orbit</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>♟️ 牌桌 · 攻防 · 上太空</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>AWS 甩出 Ergo</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>GPT-6.2 Cyber</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>Kyber Galaxy 上天</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Cipher · Range · Base</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>🔐 密码 · 靶场 · 家底</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">1.</span>格密码罗生门落幕</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">2.</span>AI 攻破最难靶场</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">3.</span>中国 AI 1.2 万亿</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Open Science · Tools</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🧬 开源科研 · 工具</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">1.</span>CellGemma 制药</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">2.</span>Clipstral 多模态</a>
+  </div>
+
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.02 &middot; Wed &middot; Issue 116</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>开源权重的牌桌换了美国玩家，AI 攻防从键盘一路打到太空</strong> —— <strong>牌桌线</strong>，AWS 甩出首个自研开放权重旗舰 Ergo（1.1T MoE）、OpenAI 推出网络安全专用模型 GPT-6.2 Cyber、英伟达把 72 颗 Rubin 的 Kyber Galaxy 送上太空；<strong>攻防线</strong>，Anthropic 格密码论文正式公布被 CIRG 与 Cloudflare 连夜定调"RSA 没破、别停迁移"，英国 AISI 则实测 GPT-6 Astra 攻破迄今最难网络靶场；<strong>底板线</strong>，工信部披露中国 AI 核心产业超 1.2 万亿、企业超 6600 家，CellGemma 与 Clipstral 把生物医药和多模态检索门槛再砍一刀。会造牌桌的手，正在重新定义谁有资格上桌</p>
+    <div class="header-meta">
+      <span class="meta-tag">♟️ 牌桌 · 攻防 · 上太空</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🔐 密码 · 靶场 · 家底</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🧬 开源科研 · 工具</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.02 &middot; 第 116 期</span>
+    </div>
+  </div>
+
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Table · Attack · Orbit</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">♟️ 牌桌 · 攻防 · 上太空 · 会造牌桌的手重新定了规矩</div>
+    <div class="section-sub">AWS 甩出 Ergo 插旗开源、OpenAI 出 Cyber 专用模型、英伟达把 72 颗 GPU 送上天 —— 模型、攻防、算力三线同日推进</div>
+
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">AWS 在 re:Invent 2026 发布首个自研开放权重旗舰 Amazon Ergo：MoE 1.1 万亿总参数 / 每 token 激活 550 亿、1M 上下文、权重免费可商用；Bedrock 跑自研 Trainium3 达 400+ tokens/s，配 Trainium3SR 的 Turbo 模式飙到 2200 tokens/s；7 项编程基准美国开源第一，Artificial Analysis 智能指数 38 分领先 Inkling 2 Small，+38375 热度登顶</span>
+        <span class="card-tag">♟️ 海外大厂 / 开源模型 / P0</span>
+      </div>
+      <div class="card-desc">
+        12 月 1 日，AWS 在 re:Invent 2026 发布首个自研开放权重模型 <strong>Amazon Ergo</strong>，主打编程与企业智能体。MoE 架构、总参数 <strong>1.1 万亿</strong>、每 token 仅激活 550 亿（约 5%），1M 上下文、最多 128K 输出。权重以 Amazon Ergo Open-Weights License 免费开放、可商用分发，三档精度 626GB/1.17TB/2.22TB，SGLang 与 vLLM 发布当日支持。在 Bedrock 上跑自研 Trainium3 达 <strong>400+ tokens/s</strong>、每百万输入/输出 1/3 美元；新发布的 Trainium3SR 把 prompt 读取交给 Trainium3、token 生成交给 SRAM 芯片，Turbo 模式飙到 <strong>2200 tokens/s</strong>。Amazon 称其在 7 项编程基准中位列美国开放权重模型第一；内部 AI SWE 完成率 65.4%，高于 Kimi K3.1 Pro（58.6%）但低于 Opus 5.5（85.3%），单任务 14.3 分钟 / 1.41 美元、比 Kimi 快 50% 且成本低 10%。Artificial Analysis 智能指数 38 分，领先 Inkling 2 Small（31）与 Muse Spark Open（25）。DeSantis 称基础设施从零到训练完成仅用 11 个月。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">总参数量</div><div class="data-value">1.1T</div></div>
+<div class="data-chip"><div class="data-label">Turbo 速度</div><div class="data-value">2200 t/s</div></div>
+<div class="data-chip"><div class="data-label">智能指数</div><div class="data-value">38 分</div></div>
+<div class="data-chip"><div class="data-label">今日热度</div><div class="data-value">+38375</div></div>
+      </div>
+    </div>
+
+
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">OpenAI 正式推出网络安全专用模型 GPT-6.2 Cyber：称具备"前所未有的网络安全能力"且 token 效率更高，可通过 API、Codex 与 Amazon Bedrock 提前体验；配最高 2500 万美元 AWS 额度与联合前沿部署工程团队，合作从模型接入延伸到企业实际安全场景</span>
+        <span class="card-tag">🛡️ 海外大厂 / AI 安全 / P0</span>
+      </div>
+      <div class="card-desc">
+        12 月 2 日，OpenAI 宣布正式推出新模型 <strong>GPT-6.2 Cyber</strong>，称其具备"前所未有的网络安全能力"，同时进一步提升 token 使用效率——以更少 token 消耗完成网络安全任务。符合条件的客户可通过 OpenAI API、Codex 与 Amazon Bedrock 提前体验；Bedrock 侧现有 Daybreak Red（GPT-6 Cyber）与 Daybreak Blue（GPT-6 Sol / Luna）。OpenAI 同步宣布扩大与 AWS 合作：为关键服务行业网络安全场景提供最高 <strong>2500 万美元</strong> AWS 服务抵扣额度，并组建联合前沿部署工程团队（Forward-Deployed Engineering）直接驻场客户。额度申请已开放，但具体性能评测、效率提升幅度、全面开放时间与定价均未公布——"前所未有"目前是营销措辞而非可验证结论。与今日 AISI 实测攻击能力飙升放在同一天看，专用防守模型的推出某种程度正是对"AI 攻防军备竞赛"的产业回应。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">AWS 额度</div><div class="data-value">2500 万$</div></div>
+<div class="data-chip"><div class="data-label">模型定位</div><div class="data-value">网络安全</div></div>
+<div class="data-chip"><div class="data-label">接入通道</div><div class="data-value">API/Codex</div></div>
+<div class="data-chip"><div class="data-label">Bedrock</div><div class="data-value">Daybreak</div></div>
+      </div>
+    </div>
+
+
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">英伟达在 GTC 华盛顿连发 15 项公告、与 SpaceX 联合发布轨道计算系统 Kyber Galaxy：72 颗 Rubin GPU + 36 颗 Vera CPU，体积重量压缩至地面版约三分之一（约半吨）、完全太阳能供电、2027 年发射，成为 Starmind（拟部署最多 100 万颗 AI 卫星）一部分；黄仁勋因国会闭门问询缺席</span>
+        <span class="card-tag">🚀 算力基建 / 太空计算 / P0</span>
+      </div>
+      <div class="card-desc">
+        12 月 1 日 GTC 华盛顿大会如期举行，但 CEO 黄仁勋因接受国会三个委员会闭门问询而缺席，英伟达一改惯例在演讲前集中发布 15 项进展，多引用业务负责人表态，被媒体解读为公司有意"与黄仁勋名字松绑"。最受关注的是与 SpaceX 联合设计的轨道计算系统 <strong>Kyber Galaxy</strong>：基于 Vera Rubin NVL72 重新设计，NVLink 连接 <strong>72 颗 Rubin GPU</strong> 与 36 颗 Vera CPU，在保持相同计算密度下把体积与重量都压缩到地面版约三分之一（整套约半吨），采用无线缆紧凑设计、抗辐射、液冷回路与可展开散热器，完全依靠太阳能供电，计划 <strong>2027 年发射</strong>，成为 SpaceX Starmind（拟部署最多 100 万颗 AI 数据中心卫星）的一部分。这是"正式发布"而非"计划"——11 月 27 日报道的是 FCC 批准 Starmind，今日给出正式命名、配置与时间表。同场重申 5000 亿美元美国本土生产计划、与 Cerebras 多年合作、富士康生产 DSX POD 模块化 AI 工厂。竞争对手谷歌 Project Suncatcher 已于 10 月发射搭载 TPU 的原型卫星。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">Rubin GPU</div><div class="data-value">72 颗</div></div>
+<div class="data-chip"><div class="data-label">整体重量</div><div class="data-value">约半吨</div></div>
+<div class="data-chip"><div class="data-label">体积比</div><div class="data-value">1/3</div></div>
+<div class="data-chip"><div class="data-label">发射时间</div><div class="data-value">2027 年</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. Cipher · Range · Base</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🔐 密码 · 靶场 · 家底 · 矛与盾被摆上同一张桌</div>
+    <div class="section-sub">格密码论文被定调"RSA 没破"、AISI 实测 AI 攻破最难靶场、工信部亮出 1.2 万亿家底 —— 同一天，攻与防都亮了底牌</div>
+
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">Anthropic 格密码四篇论文正式公布、CIRG 与 Cloudflare 连夜定调"现行加密仍安全"：渐近更快量子算法仅"天文尺度"下成立、与 RSA-2048 无关，NIST 标准固定 n=256 使攻击仍指数级；两家一致建议继续后量子迁移，+40258 热度居次席</span>
+        <span class="card-tag">🔐 密码学 / AI 安全 / P1</span>
+      </div>
+      <div class="card-desc">
+        北京时间 12 月 1 日，Anthropic 正式公布一组格密码理论论文（主论文标题自带"天文尺度"），称用 Claude 找到针对后量子标准 ML-KEM/ML-DSA 底层结构化模格的渐近更快量子算法，但明确说明对今天的安全系统无实际影响、与疯传的"RSA-2048 被破解"及加密货币无关。21 位密码学家组成的独立审查小组 <strong>CIRG</strong>（Dan Boneh、Matthew Green、Chris Peikert 等）评估：确为重要理论进展，但"远不足以危及 NIST 标准"，即便做 2 的 1000 次方次量子运算也远低于攻击最小参数集成本。<strong>Cloudflare</strong> 指出实现该算法需数十亿逻辑量子比特（当前仅数千量级），更关键的是 NIST 标准把参数 n 固定在 256、靠增大秩 k 提级，因此攻击复杂度依然是指数级——形式化代码显示恢复私钥需 n 至少为 2 的 29 次方（约 5.4 亿）。两家一致建议继续后量子迁移、采用混合架构与 crypto-agility；Cloudflare 称其网络 73% 人类流量已后量子加密。意外收获是论文反而构成"非结构化格后量子安全"的证据。这是 11 月 30 日 CIRG 成立连续剧的收束阶段：论文全文公开 + 集中定调，把一周的"破解论"谣言彻底定性为理论进展。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">审查密码学家</div><div class="data-value">21 位</div></div>
+<div class="data-chip"><div class="data-label">标准参数 n</div><div class="data-value">256</div></div>
+<div class="data-chip"><div class="data-label">所需量子比特</div><div class="data-value">数十亿</div></div>
+<div class="data-chip"><div class="data-label">今日热度</div><div class="data-value">+40258</div></div>
+      </div>
+    </div>
+
+
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">英国 AISI 实测 GPT-6 Astra 与 GPT-6.2 Astra 攻破迄今最难仿真网络靶场 Zero Energy：该靶场无预设攻击路径、与 NCSC 协商设计，GPT-6 系列全部完成运行均攻破，而 GPT-5.6 Sol 全部失败；同一天 OpenAI 推出防守模型，AI 攻防军备竞赛信号明显</span>
+        <span class="card-tag">⚔️ AI 安全 / 智能体 / P1</span>
+      </div>
+      <div class="card-desc">
+        英国 AI Security Institute（AISI）发布博客称，GPT-6 Astra 与 GPT-6.2 Astra 在其迄今最难的仿真网络靶场 <strong>Zero Energy</strong> 上，于所有完成的运行中成功攻破目标；该靶场不设预设攻击路径、与英国国家网络安全中心（NCSC）协商设计，而 <strong>GPT-5.6 Sol 在所有尝试中均告失败</strong>。博客详述了在无预设攻击路径环境下模型自主攻破加固网络的过程与成本数据，并明确列出测试局限。"无预设攻击路径"是难度核心——要求模型自己规划攻击链，更接近真实攻防；代际差异肉眼可见，说明网络安全能力在单个模型代际间出现跃迁式提升。与今日 OpenAI 推出 GPT-6.2 Cyber 防守模型放在同一天看，攻防成对出现。引用时必须带上 AISI 明确的"仿真环境"限定，不能直接外推到真实生产网络。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">最难靶场</div><div class="data-value">Zero Energy</div></div>
+<div class="data-chip"><div class="data-label">GPT-6 系列</div><div class="data-value">全部攻破</div></div>
+<div class="data-chip"><div class="data-label">GPT-5.6 Sol</div><div class="data-value">全部失败</div></div>
+<div class="data-chip"><div class="data-label">攻击路径</div><div class="data-value">无预设</div></div>
+      </div>
+    </div>
+
+
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">工信部在"人工智能+"产业生态大会披露：我国 AI 核心产业规模超 1.2 万亿元、企业数量超 6600 家；规上制造业 AI 应用普及率超 30%、人形机器人整机超 400 款、AI 终端上半年出货超 1 亿台；将前瞻布局类脑智能与世界模型，国家数据局已建 106 家数据集链主与"7+32"全国标注网络</span>
+        <span class="card-tag">🇨🇳 国产政策 / 产业数据 / P1</span>
+      </div>
+      <div class="card-desc">
+        在北京举行的"人工智能+"产业生态大会上，工信部披露："人工智能+制造"专项行动实施以来，我国人工智能核心产业规模已超过 <strong>1.2 万亿元</strong>、企业数量超过 <strong>6600 家</strong>。科技司司长魏巍表示，规上制造业企业 AI 技术应用普及率已超 30%、人形机器人整机产品超过 400 款、AI 手机与 AI 电脑等智能终端上半年出货量超 1 亿台；下一步将攻坚高端芯片与底层算法、前瞻布局类脑智能与世界模型、发挥国家人工智能基金引导作用。国家数据局副局长夏冰表示，已指导 <strong>106 家</strong>行业高质量数据集链主、140 家先行先试单位和"7+32"全国标注网络，推动数据供给与 AI 场景精准匹配。这是官方口径的产业"体检报告"——把过去分散的"AI 产业快速增长"叙事变成了可引用的量化基线，政策重心从"大模型竞赛"向"产业落地"倾斜。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">核心产业</div><div class="data-value">1.2 万亿</div></div>
+<div class="data-chip"><div class="data-label">企业数量</div><div class="data-value">6600+</div></div>
+<div class="data-chip"><div class="data-label">制造普及率</div><div class="data-value">30%+</div></div>
+<div class="data-chip"><div class="data-label">数据集链主</div><div class="data-value">106 家</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. Open Science · Tools</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">🧬 开源科研 · 工具 · "轻量 + 可部署"取代堆参数</div>
+    <div class="section-sub">CellGemma 把 AI 制药塞进一张工作站显卡、Clipstral 把图像视频文字塞进同一嵌入空间 —— 两个 Apache 2.0 把门槛再砍一刀</div>
+
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">谷歌 DeepMind 开源生物医学模型 CellGemma（Apache 2.0）：基于 Gemma 4 E4B、用超 5.64 亿细胞状态训练，体积仅为去年 270 亿参数模型的六分之一、单张工作站 GPU 可跑；为近 2 万基因配专用词元，甲状腺癌实验验证药物预处理可让耐药肿瘤对 CAR-T 疗法敏感</span>
+        <span class="card-tag">🧬 开源模型 / AI 制药 / P1</span>
+      </div>
+      <div class="card-desc">
+        12 月 1 日，谷歌 DeepMind 发布开源基础模型 <strong>CellGemma</strong>（Apache 2.0），用于预测人类细胞对不同治疗的反应。基于 Gemma 4 E4B 架构、用超 <strong>5.64 亿</strong>个细胞状态训练，体积仅为去年 270 亿参数模型的六分之一，可在单张工作站 GPU 上运行，捕捉的真实生物信号比群体平均多约 50%。模型为近 2 万个基因配置专用词元、把细胞表示为"细胞句子"，可预测小分子药物、细胞因子、CRISPR 基因扰动与真实患者治疗四类干预的细胞反应。与学术伙伴合作中做了超 <strong>100 万次</strong>虚拟模拟、从近 2 万基因与 1.5 万药物中筛选策略，并在甲状腺癌细胞实验验证：先用药让低表达 GPNMB 抗原的肿瘤提高表达，再配合 GPNMB 靶向 CAR-T 免疫疗法，成功清除了原本耐药的肿瘤细胞。模型已在 Hugging Face、Colab 与 AI Studio 开放。"小而准"取代"大而全"，实验闭环是说服力所在。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">训练细胞状态</div><div class="data-value">5.64 亿</div></div>
+<div class="data-chip"><div class="data-label">体积对比</div><div class="data-value">1/6</div></div>
+<div class="data-chip"><div class="data-label">虚拟模拟</div><div class="data-value">100 万+</div></div>
+<div class="data-chip"><div class="data-label">基因词元</div><div class="data-value">近 2 万</div></div>
+      </div>
+    </div>
+
+
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">Mistral 开源多模态嵌入模型 Clipstral（Apache 2.0，12.4 亿参数）：把图像、视频与多语言文本统一映射到 1024 维共享嵌入空间；37 项基准中图像检索 80.2% R@1、视频检索 64.0% R@1 为 40 亿参数内开源最佳，36 语言 R@1 达 59.7，单张 H100/H200 可跑</span>
+        <span class="card-tag">🧩 开源模型 / 多模态 / P1</span>
+      </div>
+      <div class="card-desc">
+        Mistral AI 发布开放权重多模态嵌入模型 <strong>Clipstral</strong>（别名 Mistral Multimodal Embed，Apache 2.0、12.4 亿参数）。它把图像、视频与多语言文本统一映射到 <strong>1024 维</strong>共享嵌入空间，由 4.09 亿视觉 Transformer、5000 万视频时空编码器与 7.83 亿文本编码器组成；图像视频按原生分辨率与宽高比处理（224–1036 像素性能稳定），配 13.1 万词条多语言分词器。在 37 项基准中，图像检索 <strong>80.2% R@1</strong>、视频检索 64.0% R@1，是 40 亿参数以内开源模型中最好的；XM3600 基准 36 语言 R@1 达 59.7，35 种非英语语言检索得分与英语相当。模型可在单张 H100/H200 上运行，官方用例含文搜视频/图像、零样本分类监控、数据集去重整理，适合 RAG 与多模态检索。对宣发团队而言，这是今日最贴近素材工作的一条——海量海报/视频/多语言素材可用它做"以文搜视频"复用、打标与去重，单卡可跑、数据不出门。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">参数量</div><div class="data-value">12.4 亿</div></div>
+<div class="data-chip"><div class="data-label">图像检索</div><div class="data-value">80.2% R@1</div></div>
+<div class="data-chip"><div class="data-label">视频检索</div><div class="data-value">64.0% R@1</div></div>
+<div class="data-chip"><div class="data-label">覆盖语言</div><div class="data-value">36 种</div></div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这 8 条，最值得咂摸的是「<strong>开源权重的牌桌换了美国玩家，AI 的矛与盾第一次同台亮相</strong>」。</p>
+    <p><strong>① 牌桌 · 攻防 · 上太空（#1–#3）</strong>。AWS 把模型、芯片、云一次打通甩出 Ergo，明摆着要在 DeepSeek、Kimi、Qwen 主导的开源市场插旗（#1）；OpenAI 同场甩出网络安全专用模型 GPT-6.2 Cyber、配 2500 万美元 AWS 额度（#2）；黄仁勋缺席的 GTC 上，英伟达把 72 颗 Rubin 的 Kyber Galaxy 送上了天（#3）——<strong>会造牌桌的手，正在重新定义谁有资格上桌</strong>。</p>
+    <p><strong>② 密码 · 靶场 · 家底（#4–#6）</strong>。Anthropic 格密码论文正式公布，CIRG 与 Cloudflare 连夜给"破解论"降温："RSA 没破、别停迁移"（#4）；同一天英国 AISI 实测 GPT-6 Astra 攻破迄今最难靶场，AI 攻防能力代际跃迁（#5）；工信部亮出中国 AI 家底——核心产业超 1.2 万亿、企业超 6600 家（#6）。<strong>矛与盾，被摆在同一张桌上</strong>。</p>
+    <p><strong>③ 开源科研 · 工具（#7–#8）</strong>。谷歌 CellGemma 把 AI 制药塞进一张工作站显卡、Mistral Clipstral 把图像视频文字塞进同一个嵌入空间（#7–#8）——"轻量+可部署"正取代单纯堆参数。</p>
+    <p>说到底：会造牌桌的手，正在重新定义谁有资格上桌；但真正的门槛，从来不是谁的模型更大，而是谁能把能力变成别人复用的流程。</p>
+    <p>一句话：<strong>开源牌桌换了美国玩家，AI 的矛与盾同台亮相</strong></p>
+    <p>今天最高分给到 <strong>#1 AWS Ergo（9.6 / P0）</strong>：模型、芯片、云一次性打通，是美国应对中国开源模型监管不确定性的第一张真牌，+38375 热度登顶不是偶然。</p>
+    <p>五条可执行线索：<strong>① 开源备选留一手</strong>——Ergo 与 Clipstral 均可本地部署、权重可商用，做素材生成可留作合规备选，但创意质量仍不及闭源旗舰；<strong>② 攻防议题有硬料</strong>——格密码"AI 辅助发现弱点≠破解加密"、AISI 靶场实测都是高热的辟谣型选题，引用务必带"仿真环境"限定；<strong>③ 素材检索先试 Clipstral</strong>——以文搜视频、多语言一致性检查、重复素材去重，单卡可跑数据不出门；<strong>④ 太空算力别当已落地</strong>——Kyber Galaxy 是 2027 发射计划，做科技向内容注意区分概念与能力；<strong>⑤ 后量子迁移别停</strong>——账号与支付体系关注 CIRG 声明节奏，不要制造"密码已破"的恐慌叙事。</p>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
