@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.04</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.04 &middot; 星期五 &middot; 第 118 期 &middot; 8 条速报</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Breakthrough · Relock · Trial</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>⚡️ 突围 · 换锁 · 审判</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>MiniMax M4</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>八巨头换锁</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>黄仁勋听证</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Chip · Capital · Vertical</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>🔧 芯片 · 资本 · 垂直</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">1.</span>Trainium4 10 倍</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">2.</span>Cognition 780 亿</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">3.</span>MedGemma 2</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Creative Speed</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🎨 创作工具的提速</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">1.</span>FastFrames 36ms</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">2.</span>FLUX 3.1 3 秒</a>
+  </div>
+
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.04 &middot; Fri &middot; Issue 118</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>算力被卡的地方长出了新路，AI 逼着全世界换锁，创作工具快到能实时交互</strong> —— <strong>突围线</strong>，MiniMax M4 用只有英伟达一半规格的昇腾 950DT 跑出 2.74 万亿参数模型、单芯 1589 token/s，AWS Trainium4 把自研芯片算力堆到前代 10 倍；<strong>换锁线</strong>最热，亚马逊、苹果、谷歌、OpenAI 等八巨头史上罕见联名支持 NIST 后量子密码标准、NSA 通令"立即"迁移、Cloudflare 把时间表提前到 2027，登顶今日热度榜（+45319）；<strong>审判线</strong>上黄仁勋走进参议院听证会被两党质询三小时、被指"向国会撒谎是重罪"；<strong>创作线</strong>则是纯利好，苹果 FastFrames 把视频生成压到每帧 36 毫秒、FLUX 3.1 把 1 百万像素出图压到 3 秒。说到底：上游被卡、密码要换、权力被审，但落到创作者手里的工具，正变得前所未有地快</p>
+    <div class="header-meta">
+      <span class="meta-tag">⚡️ 突围 · 换锁 · 审判</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🔧 芯片 · 资本 · 垂直</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🎨 创作提速</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.04 &middot; 第 118 期</span>
+    </div>
+  </div>
+
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Breakthrough · Relock · Trial</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">⚡️ 突围 · 换锁 · 审判 · 上游被卡、密码要换、权力被审</div>
+    <div class="section-sub">国产芯跑出 2.74 万亿参数、八巨头逼全世界换锁、黄仁勋走进参议院听证 —— 三条暗线同日收紧</div>
+
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">MiniMax 发布新一代旗舰 M4：2.74 万亿总参数、单 token 激活 660 亿、原生多模态 MoE、100 万 token 上下文，同步公开 78 页技术报告；首次用华为昇腾 950DT、阿里真武 M890 做推理——950DT 的 HBM 容量/带宽只有英伟达 GB300 一半、FP4 算力仅 13%，靠自研 MSA2 稀疏注意力 + MFlashKV（KV 缓存卸载到 SSD）跑出单芯 1589 token/s；30 项评测 27 项开源第一，Agent Arena Index 1194 分登顶开放模型榜首，权重待安全评测后开放</span>
+        <span class="card-tag">⚡️ 中国 AI / 国产算力 / P0</span>
+      </div>
+      <div class="card-desc">
+        12 月 3 日，MiniMax 发布旗舰 <strong>M4</strong> 并公开 78 页技术报告。这款开放权重原生多模态 MoE 模型总参数 <strong>2.74 万亿</strong>、单 token 激活 660 亿、支持 100 万 token 上下文。最大看点是国产算力适配：M4 首次在华为昇腾 950DT 与阿里真武 M890 上做推理优化——950DT 的 HBM 容量/带宽仅为 GB300 一半、FP4 算力仅 13%，M4 靠自研 <strong>MSA2</strong> 稀疏注意力（128 查询头共享 1 个 KV 头）+ <strong>MFlashKV</strong>（把 KV 缓存异步落盘 SSD）跑出单芯 <strong>1589 token/s</strong>，对标甚至超过跑在 GB300 上的更大参数外模型。官方称 30 项评测 27 项开源第一、编程 11 项拿 10 项第一，Agent Arena Index 以 1194 分登顶开放模型榜首。注意：只在推理阶段用国产芯、训练未在国产芯完成；"登顶"仅限开源榜，编程仍落后 Claude Fable 5.2 等闭源头部。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">总参数</div><div class="data-value">2.74 万亿</div></div>
+<div class="data-chip"><div class="data-label">单芯吞吐</div><div class="data-value">1589 tps</div></div>
+<div class="data-chip"><div class="data-label">开源第一</div><div class="data-value">27/30</div></div>
+<div class="data-chip"><div class="data-label">Agent Arena</div><div class="data-value">1194 分</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文八巨头罕见联合声明，支持 NIST 后量子密码标准并敦促"尽快加快迁移"；NSA/CISA/ONCD 三方同日声明称前沿 AI 已能解未解数学题、对现役密码构成影响，NSA 通令国家安全系统"立即"迁移应对 2027 采购强制要求；Cloudflare 把时间表从 2029 提前至 2027，今日热度榜第一（+45319）</span>
+        <span class="card-tag">🔐 行业事件 / 密码学 / P0</span>
+      </div>
+      <div class="card-desc">
+        12 月 2 日（美国时间），亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文八家公司发表联合声明，支持美国政府采用 NIST 后量子密码（PQC）标准并敦促各类组织"尽快加快迁移"。此前一天，NSA、CISA 与白宫 ONCD 三方联合声明称前沿 AI 模型已能解决此前未解的数学问题、对现役密码系统构成影响，NSA 单独通令国家安全系统所有者<strong>"立即"</strong>迁移，以应对 2027 年 CNSA 2.0 采购强制要求。导火索是 Anthropic 11-30 公开的格密码研究；CIRG 与 Cloudflare 均定调<strong>"纯理论、未破 RSA-2048、不足以威胁现行标准"</strong>，但 Cloudflare CEO 仍把全面后量子加密时间表从 2029 提前两年至 2027，德国 BSI、英国 NCSC 同步跟进。这是今日中文 AI 圈最热话题，aihot.news 热度榜第一（<strong>+45319</strong>），一度引发比特币跌至约 5.2 万美元。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">联名巨头</div><div class="data-value">8 家</div></div>
+<div class="data-chip"><div class="data-label">今日热度</div><div class="data-value">+45319</div></div>
+<div class="data-chip"><div class="data-label">CF 时间表</div><div class="data-value">2027</div></div>
+<div class="data-chip"><div class="data-label">NSA</div><div class="data-value">立即迁移</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">黄仁勋 12 月 3 日出席美国参议院银行委员会公开听证会、接受约三小时直播质询：开场陈述两次被主席打断，重申"相信英伟达没有把受限制芯片卖给据信会转移至中国的客户"、否认泄露机密、自称在董事会开会前已主动递交辞呈；沃伦指其"明显向国会撒谎——这是重罪"要移交司法部，加列戈痛斥"出卖国家"，特朗普场外发文力挺</span>
+        <span class="card-tag">🏛️ 海外 / 芯片地缘 / P0</span>
+      </div>
+      <div class="card-desc">
+        美东时间 12 月 3 日，英伟达 CEO 黄仁勋出席参议院银行委员会公开听证会，就芯片出口管制接受约<strong>三小时</strong>直播质询。他脱下标志性皮衣、身着正装宣誓，开场陈述超时被主席两次打断；重申相信英伟达没有把受限制芯片卖给据信会转移至中国的客户，否认与婚外情对象分享敏感机密，并首次披露自己在董事会开会前已递交辞呈、"是主动辞职并非被迫下台"。参议员沃伦指其<strong>"明显向国会撒谎——这是重罪"</strong>、扬言推动移交司法部；加列戈痛斥"你出卖了你的国家"，里基茨提议向董事会发传票；特朗普在场外发文力挺。英伟达已新设首席合规官、董事会设国家安全与出口管制监督委员会。这是"参议院公开听证"全新事件，与近几期英伟达连续剧（复职/暴跌/东南亚停运/Kyber Galaxy）区隔。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">质询时长</div><div class="data-value">3 小时</div></div>
+<div class="data-chip"><div class="data-label">沃伦指控</div><div class="data-value">重罪</div></div>
+<div class="data-chip"><div class="data-label">辞职说法</div><div class="data-value">主动</div></div>
+<div class="data-chip"><div class="data-label">合规官</div><div class="data-value">新设</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. Chip · Capital · Vertical</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🔧 芯片 · 资本 · 垂直 · 资本给"能交付的智能体"标价</div>
+    <div class="section-sub">AWS 自研芯片堆到 10 倍、Cognition 估值三个月涨 300 亿、MedGemma 2 走向可溯源 —— 落地成为主旋律</div>
+
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">AWS 在 re:Invent 2026 集中公布自研芯片进展：新一代 Trainium4 研发超预期，FP4 算力较 Trainium3 提升 10 倍、显存带宽 5 倍、容量与能效各翻倍，2027 下半年投产、台积电 2nm 世芯唯一设计伙伴；同时推出 SRAM 推理芯片 Trainium3SR，Prefill/Decode 分工让 Ergo 输出达 2200 token/s（近 5 倍），并追加 200 万颗英伟达 GPU 走双轨</span>
+        <span class="card-tag">🔧 海外大厂 / 算力芯片 / P0</span>
+      </div>
+      <div class="card-desc">
+        AWS 年度大会 re:Invent 2026 上，CEO 贾曼集中公布自研芯片进展：新一代 <strong>Trainium4</strong> 研发超预期——FP4 算力较 Trainium3 提升 <strong>10 倍</strong>、显存带宽 5 倍、容量与能效各翻倍，超节点服务器 2027 下半年投产，主芯片用台积电 2nm、世芯唯一物理设计伙伴、目标 2028 年全面放量。同期推出采用 SRAM 的推理加速系统 <strong>Trainium3SR</strong>：由 Trainium3 负责计算密集的预填充、SRAM 芯片专负责访存敏感的解码，在 Ergo 模型测试中实现每秒 <strong>2200 输出 token</strong>、接近单用 Trainium3 的 5 倍。AWS 还发布六款 Graviton5 实例、Nitro v7 网卡，并承诺未来两年额外部署 <strong>200 万颗</strong>英伟达 GPU，走自研芯片 + GPU 双轨。注意：与昨日 AWS Ergo 模型是两条线，今天说的是承载它的硬件层；"10 倍"是 FP4 口径、尚未交付。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">FP4 算力</div><div class="data-value">10 倍</div></div>
+<div class="data-chip"><div class="data-label">显存带宽</div><div class="data-value">5 倍</div></div>
+<div class="data-chip"><div class="data-label">Ergo 输出</div><div class="data-value">2200 tps</div></div>
+<div class="data-chip"><div class="data-label">GPU 追加</div><div class="data-value">200 万颗</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">AI 软件工程公司 Cognition（编码智能体 Devin 开发商）完成超 30 亿美元融资、估值达 780 亿美元，较 9 月上一轮 480 亿三个月涨 60%，Founders Fund 等领投；公司披露 Devin 日合并 PR 增 95%、年化收入从 9 亿升至 14 亿+、约 20% 会话涉及软件安全；新钱投向"AI 同事团队"Devin Bots 与软件安全，客户含英伟达、NASA、美国海军</span>
+        <span class="card-tag">💰 融资并购 / AI 编程 / P0</span>
+      </div>
+      <div class="card-desc">
+        12 月 3 日，Cognition（编码智能体 Devin 开发商）宣布完成超 <strong>30 亿美元</strong>融资、估值达 <strong>780 亿美元</strong>，较 9 月上一轮的 480 亿三个月涨 60%，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 与 Avenir 领投。公司在官方博客披露：自上一轮以来 Devin 每日合并的代码 PR 数增长 <strong>95%</strong>、年化收入从近 9 亿美元增至 14 亿美元以上、约 20% 会话涉及软件安全、Devin Security 扫描量两月增 5 倍。新资金聚焦两点：让智能体像"同事团队"一样长期负责某块软件（Devin Bots 已能把 Android 与 iOS 保持对齐、把 bug 报告变成已发布修复），以及加强软件漏洞发现与修复。客户包括英伟达、奔驰、高盛、花旗、NASA 与美国海军。这轮最硬的数字不是估值，而是收入验证——资本正从"技术叙事"转向"真实交付"。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">估值</div><div class="data-value">780 亿$</div></div>
+<div class="data-chip"><div class="data-label">融资额</div><div class="data-value">30 亿$</div></div>
+<div class="data-chip"><div class="data-label">年化收入</div><div class="data-value">14 亿$</div></div>
+<div class="data-chip"><div class="data-label">PR 日增</div><div class="data-value">95%</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">Google Research 发布基于 Gemma 4 的开源医疗模型 MedGemma 2，从上一代"问答"进化为可调用工具的临床智能体底座——能按 FHIR 查电子病历、写临床评分代码、引临床指南溯源，全程可离线；提供 26B MoE（激活 4B）与端侧 E4B 两档，官方称多项基准较同规模 Gemma 4 显著提升；系列 18 个月下载超 1000 万次，输出不可直接用于临床诊断</span>
+        <span class="card-tag">🏥 海外大厂 / 开源模型 / P1</span>
+      </div>
+      <div class="card-desc">
+        12 月 3 日，Google Research 发布基于 Gemma 4 的开源医疗模型 <strong>MedGemma 2</strong>，权重上线 Hugging Face、Ollama、llama.cpp 等渠道。相较上一代 MedGemma 1/1.5 的"问答"定位，它转向可调用工具的临床智能体底座：能按 FHIR 标准查询授权电子病历、生成计算临床评分的 Python 代码、检索临床指南并逐句标注引文来源，全程可完全离线运行。提供两档——<strong>26B MoE</strong>（每 token 激活约 4B，16 位版可在单张 80GB GPU 跑）与端侧 <strong>E4B</strong>（量化后 4-5GB 可跑手机/平板）。官方称较同规模 Gemma 4，MedAgentBench 相对准确率 +6%、AgentEHR F1 +31%、MedCalc-Bench 最高 +56%。系列发布 18 个月下载超 <strong>1000 万次</strong>、衍生 1000+ 模型，研究登上《自然·医学》。注意：这是换代升级而非首次发布；官方明确输出不可直接用于临床诊断、须在临床监督下使用。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">规格</div><div class="data-value">26B+E4B</div></div>
+<div class="data-chip"><div class="data-label">激活参数</div><div class="data-value">4B</div></div>
+<div class="data-chip"><div class="data-label">AgentEHR</div><div class="data-value">+31%</div></div>
+<div class="data-chip"><div class="data-label">累计下载</div><div class="data-value">1000 万+</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. Creative Speed</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">🎨 创作工具的提速 · 快到能交互、便宜到能铺量</div>
+    <div class="section-sub">视频生成压到每帧 36ms、出图压到 3 秒 —— 创作工具从"能用"迈向"好用"</div>
+
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">苹果机器学习研究团队发布 FastFrames 自回归视频扩散模型，把视频生成压进"交互级延迟"：发现 VAE 解码与 KV 缓存更新占端到端延迟一半以上，用轻量方案替换后——1.3B 的 FastFrames-S 在单张 B200 上每帧 36 毫秒（约 28 RPS）、画质与慢近 8 倍的 SOTA 持平；14B 版八卡 45 毫秒，支持相机/物理条件实时交互，权重代码已开源</span>
+        <span class="card-tag">🎬 论文研究 / AI 视频 / P1</span>
+      </div>
+      <div class="card-desc">
+        12 月 3 日，苹果机器学习研究团队发布 <strong>FastFrames</strong> 系列自回归视频扩散模型，目标是把视频生成压进交互级延迟。团队剖析现有 SOTA 推理流程后发现，长期被视为固定实现细节的 VAE 解码与 KV 缓存更新合计占掉端到端延迟<strong>一半以上</strong>；用轻量方案替换后——基于 ConvNeXt 的低分辨率像素解码器直接出像素、把解码延迟降至约百分之一，轻量 KV 修正网络替代额外 DiT 前向。1.3B 的 FastFrames-S 在单张 B200 上每帧 <strong>36 毫秒</strong>（约 28 RPS）、画质与慢近 8 倍的 SOTA 持平；14B 版在 8 卡 B200 节点上每帧 45 毫秒（22 RPS）、真实感更好。论文展示了相机条件与物理条件控制下的实时交互（用户转向即时反映到画面），延迟目标定在 50ms 内（对应感知流畅阈值）；权重与代码已在 Hugging Face/GitHub 开源，苹果暂无产品化计划。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">单帧延迟</div><div class="data-value">36 ms</div></div>
+<div class="data-chip"><div class="data-label">帧率</div><div class="data-value">28 RPS</div></div>
+<div class="data-chip"><div class="data-label">小版参数</div><div class="data-value">1.3B</div></div>
+<div class="data-chip"><div class="data-label">画质对标</div><div class="data-value">慢 8 倍 SOTA</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">Black Forest Labs 发布 FLUX 3.1 Image，官方称"世界最快的前沿图像模型"：1 百万像素约 3 秒生成、最高 1600 万像素不到 15 秒，第三方 Elo 较上代升 14 位、超 Nano Banana 2.1；新增遮罩局部编辑、十六进制精确改色、边界框定位与最多 10 张参考图跨图一致性，fast/quality 两档 0.015/0.030 美元每张，企业可授权权重微调</span>
+        <span class="card-tag">🎨 海外 / AI 生图 / P1</span>
+      </div>
+      <div class="card-desc">
+        12 月 3 日，Black Forest Labs 发布图像生成与编辑模型 <strong>FLUX 3.1 Image</strong>，官方称其为"世界最快的前沿图像模型"：100 万像素约 <strong>3 秒</strong>生成、最高 1600 万像素（4K）不到 15 秒，第三方 Elo 排名较 FLUX 3 Image 上升 14 位、得分超过 Nano Banana 2.1。新版主打生产级控制接口：可用遮罩涂选局部仅改掩码内像素、支持十六进制色值精确指定颜色、边界框标定物体位置（单次最多 32 个框）、最多上传 10 张参考图保持人物/商品跨图一致，面向商品目录批量出图、虚拟试穿与分镜修订。通过 Image Studio 与官方 API 提供，fast 档 1MP 每张 <strong>0.015 美元</strong>、quality 档 0.030 美元，输入图不计费；企业可授权权重在自有基础设施用自有数据微调。注意：官方未披露 P95/P99 与并发量，中文/复杂透视建议单独建测试集验收。
+      </div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">1MP 生成</div><div class="data-value">3 秒</div></div>
+<div class="data-chip"><div class="data-label">最高分辨率</div><div class="data-value">16MP</div></div>
+<div class="data-chip"><div class="data-label">Elo 提升</div><div class="data-value">+14 位</div></div>
+<div class="data-chip"><div class="data-label">fast 单价</div><div class="data-value">$0.015</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这 8 条，最值得咂摸的是「<strong>算力被卡的地方长出了新路，AI 逼着全世界换锁，创作工具快到能实时交互</strong>」。</p>
+    <p><strong>① 突围 · 换锁 · 审判（#1–#3）</strong>。MiniMax M4 用只有英伟达一半规格的昇腾 950DT 跑出 2.74 万亿参数、单芯 1589 token/s（#1）；八巨头史上罕见联名、NSA 喊"立即"迁移后量子密码，Cloudflare 把时间表提前到 2027（#2）；黄仁勋走进参议院听证会被质询三小时、被指"向国会撒谎是重罪"（#3）——<strong>上游被卡的地方在长新路，密码被 AI 逼着换代，芯片的权力则被搬上民意审判台</strong>。</p>
+    <p><strong>② 芯片 · 资本 · 垂直（#4–#6）</strong>。AWS Trainium4 把自研芯片算力堆到前代 10 倍、同时追加 200 万颗英伟达 GPU（#4）；Cognition 三个月估值涨 300 亿到 780 亿美元、押注"AI 同事团队"（#5）；谷歌 MedGemma 2 让开源医疗模型从问答进化到能调工具、会给出处（#6）——<strong>资本在给"能交付的智能体"标价，垂直模型在往可溯源、可落地的深水区走</strong>。</p>
+    <p><strong>③ 创作工具的提速（#7–#8）</strong>。苹果 FastFrames 把视频生成压到每帧 36ms、真正能实时互动（#7）；FLUX 3.1 把 1 百万像素出图压到 3 秒、靠遮罩与参考图做生产级可控（#8）——<strong>当生成快到能交互、便宜到能铺量，创作工具就从"能用"迈向"好用"</strong>。</p>
+    <p>说到底：上游在突围、世界在换锁、权力在被审——而落到创作者手里的工具，正变得前所未有地快。这是今天最实在的那一面。</p>
+    <p>一句话：<strong>国产芯跑出前沿模型，AI 逼着全世界换锁</strong></p>
+    <p>今天最高分给到 <strong>#1 MiniMax M4（9.5 / P0）</strong>：2.74 万亿参数 + 昇腾 950DT 跑出 1589 token/s + 30 项评测 27 项开源第一，把"算力受限下的系统级工程优化"做成了可复现的公开样本，也是今日与素材/概念验证工作最近的一条。</p>
+    <p>五条可执行线索：<strong>① 3D/视频概念验证先试 M4</strong>——内测 demo 已能零素材代码直出 3D 场景与短片，适合快速做分镜与互动概念，但"登顶"仅限开源榜、拟真度官方自认不足；<strong>② 互动视频盯上 FastFrames</strong>——36ms 级延迟让"边操作边生成"的互动预览开始可行，值得技术向同事收藏项目页做原型；<strong>③ 批量出图用 FLUX 3.1</strong>——遮罩 + 10 图一致性适合商品图/换装/分镜铺量，中文与复杂透视务必单独验收；<strong>④ 硬核信息做"可溯源"</strong>——参考 MedGemma 2 的范式，让 AI 先检索官方资料、逐条标来源再生成，降低参数/科普类内容出错率；<strong>⑤ 热点借势留完整口径</strong>——后量子"AI 逼世界换锁"、黄仁勋听证都是高热硬料，但涉及地缘与安全议题，引用带上"理论层面/未破 RSA-2048/各方说法"的完整限定，官方账号避免站队式表述。</p>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
