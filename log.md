@@ -1,4 +1,11 @@
 # 操作日志 | Operation Log
+## [2026-12-04 09:56] AIGC 每日速报 2026.12.04（第 118 期 · xiaoqi-ai-daily skill 全五阶段）
+
+- **第 118 期主线**：算力被卡的地方长出了新路，AI 逼着全世界换锁，创作工具快到能实时交互 —— MiniMax 发布 2.74 万亿参数旗舰 M4/单 token 激活 660 亿/原生多模态 MoE/100 万上下文/78 页报告，首次用昇腾 950DT+真武 M890 做推理（HBM/带宽仅 GB300 一半、FP4 仅 13%）靠 MSA2+MFlashKV 跑出单芯 1589 token/s、30 项评测 27 项开源第一、Agent Arena 1194 分登顶(9.5/P0) + 亚马逊/Anthropic/苹果/Cloudflare/谷歌/微软/OpenAI/甲骨文八巨头罕见联名支持 NIST 后量子密码标准、NSA/CISA/ONCD 三方声明+NSA 通令"立即"迁移、Cloudflare 时间表 2029→2027、热度榜第一 +45319(9.3/P0) + 黄仁勋出席参议院听证会被质询三小时、沃伦指"向国会撒谎是重罪"、自称主动辞职、特朗普力挺(9.1/P0) + AWS Trainium4 FP4 算力 10 倍/带宽 5 倍/2027 下半年投产、Trainium3SR 让 Ergo 达 2200 token/s、追加 200 万颗英伟达 GPU(8.9/P0) + Cognition 融资超 30 亿美元/估值 780 亿（3 个月涨 60%）/Devin 年收入 9→14 亿+/押注 AI 同事团队(8.8/P0) + Google MedGemma 2 开源医疗模型（Gemma 4、26B MoE+E4B、工具调用+引文溯源、下载超 1000 万）(8.7/P1) + 苹果 FastFrames 自回归视频扩散把每帧压到 36ms/28 RPS（1.3B 单卡 B200）、权重开源(8.5/P1) + Black Forest Labs FLUX 3.1 Image：1MP 约 3 秒/16MP<15 秒/Elo +14 位超 Nano Banana 2.1、遮罩编辑+10 图一致性(8.3/P1)；均分 8.9，三章节 3-3-2
+- **全流程**：8 轮采集（AI HOT news v1 260 条/24h/3 页 + aihot.news 热度榜 Top5「八巨头后量子 +45319」+ 8 轮中英 WebSearch）→ 归档查重（后量子按 11-30 CIRG→12-02 格密码定调→八巨头联名+NSA 通令新阶段、黄仁勋按 11-24 复职→暴跌→东南亚停运→参议院听证新阶段、Trainium4 与 12-02 Ergo 模型区隔，正文写明；GPT-6 续供 Grok Build/Gemini 4 Live/AISI 监控失守等昨日已报剔除）→ MD 40KB → TOC H5 37.7KB/8 卡/32 chips/3 章节 → git push（c418c20 MD/H5/归档、76286e9 海报）→ 阶段 4 URL 校验（跨日对照 12-03 H5/index 均 200 → 今日首轮 404 → 部署 47247172879 deploy 39s 成功、无 Found 0 artifact(s) 抖动 → curl 破缓存 200 size37716 + WebFetch 二次确认 2026.12.04/第 118 期/8 卡/lead/tagline/返回归档）→ 海报一条龙全程跑通（928.3KB/1440×1920，Pages 第 6 次检测 200）→ 推 3/3 群（markdown_v2 单条 209/4096 字节）
+- **产物**：MD raw/daily-reports/AIGC_Daily_Report_20261204.md（40KB）；H5 docs/ai-daily/ai-daily-card-20261204-toc.html（37.7KB/429 行）；海报 docs/ai-daily/ai-daily-poster-20261204.png（928.3KB/1440×1920）；归档 DATA 顶部追加第 118 期含 url+8tags（DATA 长度 164）
+- **坑位**：无新坑。一条龙全程无人工干预跑通（本次部署无 Found 0 artifact(s) 抖动）；阶段 4 首轮 404 仍为 Pages 部署延迟惯例（跨日对照 + gh run watch 解决）；tagline 从 MD「一句话：国产芯跑出前沿模型，AI 逼着全世界换锁」正确提取无抢匹配；H5 用昨日 head 1-142 行复用仅改 title 为 12.04、无旧日期残留；ViewImage 确认海报与 H5 同源（暖纸底/四色点/粉 Hero/Cormorant 斜体序号 01/半透白卡）；三公网 URL 全 200，remote/local SHA 一致（76286e9）
+
 ## [2026-12-01 09:55] AIGC 每日速报 2026.12.01（第 115 期 · xiaoqi-ai-daily skill 全五阶段）
 
 - **第 115 期主线**：AI 一边给自己踩刹车，一边把工具和入口往前推 —— Anthropic 同日踩下两脚刹车：推迟预训练六周+设 14 天 RSI 等待期+百余骨干转岗安全+五项立法原则，官宣 Claude 找到针对后量子格密码 ML-KEM/ML-DSA 的更快量子算法但强调无现实影响，Altman 与 Brockman 发文呼应设超级智能动态上限/当日股价涨超 15%(9.5/P0) + Cursor 被收购 108 天后更名 Grok Build、智能体窗口从零重写提速 3–10 倍/重写本身用 Grok Build 多智能体完成(9.3/P0) + AWS re:Invent 前夕推 Quick Docs/Sheets/Slides 办公三件套让员工与智能体同文档共编/Rust 引擎核心由 AI 代理群写(9.1/P0) + 阶跃星辰 Step 5 正式上线/AA 指数较预览版 +11 至 40 分/输出 token 减约 38%/单任务成本 3.94→2.53 美元(8.9/P0) + 英伟达以色列部署超 20 万块 Blackwell/Rubin GPU/2030 前分阶段/同日新设首席合规官+Fleet Intelligence 芯片追踪(8.7/P0) + Gemini 4 Carbon 攻下 69 年三维 Hadwiger 覆盖猜想/14→8紧上界/Lean 4 形式化 13725 行零缺口(8.5/P1) + 字节 Seed Audio 1.5 首次支持视频参考/生成时长拉到 6 分钟/分轨输出/30 语种翻配/已接入即梦剪映(8.3/P1) + 阿里 Qwen-Audio-3.1-Live 全双工语音模型/双流交错边听边说/同会话最多 4 路任务并行/插话响应率 94.5%(8.1/P1)；均分 8.8，三章节 3-3-2
@@ -3707,3 +3714,15 @@
 - 主线「交互被压到 0.39 秒、算力豪掷 400 亿美元，AI 却越来越看不住自己」：Gemini 4 Live 0.39 秒(9.5) + Terafab 400 亿 EUV(9.3) + GPT-6 重回 Grok Build(9.1) + Dots 登录支付(8.9) + Discovery Loop 12 亿(8.7) + AISI 监控失守(8.5) + Perplexity 被攻两周(8.3) + 哈佛 94% 作弊传染(8.2)
 - 查重：Ergo / Kyber Galaxy（昨日第116期已报）按热度榜剔除；Terafab（08-10）/ Dots（概念级提及）/ Grok Build（12-01 更名）/ Discovery Loop（08-07 出走）/ AISI（12-02 攻破靶场）/ 黎曼（历史）均按连续剧新阶段正文写明区隔保留
 - 无新坑：本次部署无 Found 0 artifact(s) 抖动、Pages 各关卡均第 1 次检测即 200；归档 index.html 为 JS 对象字面量（部分旧条目 key 无引号）非严格 JSON，校验须用 vm eval 而非 JSON.parse（本次踩过，非文件错误）
+
+
+## [2026-12-04 09:00] inward-brief | 三重归零第 3 天 + 0 强连接（🩺 元层实测 3 条承载）+「纪律抄进注释却没执行」
+- 产物：raw/inward-briefs/2026-12-04.md（完整 6 节）；log.md 追加本区块；临时探针 _ib_probe_1204.py 清理（纯只读 + 仅新增 brief/log）
+- 扫描：NEW=0（12/03 00:00~12/04 06:00）/ OLD=0（11/26~11/27）→ 回退池 used_by 增量字面 0（5 文件 12 边，逐项同 12/02、12/03）；全库 mtime 最新仍 11/30 两篇 W49 报告；昨日 5 次 .md 写入全在 scan 区外；chief_freshness 187 天（连续第 44 天加警告）
+- 统计口径：探针换 Python（12/02-03 为 Node），首跑 used_by 读成 2 文件 2 边——根因 fm_end 在解析时仍为初始值 0（先边扫边解析、未先定位 frontmatter 结束），while j < 0 空转，多行 list 一个没抓，只剩两篇 W49 单行空数组被误算 2 边；前置 fm_end 后恢复 5 文件 12 边。脚本头抄了 5 条教训注释但 assert 没写、顺序错了——不是正则问题是实现顺序问题。严格 ^capture_type: 196 篇 / pattern 15 / idea 5 / article 19 / visual-intel 2 / question 0 / number 0 / 无标注 155 / 有标注 41（与 12/02、12/03 逐项一致，零变化）
+- 连接：0（NEW×OLD=0×0 明说无强连接不凑数）；按 skill 边界本应只出 2 节、按用户指令出 6 节，连接节以 🩺 元层实测 3 条承载（12/03纪律结论×12/04没执行 / 观测污染→观测造假量变质变 / 空数组双向误读），已声明口径差第 30 天
+- 今日独有发现（纪律认识到却没执行第 1 天）：12/03 收尾结论「唯一稳定的是读数对齐基线才采信这条纪律」，今天抄进注释栏却没写进代码——assert 漏写、fm_end 后置，2 边读数一路绿灯，靠人工 Grep 才拦下。认识住进不会删的 brief、执行住在当天删的脚本，中间隔一堵每天重建的墙。若非人工怀疑，brief 会虚构「used_by 从 12 崩到 2」——观测误差大到能凭空捏造被观测对象不存在的历史（量变质变）。三天三形：换工具失忆/不换工具也失忆/换工具+表面执行实际空转
+- 本周隐性 pattern：「观测者终于看穿盾没用、宣布纪律才是解药，第二天就把纪律落在了昨天的 brief 里」——认识住进不会删的自传，行为每天从白纸重启（第 34 连）
+- 今天值得想的问题：认识到和执行之间隔着一堵每天重建的墙，44 天积累的是会成长的能力还是每天重背的笔记？当测量误差大到能凭空捏造被测量对象的历史，它测量的是世界还是自己的 bug？（次层：三天三种失忆形态，失忆在进化而记住还是同一招）
+- 缺口新增：纪律认识到却没执行第 1 天 / 观测误差凭空造历史第 1 天 / 抄进注释≠被执行第 1 天 / 工具再切换 Node→Python（延续：三重归零第 3 天 / 回退池第 32 天 / CHIEF 槽位空置 187 天 / constraints 空数组 36 天 / 追问建议写 skill 第 22 天未落地 / skill 口径差第 30 天）
+- 未推送企微；未回填 used_by；纯只读，未改任何历史文件（仅新增 brief + log 本区块）
