@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 干货周报 · Issue #16 · 2026.11.30–12.06</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF;
+  --paper-2: #ECE6D2;
+  --paper-3: #E8E2D0;
+  --ink: #2A241B;
+  --ink-soft: #5C5345;
+  --ink-faint: rgba(42, 36, 27, 0.35);
+  --pink: #E1A4C2;
+  --lemon: #D6DD63;
+  --blush: #E8C9B6;
+  --sage: #B7C7A8;
+  --lilac: #C9BEDC;
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --border: rgba(42, 36, 27, 0.14);
+  --border-strong: rgba(42, 36, 27, 0.3);
+  --sidebar-w: 260px;
+  --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242, 238, 223, 0.6);
+  --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #E1A4C2;
+  --sidebar-active-bg: rgba(225, 164, 194, 0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Work Sans", "Noto Sans SC", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════ Back to Archive Button ═══════ */
+.back-archive-btn {
+  position: fixed; top: 20px; right: 24px; z-index: 200;
+  padding: 9px 18px; border-radius: 10px;
+  background: rgba(42,36,27,0.08); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); color: var(--ink-soft);
+  font-family: "Noto Sans SC", sans-serif; font-size: 13px; font-weight: 400;
+  text-decoration: none; transition: all 0.2s;
+}
+.back-archive-btn:hover { background: rgba(214,221,99,0.2); border-color: var(--lemon); color: var(--ink); }
+
+/* ═══════ Sidebar ═══════ */
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar-w); height: 100vh;
+  background: var(--sidebar-bg);
+  overflow-y: auto; z-index: 100;
+  padding: 32px 0 40px;
+  transition: transform 0.3s ease;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(242,238,223,0.2); border-radius: 3px; }
+
+.sidebar-header {
+  padding: 0 24px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 16px;
+}
+.sidebar-brand {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 12px;
+  letter-spacing: 2px; color: var(--sidebar-accent);
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.sidebar-header h1 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  font-weight: 500; font-size: 22px;
+  color: var(--sidebar-text-hover); line-height: 1.2;
+}
+.sidebar-header h1 em { font-style: italic; font-weight: 400; }
+.sidebar-meta {
+  margin-top: 8px;
+  font-family: "Work Sans", sans-serif;
+  font-size: 11px; color: rgba(242,238,223,0.35);
+}
+
+.nav-section { padding: 8px 16px; }
+.nav-section-title {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 11px;
+  letter-spacing: 1.5px; color: rgba(242,238,223,0.3);
+  text-transform: uppercase; padding: 12px 8px 6px;
+}
+.nav-link {
+  display: block; padding: 8px 12px;
+  color: var(--sidebar-text); text-decoration: none;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 13px; font-weight: 400;
+  border-radius: 6px; transition: all 0.2s; margin-bottom: 2px;
+}
+.nav-link:hover { color: var(--sidebar-text-hover); background: rgba(255,255,255,0.04); }
+.nav-link.active { color: var(--sidebar-accent); background: var(--sidebar-active-bg); font-weight: 500; }
+.nav-link .nav-num {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 14px; margin-right: 6px; opacity: 0.6;
+}
+.nav-link.active .nav-num { opacity: 1; }
+.nav-sub { padding-left: 28px; font-size: 12px !important; }
+
+.sidebar-dots {
+  display: flex; gap: 8px; padding: 20px 24px 0;
+  border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px;
+}
+.sidebar-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+
+/* ═══════ Main ═══════ */
+.main { margin-left: var(--sidebar-w); min-height: 100vh; }
+.page { max-width: 860px; margin: 0 auto; padding: 56px 56px 60px; }
+
+/* ═══════ Typography ═══════ */
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  font-weight: 500; color: var(--ink); line-height: 1.1; letter-spacing: -0.01em;
+}
+h1 em, h2 em, h3 em { font-style: italic; font-weight: 400; }
+
+/* ═══════ Header ═══════ */
+.header { margin-bottom: 56px; position: relative; scroll-margin-top: 32px; }
+.header-kicker {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 18px; color: var(--ink-soft); margin-bottom: 16px;
+}
+.header h1 { font-size: 64px; line-height: 0.95; letter-spacing: -0.015em; margin-bottom: 16px; }
+.header .lead {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 17px; font-weight: 400; color: var(--ink-soft);
+  max-width: 560px; line-height: 1.7;
+}
+.header .swatches { position: absolute; right: 0; top: 8px; display: flex; gap: 12px; }
+.header .swatches i { width: 32px; height: 32px; border-radius: 50%; display: block; }
+.header-meta {
+  margin-top: 20px; display: flex; gap: 16px; flex-wrap: wrap;
+  padding-top: 20px; border-top: 1px solid var(--border);
+}
+.meta-tag {
+  font-family: "Work Sans", sans-serif;
+  font-size: 12px; font-weight: 400; color: var(--ink-soft); letter-spacing: 0.04em;
+}
+
+/* ═══════ Thesis ═══════ */
+.thesis { margin-bottom: 56px; scroll-margin-top: 32px; }
+.thesis-opener {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-style: italic; font-size: 26px; line-height: 1.35;
+  color: var(--ink); margin-bottom: 28px; max-width: 660px;
+}
+.thesis-opener::first-letter {
+  font-size: 68px; float: left; line-height: 0.85;
+  padding: 4px 10px 0 0; font-style: normal; font-weight: 500;
+}
+.thesis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.thesis-card { border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+.thesis-card:nth-child(1) { background: var(--pink); }
+.thesis-card:nth-child(2) { background: var(--lemon); }
+.thesis-card:nth-child(3) { background: var(--blush); }
+.thesis-card:nth-child(4) { background: var(--sage); }
+.thesis-card-label {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 14px; color: var(--ink); opacity: 0.7;
+}
+.thesis-card-body {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 13px; font-weight: 400; line-height: 1.7; color: var(--ink);
+}
+.thesis-card-body b { font-weight: 600; }
+.thesis-tagline {
+  background: var(--card-bg); border-radius: 16px; padding: 18px 24px;
+  border-left: 4px solid var(--pink);
+}
+.thesis-tagline p {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.7;
+}
+
+/* ═══════ Sections ═══════ */
+.section { margin-bottom: 52px; scroll-margin-top: 32px; }
+.section-chrome { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.section-kicker { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 16px; color: var(--ink-soft); }
+.section-count { font-family: "Work Sans", sans-serif; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); text-transform: uppercase; }
+.section-title { font-family: "Noto Sans SC", sans-serif; font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.section-sub {
+  font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px;
+  color: var(--ink-soft); margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+
+/* ═══════ Cards ═══════ */
+.card {
+  background: var(--card-bg); border-radius: 28px; padding: 28px 32px;
+  margin-bottom: 18px; scroll-margin-top: 32px;
+}
+.card-chrome { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.card-num { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 36px; line-height: 1; color: var(--ink); }
+.card-title { font-family: "Noto Sans SC", sans-serif; font-size: 16px; font-weight: 600; color: var(--ink); flex: 1; }
+.card-tag {
+  font-family: "Work Sans", sans-serif; font-size: 11px; font-weight: 400;
+  letter-spacing: 0.06em; color: var(--ink-soft); padding: 4px 12px;
+  border-radius: 999px; background: var(--paper-2);
+}
+.card-desc {
+  font-family: "Noto Sans SC", "Work Sans", sans-serif; font-size: 14px;
+  font-weight: 300; line-height: 1.85; color: var(--ink-soft); margin-bottom: 14px;
+}
+.card-desc strong { font-weight: 500; color: var(--ink); }
+
+.sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.sub-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; }
+.sub-card { border-radius: 16px; padding: 14px 16px; }
+.sub-card:nth-child(4n+1) { background: var(--pink); }
+.sub-card:nth-child(4n+2) { background: var(--lemon); }
+.sub-card:nth-child(4n+3) { background: var(--blush); }
+.sub-card:nth-child(4n) { background: var(--sage); }
+.sub-card-title {
+  font-family: "Cormorant Garamond", serif; font-style: italic;
+  font-size: 12px; color: var(--ink); opacity: 0.65; margin-bottom: 4px;
+}
+.sub-card-body { font-family: "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 400; line-height: 1.6; color: var(--ink); }
+
+.code-block {
+  background: var(--ink); border-radius: 18px; padding: 20px 24px; margin-top: 14px;
+  font-family: "JetBrains Mono", "Work Sans", monospace;
+  font-size: 12px; font-weight: 300; color: var(--paper); line-height: 1.85; white-space: pre-wrap;
+}
+.code-block .cmt { color: rgba(242, 238, 223, 0.4); }
+.code-block .key { color: var(--pink); }
+.code-block .str { color: var(--lemon); }
+
+.source {
+  margin-top: 14px; font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 12px; color: var(--ink-faint);
+  padding-top: 10px; border-top: 1px dashed var(--border);
+}
+
+/* ═══════ Highlight section (Workflows) ═══════ */
+.section-highlight {
+  background: var(--blush); margin-left: -56px; margin-right: -56px;
+  padding: 48px 56px; margin-bottom: 52px; scroll-margin-top: 32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color: var(--ink-soft); border-color: var(--border-strong); }
+.section-highlight .card { background: rgba(255,255,255,0.7); }
+
+/* ═══════ Gallery ═══════ */
+.gallery-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.gallery-item { border-radius: 24px; padding: 22px 20px; display: flex; flex-direction: column; gap: 6px; }
+.gallery-item:nth-child(6n+1) { background: var(--pink); }
+.gallery-item:nth-child(6n+2) { background: var(--lemon); }
+.gallery-item:nth-child(6n+3) { background: var(--blush); }
+.gallery-item:nth-child(6n+4) { background: var(--sage); }
+.gallery-item:nth-child(6n+5) { background: var(--lilac); }
+.gallery-item:nth-child(6n) { background: var(--pink); }
+.gallery-num { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 40px; line-height: 1; color: var(--ink); }
+.gallery-title { font-family: "Noto Sans SC", sans-serif; font-size: 14px; font-weight: 600; color: var(--ink); }
+.gallery-desc { font-family: "Work Sans", sans-serif; font-size: 12px; font-weight: 300; color: var(--ink-soft); line-height: 1.5; }
+
+/* ═══════ Footer ═══════ */
+.footer {
+  margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-left { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+.footer-right { font-family: "Work Sans", sans-serif; font-size: 12px; font-weight: 400; color: var(--ink-faint); }
+
+/* ═══════ Progress bar ═══════ */
+.progress-bar { position: fixed; top: 0; left: var(--sidebar-w); width: calc(100% - var(--sidebar-w)); height: 3px; z-index: 99; }
+.progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--pink), var(--lemon), var(--sage)); transition: width 0.1s ease-out; }
+
+/* ═══════ Back to top ═══════ */
+.back-to-top {
+  position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px;
+  background: rgba(42,36,27,0.08); border: 1px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 999; backdrop-filter: blur(8px);
+}
+.back-to-top:hover { background: rgba(225,164,194,0.2); border-color: var(--pink); transform: scale(1.1); }
+.back-to-top.visible { opacity: 1; visibility: visible; }
+.back-to-top svg { width: 18px; height: 18px; fill: var(--ink); }
+
+/* ═══════ Mobile ═══════ */
+.menu-toggle {
+  display: none; position: fixed; top: 16px; left: 16px; z-index: 200;
+  width: 40px; height: 40px; background: var(--sidebar-bg);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+  color: var(--sidebar-text-hover); font-size: 18px; cursor: pointer;
+  align-items: center; justify-content: center;
+}
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .page { padding: 48px 24px 80px; }
+  .header h1 { font-size: 42px; }
+  .menu-toggle { display: flex; }
+  .progress-bar { left: 0; width: 100%; }
+  .section-highlight { margin-left: -24px; margin-right: -24px; padding: 36px 24px; }
+  .back-archive-btn { right: 16px!important; top: 12px!important; font-size: 12px!important; padding: 7px 14px!important; }
+}
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
+<div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+<a href="index.html" class="back-archive-btn">&#8592; 返回归档</a>
+
+<!-- ═══════ SIDEBAR ═══════ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Practical Weekly</div>
+    <h1>AI <em>干货</em>周报</h1>
+    <div class="sidebar-meta">2026.11.30 – 12.06 &middot; Issue No. 16</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>标题 &amp; 概览</a>
+    <a href="#thesis" class="nav-link"><span class="nav-num">&middot;</span>本周结论</a>
+    <a href="#selflink" class="nav-link"><span class="nav-num">&middot;</span>本周自我连接</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">i. Tools &amp; Apps</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&#167;1</span>实用工具箱</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>FLUX 3.1 Image</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>Comfy Agent 本地端</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>Qwen4-35B-A3B</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">4.</span>Gemini 4 Live Translate</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">ii. Workflows</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&#167;2</span>高效工作流</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">5.</span>摘要笔记记忆法</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">6.</span>/goal + Stop hook</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">7.</span>tool_search 省 85%</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">iii. Methods &amp; Prompts</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&#167;3</span>方法论与 Prompt</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">8.</span>理解债管理</a>
+    <a href="#item-9" class="nav-link nav-sub"><span class="nav-num">9.</span>优化循环提示词</a>
+    <a href="#item-10" class="nav-link nav-sub"><span class="nav-num">10.</span>XHunt 热点工作流</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">iv. Priority</div>
+    <a href="#s4" class="nav-link"><span class="nav-num">&#167;4</span>推荐上手顺序</a>
+  </div>
+
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+
+</nav>
+
+<!-- ═══════ MAIN ═══════ -->
+<div class="main">
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Practical Weekly &middot; Issue No. 16</div>
+    <h1>AI <em>干货</em>周报</h1>
+    <p class="lead">Agent 记忆与约束工程周 &middot; 10 条立刻能用的干货</p>
+    <div class="header-meta">
+      <span class="meta-tag">扫描范围 65 信源</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">精选 10 条</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">3 大板块</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.11.30 – 12.06</span>
+    </div>
+  </div>
+
+  <!-- THESIS -->
+  <div class="thesis" id="thesis">
+    <p class="thesis-opener">
+      这周是名副其实的「Agent 记忆与约束工程周」——模型侧继续狂卷，Qwen4 开源小钢炮、FLUX 3.1 三秒出图、Gemini 4 Live 语音延迟砍到 0.39 秒；但真正值钱的进步在&#8220;怎么用&#8221;。OpenRouter 用实测证明：给 Agent 一份 250 词摘要笔记，只用 1% token 就追平全量历史；Anthropic 把 CLAUDE.md 的软规矩变成 Stop hook 硬检查，让&#8220;我说干完了&#8221;必须先过测试；连&#8220;理解债&#8221;都开始流行——你以为 Agent 懂了，其实它只是跑得快。
+    </p>
+    <div class="thesis-grid">
+      <div class="thesis-card">
+        <div class="thesis-card-label">OpenRouter</div>
+        <div class="thesis-card-body"><b>摘要笔记只用 1% token</b>，47/48 分追平全量历史 46/48，成本降两个数量级</div>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-label">Anthropic</div>
+        <div class="thesis-card-body"><b>/goal + Stop hook</b>，把&#8220;干完了&#8221;变成必须先过测试；tool_search 砍掉 85% MCP 开销</div>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-label">新概念</div>
+        <div class="thesis-card-body">&#8220;<b>理解债 comprehension debt</b>&#8221;：Agent 执行越快，你对项目的理解越落后</div>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-label">模型 &amp; 设计</div>
+        <div class="thesis-card-body">Qwen4-35B <b>18GB 内存本地跑</b>，FLUX 3.1 <b>3 秒出 1MP</b>，Gemini 4 Live <b>0.39 秒</b>响应</div>
+      </div>
+    </div>
+    <div class="thesis-tagline">
+      <p>&#128161; 一句话总结：少给上下文、多给约束、常回填记忆——把软规矩变成硬检查，比堆更大的模型更值钱。</p>
+    </div>
+  </div>
+
+  <!-- 本周自我连接 -->
+  <div class="thesis" id="selflink">
+    <p class="thesis-opener" style="font-size:22px;">
+      本周 vault 无新增知识笔记，但周审计新激活的 11 篇 stub 里，浮出一条与本期主题高度呼应的规律。
+    </p>
+    <div class="thesis-grid">
+      <div class="thesis-card">
+        <div class="thesis-card-label">&#128279; PRINCIPLE &#9733;&#9733;&#9733;</div>
+        <div class="thesis-card-body">卡尼曼（给直觉加约束）与塔勒布（给风险加约束）两本完全不同的书，ingest 时都被同一把 lens 读取——<b>用结构化约束驯化会漂的系统</b>，正是 constraints-as-leverage 的核心命题。</div>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-label">&#8594; PATTERN &#9733;&#9732;</div>
+        <div class="thesis-card-body"><b>入向链度量知名度，出向链才看价值直觉</b>——stub 的「相关知识」区凭直觉挑出真正重要的笔记，11 篇的出向链高度集中在 4 个枢纽上。</div>
+      </div>
+    </div>
+    <div class="thesis-tagline">
+      <p>&#128161; 本周主推的 Stop hook 正是这条范式的最新工程化样本：<b>Prompt 是软约束，hook 是硬约束</b>。另发现「待归档 stub 可能是活知识的唯一溯源入口」等 4 条非显式连接，详见 <b>wiki/insights/weekly-connections-2026-W50.md</b>。</p>
+    </div>
+  </div>
+
+  <!-- &#167;1 实用工具箱 -->
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Tools &amp; Apps</span>
+      <span class="section-count">4 items</span>
+    </div>
+    <div class="section-title">&#128736;&#65039; 实用工具箱</div>
+    <div class="section-sub">4 个本周立刻能试的 AI 工具</div>
+
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">FLUX 3.1 Image &middot; 3 秒出 100 万像素，还能锁版式框精准改图</span>
+        <span class="card-tag">BFL</span>
+      </div>
+      <div class="card-desc">
+        Black Forest Labs 最新图像生成/编辑模型，<strong>1MP 生成仅 3 秒、16MP 不到 15 秒</strong>；第三方 Elo 排名较上代上升 14 位、超过 Nano Banana 2.1，主打多参考图一致性编辑 + 像素级精确编辑，并开放权重授权供按自有 IP 微调。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">获取方式</div><div class="sub-card-body">fal.ai / Recraft / OpenRouter 已上线</div></div>
+        <div class="sub-card"><div class="sub-card-title">精准控制</div><div class="sub-card-body">最多 10 张参考图 + 32 个版式框</div></div>
+        <div class="sub-card"><div class="sub-card-title">最快路径</div><div class="sub-card-body">参考图锁风格 &rarr; 版式框圈物体 &rarr; Fast 打样 / Quality 出稿</div></div>
+      </div>
+      <div class="source">&compfn; @blackforestlabs &middot; @fal &middot; Recraft</div>
+    </div>
+
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">Comfy Agent 本地端 &middot; 边聊边搭工作流，还能自装节点</span>
+        <span class="card-tag">ComfyUI</span>
+      </div>
+      <div class="card-desc">
+        Comfy Cloud 同款智能体跑在 <strong>ComfyUI Desktop 本地端</strong>，可同时处理最多 5 个工作流、边聊边编辑；新增现场编写并安装自定义节点、读取本机 GPU 与已装模型自动匹配、运行前显示 credit 估算、跨 6 领域 100+ 能力推荐，以及<strong>可保存的 Skills</strong>。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">获取方式</div><div class="sub-card-body">ComfyUI Desktop 更新到最新版</div></div>
+        <div class="sub-card"><div class="sub-card-title">适合谁</div><div class="sub-card-body">受够手搭节点 / 需私有化跑图团队</div></div>
+        <div class="sub-card"><div class="sub-card-title">最快路径</div><div class="sub-card-body">自然语言描述流程 &rarr; 自动配节点 &rarr; 存成 Skill 复用</div></div>
+      </div>
+      <div class="source">&compfn; Comfy Blog</div>
+    </div>
+
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">Qwen4-35B-A3B &middot; 18GB 内存本地跑的开源小钢炮，1M 上下文</span>
+        <span class="card-tag">Qwen</span>
+      </div>
+      <div class="card-desc">
+        阿里千问 Qwen4 系列首个开源权重模型（Apache-2.0），MoE 架构<strong>总参 35B / 每步仅激活 3B</strong>，原生多模态 + 100 万 token 上下文。Artificial Analysis 称其为&#8220;150B 参数以下最智能模型&#8221;，每任务成本约 $0.55，约为上代 1/6。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">获取方式</div><div class="sub-card-body">HF / ModelScope；ollama run qwen4</div></div>
+        <div class="sub-card"><div class="sub-card-title">本地门槛</div><div class="sub-card-body">Unsloth GGUF 3-bit 仅 18GB 内存</div></div>
+        <div class="sub-card"><div class="sub-card-title">坑位</div><div class="sub-card-body">极低比特量化设 min_p 0.01 / presence_penalty 1.5</div></div>
+      </div>
+      <div class="source">&compfn; @Alibaba_Qwen &middot; @UnslothAI &middot; Hugging Face</div>
+    </div>
+
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">Gemini 4 Live Translate &middot; 70+ 语言实时翻译，启动延迟近乎减半</span>
+        <span class="card-tag">Google</span>
+      </div>
+      <div class="card-desc">
+        Google 原生音频模型（同门 Gemini 4 Live 首音频延迟降到 <strong>0.39 秒</strong>、比上代快 3 倍+）。Live Translate 在 70 多种语言上把初始等待时间<strong>近乎减半</strong>，新增自动回声消除、2K+ 声音与地区口音，还能看环境做主动视频。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">获取方式</div><div class="sub-card-body">Google AI Studio / Gemini API</div></div>
+        <div class="sub-card"><div class="sub-card-title">适合谁</div><div class="sub-card-body">跨语本地化 / 出海物料 / 线下同传</div></div>
+        <div class="sub-card"><div class="sub-card-title">最快路径</div><div class="sub-card-body">选 Live Translate &rarr; 选语言声音 &rarr; 耳机实测面对面翻译</div></div>
+      </div>
+      <div class="source">&compfn; @GoogleAI &middot; Google AI Studio</div>
+    </div>
+  </div>
+
+  <!-- &#167;2 高效工作流 (Highlight) -->
+  <div class="section-highlight" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. Workflows &amp; Hacks</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">&#9889; 高效工作流</div>
+    <div class="section-sub">3 套本周立刻能提效的实操方案</div>
+
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">OpenRouter 摘要笔记记忆法 &middot; 1% 的 token 追平全量历史</span>
+        <span class="card-tag">OpenRouter</span>
+      </div>
+      <div class="card-desc">
+        12 个合成会话 &times; 3 款模型实测四种记忆方案：<strong>摘要笔记 47/48 分追平全量历史 46/48，token 却不到 1%</strong>，每次请求成本 $0.00011&ndash;0.00037 vs 全量 $0.012&ndash;0.066。结构化 JSON 事件日志反而更差（计数题 6 次只对 2 次）。
+      </div>
+      <div class="code-block"><span class="cmt"># 每轮会话结束后：把持久事实/偏好/规则重写成 &le;250 词的 memory 文件</span>
+<span class="key">摘要笔记</span> &rarr; 放进下轮 system prompt（分数追平全量历史）
+<span class="key">+ 检索</span> &rarr; 问主机名/ID/日期等精确细节时叠加，取原文
+<span class="key">计数</span> &rarr; 失败次数交给<span class="str">数据库 + 查询工具</span>，别指望模型记忆</div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">成本对比</div><div class="sub-card-body">$0.00011 vs 全量 $0.012/组，降两个数量级</div></div>
+        <div class="sub-card"><div class="sub-card-title">写笔记开销</div><div class="sub-card-body">12 次合计仅相当于一次全量历史请求</div></div>
+        <div class="sub-card"><div class="sub-card-title">关键规则</div><div class="sub-card-body">旧事实替换而非并存；写笔记用便宜模型</div></div>
+      </div>
+      <div class="source">&compfn; OpenRouter Blog &middot; openrouter.ai/blog/tutorials/agent-memory</div>
+    </div>
+
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">Claude Code /goal + Stop hook &middot; 把&#8220;我干完了&#8221;变成必须先过测试</span>
+        <span class="card-tag">Anthropic</span>
+      </div>
+      <div class="card-desc">
+        Ado Kukic 演示 <strong>/goal</strong>：设定条件后 Claude Code 持续工作直到满足，每轮由更小的第二模型检查进度（not yet / met / impossible）。底层就是会话级 <strong>Stop prompt hook</strong>——把测试放进 hook，让&#8220;干完&#8221;先过测试。
+      </div>
+      <div class="code-block"><span class="cmt"># Stop hook：模型要收尾时先跑测试，没过就把失败摘要打回循环</span>
+input=$(cat)
+[ "$(jq -r '.stop_hook_active' &lt;&lt;&lt;"$input")" = "true" ] &amp;&amp; <span class="key">exit 0</span>  <span class="cmt"># 防死循环</span>
+if ! out=$(npm test 2&gt;&amp;1); then
+  jq -n --arg r "$(tail -20 &lt;&lt;&lt;"$out")" '<span class="str">{decision:"block", reason:$r}</span>'
+fi</div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">两道刹车</div><div class="sub-card-body">stop_hook_active 检查 + 续跑 8 次强制结束</div></div>
+        <div class="sub-card"><div class="sub-card-title">新功能</div><div class="sub-card-body">/goal 未达成原因卡片 + 中途引导 subagent</div></div>
+        <div class="sub-card"><div class="sub-card-title">核心心法</div><div class="sub-card-body">Prompt 是软约束，hook 是<span class="str">硬约束</span></div></div>
+      </div>
+      <div class="source">&compfn; @AdoKukic &middot; @ClaudeDevs</div>
+    </div>
+
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">tool_search + defer_loading &middot; 两行改动砍掉多 MCP 85% 上下文开销</span>
+        <span class="card-tag">Anthropic</span>
+      </div>
+      <div class="card-desc">
+        接了十几个 MCP server，光工具定义就吃掉一大半上下文？Ado Kukic 给出两行改动：<strong>加 tool_search 让模型按需检索工具、rare 工具设 defer_loading 延迟加载</strong>，官方口径多 server MCP 定义开销削减 85% 以上。
+      </div>
+      <div class="code-block"><span class="cmt"># 工具不再常驻，改成按需加载</span>
+加 <span class="key">tool_search_tool_bm25_20251119</span>（自然语言查询）或 regex 变体
+对很少用的工具设 <span class="str">defer_loading: true</span></div>
+      <div class="source">&compfn; @AdoKukic &middot; x.com/AdoKukic</div>
+    </div>
+  </div>
+
+  <!-- &#167;3 方法论与 Prompt -->
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. Methods &amp; Prompts</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">&#129504; 方法论与 Prompt</div>
+    <div class="section-sub">3 条可直接复制的提示词心法</div>
+
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">&#8220;理解债&#8221;管理 &middot; 别让项目的真实理解落后于 Agent 的执行</span>
+        <span class="card-tag">方法论</span>
+      </div>
+      <div class="card-desc">
+        Google AI 专栏提出 <strong>comprehension debt（理解债）</strong>：你对项目的理解正远远落后于 Agent 的实际执行——不限于写代码，策略文档、研究、写作都一样。欠债的代价是 Agent 跑得越快，你越不敢接手。
+      </div>
+      <div class="code-block"><span class="cmt"># 每次让 Agent 干完活，补一次「理解回填」</span>
+1. 这次你改了/决定了什么（<span class="key">不是怎么改</span>）
+2. 关键假设是什么，哪一步是猜的
+3. 哪些地方出错最难被发现
+4. 下次同样任务，会复用还是重做，为什么
+5. 我现在需要知道的 <span class="str">1 个关键点</span>是什么</div>
+      <div class="source">&compfn; Google AI（DEV 专栏）</div>
+    </div>
+
+    <div class="card" id="item-9">
+      <div class="card-chrome">
+        <span class="card-num">9</span>
+        <span class="card-title">Gemini 4 Neon 优化循环提示词 &middot; 只保留可测量改善的改动</span>
+        <span class="card-tag">Prompt</span>
+      </div>
+      <div class="card-desc">
+        Philipp Schmid 把&#8220;帮我优化一下&#8221;变成有<strong>基线、回归门槛、可验证</strong>的工程闭环——和上周&#8220;实证&#8221;作弊码一脉相承，但更可执行。可在 Antigravity 里配合 /goal 或 /swarm 自动跑到收敛。
+      </div>
+      <div class="code-block">为 [仓库或系统] 优化 [目标：延迟 / 吞吐量 / 构建时间 / 体积 / 成本]。
+做任何更改<span class="key">之前运行 [基准测试命令] 并记录基线</span>。
+每次更改后再次运行。<span class="str">只保留能可测量改善该指标、
+且通过 [测试命令] 且零视觉或功能回归的更改。</span></div>
+      <div class="source">&compfn; @_philschmid &middot; x.com/_philschmid</div>
+    </div>
+
+    <div class="card" id="item-10">
+      <div class="card-chrome">
+        <span class="card-num">10</span>
+        <span class="card-title">Grok Bot + XHunt MCP &middot; 定向抓 AI 一手热点，不靠全平台全量监控</span>
+        <span class="card-tag">工作流</span>
+      </div>
+      <div class="card-desc">
+        卡尔的 AI 沃茨公开热点监控工作流核心——<strong>放弃 12 个平台的全量监控，聚焦一个 46 人的 X List</strong>，用一手溯源 + 事件级去重代替广撒网；与本周 OpenRouter&#8220;一手溯源&#8221;结论互相印证：信息过载时代，质量来自信源约束，不是数量。
+      </div>
+      <div class="code-block"><span class="cmt"># 可复用到竞品/行业监控</span>
+1. 圈定信源：<span class="key">1 个高质量 X List</span> 替代 12 平台全量
+2. 双路检索：24h 主路 + 6h 补路，防漏慢热话题
+3. 重写规则：deepen-task 思路，强制一手溯源
+4. 输出约束：事件级去重 + <span class="str">覆盖披露</span>（说明哪些源没扫到）</div>
+      <div class="source">&compfn; 卡尔的AI沃茨 @aiwarts</div>
+    </div>
+  </div>
+
+  <!-- &#167;4 推荐上手顺序 -->
+  <div class="section" id="s4">
+    <div class="section-chrome">
+      <span class="section-kicker">iv. Priority</span>
+      <span class="section-count">6 picks</span>
+    </div>
+    <div class="section-title">&#127919; 推荐上手顺序</div>
+    <div class="section-sub">按「学习成本 &times; 价值收益」排序，从最省力的开始</div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><div class="gallery-num">1</div><div class="gallery-title">tool_search 两行改动</div><div class="gallery-desc">砍 85% MCP 上下文开销</div></div>
+      <div class="gallery-item"><div class="gallery-num">2</div><div class="gallery-title">摘要笔记记忆法</div><div class="gallery-desc">1% token 追平全量历史</div></div>
+      <div class="gallery-item"><div class="gallery-num">3</div><div class="gallery-title">优化循环提示词</div><div class="gallery-desc">有基线有回归，拒绝瞎优化</div></div>
+      <div class="gallery-item"><div class="gallery-num">4</div><div class="gallery-title">/goal + Stop hook</div><div class="gallery-desc">软规矩变硬检查</div></div>
+      <div class="gallery-item"><div class="gallery-num">5</div><div class="gallery-title">理解债回填</div><div class="gallery-desc">5 行复述，防止脱节</div></div>
+      <div class="gallery-item"><div class="gallery-num">6</div><div class="gallery-title">FLUX 3.1 Image</div><div class="gallery-desc">3 秒出图，版式框精修</div></div>
+    </div>
+    <div class="gallery-grid" style="margin-top:14px;">
+      <div class="gallery-item"><div class="gallery-num">7</div><div class="gallery-title">Qwen4-35B-A3B</div><div class="gallery-desc">18GB 本地跑，1M 上下文</div></div>
+      <div class="gallery-item"><div class="gallery-num">8</div><div class="gallery-title">Comfy Agent</div><div class="gallery-desc">本地端边聊边搭工作流</div></div>
+      <div class="gallery-item"><div class="gallery-num">9</div><div class="gallery-title">Gemini 4 Live</div><div class="gallery-desc">0.39 秒响应，70+ 语言翻译</div></div>
+      <div class="gallery-item"><div class="gallery-num">10</div><div class="gallery-title">XHunt 热点工作流</div><div class="gallery-desc">46 人 List，一手溯源</div></div>
+      <div class="gallery-item"><div class="gallery-num">&#9733;</div><div class="gallery-title">本周自我连接</div><div class="gallery-desc">Prompt 软约束，hook 硬约束</div></div>
+      <div class="gallery-item"><div class="gallery-num">&mdash;</div><div class="gallery-title">宁缺毋滥</div><div class="gallery-desc">10 条全部今天能试</div></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      AI 干货周报 &middot; 2026.11.30 &ndash; 12.06<br>
+      扫描 65 个顶级 AI 信源 &middot; 精选 10 条立刻能用 &middot; 宁缺毋滥
+    </div>
+    <div class="footer-right">
+      小柒AI速递 &middot; 每周一上午推送
+    </div>
+  </div>
+
+</div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 400) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>
