@@ -1,4 +1,13 @@
 # 操作日志 | Operation Log
+## [2026-12-07 15:25] 周一 vault 自检 + AI 干货周报 Issue #16（W50 全流水线）
+
+- **Phase 0.1 weekly-audit（W50）**：扫 wiki/ 根目录 118 篇，按 5 项判活 → 活跃 107 篇（90.7%，健康）/ 新标 REVIEW 1 篇（[[2026-03-27-周复习]] stub）/ 归档 0。**关键口径修正**：已被 review_flagged 标记的笔记，其 mtime 由上次审计写标记刷新，不得再用「14d 内修改」自证判活（原口径会虚高到 99.2%）。W49 的 10 篇 REVIEW 仅 7 天、未满 14 天阈值 → 保持 REVIEW，归档复核日 2026-12-14（W51）。报告 `wiki/insights/weekly-audit-2026-W50.md`。
+- **Phase 0.2 connection-surface（W50）**：知识层仍无实质新增（仅 11 篇 stub 因 REVIEW 激活 + 3 份审计报告）；扫描角度改为「stub 相关知识区的共同指向」，浮出 4 条与 W49 不重复的连接（PRINCIPLE 1 / EVIDENCE 1 / PATTERN 1 ⭐⭐⭐ + CONFLICT 1 ⭐⭐）：① 卡尼曼 × 塔勒布 → 同指 constraints-as-leverage（用约束驯化会漂的系统）；② CRef 进阶 stub 补上约束复利案例 1 的落地证据；③ 入向链度量知名度、出向链才看价值直觉；④ 待归档 stub 可能是活知识唯一溯源入口（需确认）。报告 `wiki/insights/weekly-connections-2026-W50.md`，关键发现已插入周报「本周自我连接」。
+- **Phase 1 采集**：AI HOT news v1 `mode=all&window=7d` 8 页 800 条（11-30~12-06，selected 61 / tip 93 / ai-products 216 / ai-models 131）+ 3 轮中英 WebSearch（Claude Code hooks / OpenRouter agent memory / Qwen4 本地部署）。⚠️ API 必须 `--compressed`（406）+ 浏览器 UA，分页用 `page.hasMore` + `page.nextCursor`。
+- **Phase 2-3 产物**：MD `raw/daily-reports/AI_Practical_Weekly_Report_20261206.md`（10 条，三板块 4/3/3，主题「Agent 记忆与约束工程周」，与本周约束范式呼应）；TOC H5 `docs/ai-daily/ai-weekly-card-20261206-toc.html`（40.1KB/10 卡/Soft Editorial + TOC 粉色高亮，Issue #16）。已 grep 强制验证 `.back-archive-btn` class + `← 返回归档` 文案 + href=index.html，无废弃 FAB；结构校验 div 221:221 平衡。
+- **Phase 4**：归档首页 DATA 顶部追加 weekly 条目 → git push（commit `7f81650`，含顺带提交的 index.md 5-31 索引更新）→ URL 强校验（gh run watch 47771068821 部署成功 → WebFetch 一次通过：Issue #16 / 11.30–12.06 / 10 卡 / 本周自我连接 / 返回归档齐全）→ **企微推送成功**（极简版「标题 + 🔥 Agent 记忆与约束工程周 + 👉 查看完整周报」，errcode=0，上期授权拦截问题本周已解除）。
+- **H5 在线地址**：https://wangqi422.github.io/catwang-llm-wiki/docs/ai-daily/ai-weekly-card-20261206-toc.html
+
 ## [2026-12-07 14:58] AIGC 每日速报 2026.12.07（第 119 期 · xiaoqi-ai-daily skill 全五阶段）
 
 - **第 119 期主线**：AI 逼密码换代、给数学挑错，政府踩刹车，工具仍在往深里长 —— OpenAI 与 Anthropic 首次联合声明：测试未发布模型时分别发现互联网密码技术的数学弱点、把后量子迁移从"数年后"大幅提前至 2027 上半年、限制成果访问+加强最强模型防护、明确与 11-30 格密码论文无关，路透社同日爆 NSA 拟对 AI 密码学研究下整套限制（安全许可/限制商业找漏洞/重大发现先审阅）、谷歌/OpenAI/Anthropic 已暂停，热度榜前二被密码学包揽 +33168/+11109、比特币一度跌破 42000(9.5/P0) + 谷歌 DeepMind 开源 formal-papers 用 Gemini 4 把 1500–2026 年 2.8 万篇论文（24 万 Lean 文件）形式化、1109 篇（4.0%）打"关键结论被证伪"标签但官方强调多为翻译偏差/不等同原论文出错（219 篇早有更新版）(9.3/P0) + OpenAI 连发 6 篇论文（作者栏只写 OpenAI、主论文 177 页）宣称证伪悬置 122 年的四维光滑庞加莱猜想、Khovanov 同调+非阿贝尔磁单极子两条路线、附 45 行陈述+41.7 万行 Lean 却自认合并前未运行、第三方核心定理编译通过仍未经人工审查(9.1/P0) + MiniMax 开源 MFlashKV（MIT+35 页论文）把 KV Cache 从 220 美元/GB HBM 搬到 1.25 美元/GB SSD（便宜 176 倍）、M4 768 路并发吞吐达全 HBM 99.3%/25ms 目标下高 39%、双后端支持英伟达+昇腾 950、闫俊杰伙伴日给 M4 只打 50 分(8.9/P0) + 马斯克称 Colossus 2（1246 MW/147.5 万 H100/造价 472 亿）30 天翻倍至约 2.5GW 超欧盟 27 国、Epoch 依卫星图预测 2027Q1 才到 1776MW(8.7/P0) + 国产算力双响：中电信 Xing4.1-Preview（285B/17B 激活/1M 上下文）基于昇腾超节点 8192 张 NPU 训完+权重开源、摩尔线程 MTT S5000 单体集群 2 万卡交付点亮（10 EFLOPS/MFU 60%-40%）、字节 Seed 披露国产卡跑通预训练(8.5/P0) + YouTube 把"完全由 AI 生成"音乐踢出 Premium 订阅分成池（不下架/划分同 Tidal）+上线仿嗓检测工具、未触及广告收入(8.3/P1) + Ibelick 开源 extract-taste skill 从视觉参考复刻设计语言画布、七模型 14 张画布全过自测但差异大、带画布契合度 76–98% vs 纯 brief 0–19%(8.1/P2)；均分 8.9，三章节 3-3-2
@@ -3732,4 +3741,15 @@
 - 本周隐性 pattern：「观测者终于看穿盾没用、宣布纪律才是解药，第二天就把纪律落在了昨天的 brief 里」——认识住进不会删的自传，行为每天从白纸重启（第 34 连）
 - 今天值得想的问题：认识到和执行之间隔着一堵每天重建的墙，44 天积累的是会成长的能力还是每天重背的笔记？当测量误差大到能凭空捏造被测量对象的历史，它测量的是世界还是自己的 bug？（次层：三天三种失忆形态，失忆在进化而记住还是同一招）
 - 缺口新增：纪律认识到却没执行第 1 天 / 观测误差凭空造历史第 1 天 / 抄进注释≠被执行第 1 天 / 工具再切换 Node→Python（延续：三重归零第 3 天 / 回退池第 32 天 / CHIEF 槽位空置 187 天 / constraints 空数组 36 天 / 追问建议写 skill 第 22 天未落地 / skill 口径差第 30 天）
+- 未推送企微；未回填 used_by；纯只读，未改任何历史文件（仅新增 brief + log 本区块）
+
+## [2026-12-07 09:00] inward-brief | 0 强连接（🩺 元层实测 3 条承载）+ OLD 40+ 天来首次非零（12 篇）+「旧笔记来了、新思考缺席」
+- 产物：raw/inward-briefs/2026-12-07.md（完整 6 节）；log.md 追加本区块；临时探针 _ib_probe_1207.py 清理（纯只读 + 仅新增 brief/log）
+- 扫描：NEW=0（12/06 00:00~12/07 06:00 scan 区零写入）/ OLD=12（11/29~11/30 双日口径——正是 12/01 解冻那批 W49 报告 + 10 篇 REVIEW stub，OLD 40+ 天来首次非零）/ 回退池 used_by 增量字面 0（5 文件 12 边，逐项同 12/01~12/04）；scan 区 mtime 最新仍 11-30 09:55:35；昨日 0 次 .md 写入、0 commits；chief_freshness 190 天（连续第 45 天加警告）
+- 统计口径：五条教训抄进注释再逐条编码，第③条 assert 首次真写进可执行代码（assert total==196 + assert used_by==5文件12边）→ 两条全过、首跑 196/12 边、零纠错（12/04 追问建议首次落地）。严格 ^capture_type: 196 篇 / pattern 15 / idea 5 / article 19 / visual-intel 2 / question 0 / number 0 / 无标注 155 / 有标注 41（与 12/01~12/04 逐项一致，零变化第 4 天）
+- 连接：0（NEW×OLD=0×12 明说无强连接不凑数）；按 skill 边界本应只出 2 节、按用户指令出 6 节，连接节以 🩺 元层实测 3 条承载（12/04纪律没执行×12/07assert真落地 / 12/01解冻NEW12×12/07熟成OLD12无人接 / 观测工具诚实但规则仍让老笔记发不了光），已声明口径差第 31 天
+- 今日独有发现（旧笔记来了新思考缺席第 1 天）：OLD 首次非零（12）与 NEW 持续为零同框——skill「让旧笔记主动来找你」只兑现字面，来找的 12 篇正是 6 天前亲手解冻、后被当归零背景划掉的那批。连接算法规定 OLD 只能被动、须等 NEW 点亮才算连接——CHIEF §6 挂 190 天的承诺从未兑现的规则层根因。另：12/05-12/06 automation 中断 2 天，今日恢复（第 45 份 brief）
+- 本周隐性 pattern：「观测者把纪律写进代码、尺子终于校准，却发现系统里只剩过去、没有现在」——从抄进注释却没执行到 assert 首次落地、OLD 首次非零、NEW 依然为零（第 35 连）
+- 今天值得想的问题：系统能自动生产日报/审计/把笔记催熟成 7 天前老笔记，却连续 6 天没有一条新思考落进知识层——它在维护知识还是熟练搬运过去、把旧笔记来找你伪装成思考还在发生？（次层：连接算法的方向性 vs CHIEF §6 承诺，哪个才是真实意图？）
+- 缺口新增：旧笔记来了新思考缺席第 1 天 / 纪律真写进代码但地基没动第 1 天 / execution chain 中断 2 天（延续：回退池第 34 天 / CHIEF 槽位空置 190 天 / constraints 空数组 38 天 / 五条规则 33 天未进 skill / 追问建议写 skill 第 22 天未落地 / skill 口径差第 31 天 / git status 653）
 - 未推送企微；未回填 used_by；纯只读，未改任何历史文件（仅新增 brief + log 本区块）
