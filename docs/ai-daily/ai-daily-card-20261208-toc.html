@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.08</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+
+<body>
+<div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.08 &middot; 星期二 &middot; 第 120 期 &middot; 8 条速报</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Capability · Standard · Evidence</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>🚀 能力 · 标准 · 实证</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>HappyWan 45 秒成片</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>Agent 互认联盟</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>生产力 RCT</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Save · Open · Ebb</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>💸 省钱 · 开源 · 退潮</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">1.</span>Copilot Fusion</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">2.</span>Ling-3.2-flash</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">3.</span>特斯拉合并谈崩</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Into Your Hands</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🎧 落到手边</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">1.</span>Transcribe 2</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">2.</span>100 倍优化 Prompt</a>
+  </div>
+
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.08 &middot; Tue &middot; Issue 120</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>创作冲到一次成片、Agent 开始互认，而 AI 的生产力第一次被随机对照认真算了一遍</strong> —— <strong>创作线</strong>阿里 HappyWan 单次直出 45 秒全球最长视频、70 组参考、13.5 元成片，热度榜第一（+11129），Cohere 把最准语音识别 Transcribe 2 开源；<strong>互认线</strong>英伟达/微软/OpenAI/Notion 结盟推「上下文互操作」，让 Agent 跨平台共享知识库、复用技能、接力干活，Notion 自曝智能体产生的数据已超人类；<strong>实证线</strong>Anthropic 首个随机对照试验：400 人免费用两个月 Claude Code，新研究多开 14% 但论文数量质量没提升——光加速编码不够，得重设工作流；<strong>工具线</strong>Copilot Fusion 多模型路由登顶编程榜、成本仅 Claude Code 三分之一，蚂蚁开源 560B 多模态 Ling-3.2-flash；<strong>资本线</strong>特斯拉与 SpaceX 因估值分歧终止合并、盘中跌超 10%。说到底：能力还在顶格往前冲，但「到底值不值」这笔账，今天开始被认真算了</p>
+    <div class="header-meta">
+      <span class="meta-tag">🚀 能力 · 标准 · 实证</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">💸 省钱 · 开源 · 退潮</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🎧 落到手边</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.08 &middot; 第 120 期</span>
+    </div>
+  </div>
+
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Capability · Standard · Evidence</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🚀 能力顶格、标准落地、账本摆上桌</div>
+    <div class="section-sub">视频一次成片、Agent 开始互认、AI 生产力第一次被认真算了一遍</div>
+
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">阿里巴巴 12 月 8 日凌晨发布新一代 AI 视频大模型 HappyWan：单次原生直出最长 45 秒视频（官方称全球最长）、一次最多接收 70 组全模态参考（50 图+10 视频+10 音频，业内最多），人物服装跨镜头不漂移、简笔构图即可控走位；皮肤纹理/汗水泪水/丝绸皮革金属材质质感升级、复杂打斗动作连贯；支持数十种语言方言、按时间戳精准编辑。API 每秒 0.3 元起、45 秒成片 13.5 元，已上线官网/千问全家桶/剪映/即梦，fal 免费开放。今日热度榜第一（+11129）</span>
+        <span class="card-tag">🎬 中国 AI / 视频生成 / P0</span>
+      </div>
+      <div class="card-desc">12 月 8 日凌晨，阿里发布 HappyWan，由 ATH 多模态生成实验室基于 Wan 与 HappyHorse 打造。三个「全球最长/最多」是核心：单次原生直出<strong>45 秒</strong>视频，一段 150 字口播、64 节拍 MV、一场重头戏一次成片，镜头切换保持长程一致性；一次吃进<strong>70 组全模态参考</strong>（50 图+10 视频+10 音频），人物/服装/位置关系跨镜头不漂移，简笔构图、预演站位图、白模视频都能控走位运镜；画质强化皮肤纹理、汗水泪水附着与丝绸/皮革/金属材质差异，规避统一磨皮「AI 脸」。支持普通话/英/日/韩等数十种语言方言，可按时间戳精准改某镜头。API 480P/720P/1080P 每秒 <strong>0.3/0.6/1.2 元</strong>，45 秒成片 13.5/27/54 元，Prime 版编辑输入比输出低 40%；已上线官网 happywan.cn、千问 AI 平台/办公/App、LibTV、Flova，接入剪映、即梦，fal 同步免费。官方自陈「空间一致性、人物站位仍有进步空间」——真实质量要实测。这是「从生成镜头到一次成片」的关键跃迁，对内容生产最直接可用。</div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">最长直出</div><div class="data-value">45 秒</div></div>
+<div class="data-chip"><div class="data-label">参考素材</div><div class="data-value">70 组</div></div>
+<div class="data-chip"><div class="data-label">成片起价</div><div class="data-value">13.5 元</div></div>
+<div class="data-chip"><div class="data-label">今日热度</div><div class="data-value">+11129</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">英伟达、微软、OpenAI、Notion 12 月 7 日联合发起「Interoperable Context（上下文互操作）」倡议并发布公开信，邀请更多企业加入：让 AI Agent 跨平台共享知识库、复用技能/插件/指令、跨 Agent 接力工作成果；基于 MCP、AGENTS.md 等现有标准扩展、不另起炉灶，同时明说对话历史/记忆/个性化可留在单平台。Notion 创始人称上月智能体产生的数据量首次超过人类。彭博率先披露、路透跟进</span>
+        <span class="card-tag">🤝 海外 / 行业标准 / P0</span>
+      </div>
+      <div class="card-desc">12 月 7 日，英伟达、微软、OpenAI 与 Notion 联合发起<strong>上下文互操作</strong>倡议并发布公开信。公开信把「上下文」定义为用户习惯偏好、信任来源、工作方式与输出要求，重点提三类场景：<strong>共享知识库</strong>（多 Agent 读同一套业务资料）、<strong>复用技能/插件/指令</strong>（一处维护、多 Agent 复用）、<strong>跨 Agent 传递成果</strong>（一个 Agent 的文档成为另一个的输入）。策略是「已有标准共同采用扩展、无标准领域联合制定」，基于 MCP、AGENTS.md 扩展、不另起炉灶；同时明说并非所有数据都要共享，对话历史/记忆/个性化可留在单平台。Notion 创始人 Ivan Zhao 称上月 Notion 由智能体产生的数据量<strong>首次超过人类</strong>，预计微软 2030 年前也会达到。四家凑齐「算力+操作系统+模型+生产力工具」，把 Agent 生态从各造轮子推向共建基础设施；目前是倡议阶段、标准与时间表未定，具体落地待观察。</div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">发起方</div><div class="data-value">4 家</div></div>
+<div class="data-chip"><div class="data-label">互通场景</div><div class="data-value">3 类</div></div>
+<div class="data-chip"><div class="data-label">基于标准</div><div class="data-value">MCP</div></div>
+<div class="data-chip"><div class="data-label">Agent 数据</div><div class="data-value">超人类</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">Anthropic 公布首个「编程智能体能否加速社科研究」随机对照试验：1208 名美加定量社会科学家，排除 248 名已用者后随机抽 400 人免费用两个月 Claude Code、560 人对照，随访 6 个月。结果：新研究多开 14%，但投稿论文数量、LLM 评分质量都无显著提升——瓶颈在获取数据与写作而非编码；早期采用者多开 24%/多投稿 27%（非随机、不能认定因果）。免费期后 31% 自费续订 vs 14%</span>
+        <span class="card-tag">📊 海外 / AI 生产力 / P0</span>
+      </div>
+      <div class="card-desc">12 月 7 日，Anthropic 公布首个针对 AI 编程智能体的<strong>随机对照试验</strong>。3 月启动，1208 名美加定量社会科学家符合资格，排除 248 名基线已用者后，从 960 人随机抽 400 人免费用两个月 Claude Max（含 Claude Code，约 200 美元）、560 人对照，随访 6 个月。结果：获赠组新实证研究多开 <strong>14%</strong>，但投稿/发表论文数量无显著差异、LLM 评分质量也无显著提升；AI 使用集中在数据清洗（34% vs 25%）、分析（42% vs 35%）、稳健性检验（39% vs 28%），研究构思/设计/数据收集环节两组无差别——团队判断真瓶颈是「获取数据」和「写论文」。另跟踪约 250 名早期自愿采用者：多开 24%、多投稿 27%、质量更高，但非随机分配不能认定因果。免费期后 <strong>31% 自费续订</strong> vs 对照组 14%。结论：光自动化个别任务不够，须端到端重设工作流。引用须带全口径（自述产出、6 个月偏短、LLM 评分是代理指标）。</div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">随机样本</div><div class="data-value">400 人</div></div>
+<div class="data-chip"><div class="data-label">新研究</div><div class="data-value">+14%</div></div>
+<div class="data-chip"><div class="data-label">论文产出</div><div class="data-value">无提升</div></div>
+<div class="data-chip"><div class="data-label">自费续订</div><div class="data-value">31%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. Save · Open · Ebb</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">💸 工具在省钱，开源在铺路，资本在退潮</div>
+    <div class="section-sub">多模型路由登顶、560B 多模态开源、史上最大合并案搁浅</div>
+
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">GitHub Copilot Fusion 以 60 分登顶 Artificial Analysis 编程智能体指数 v2.1（17 个第一），超过 Antigravity+Gemini 4 Neon（59）、Claude Code+Fable 5.2（58）。它不是单一模型，而是源自 Project HydraFusion 的多模型路由/编排系统：Single/Cascade/Critique 三种工作流 + Standard/High/Max 三档投入。每任务 API 成本约 4.13 美元，仅为 Claude Code+Opus 5.5（12.61 美元）三分之一、降 67%；Terminal-Bench 4.1 解决率 71.2% 第一。纳德拉发文确认</span>
+        <span class="card-tag">⚙️ 海外 / AI 编程 / P1</span>
+      </div>
+      <div class="card-desc">GitHub Copilot Fusion 在 Artificial Analysis 的 Coding Agent Index v2.1 以 <strong>60 分登顶</strong> 17 个智能体，超过 Antigravity+Gemini 4 Neon（59）、Claude Code+Fable 5.2（58）。它不是单一模型，而是多模型<strong>路由/编排系统</strong>：每轮由意图分类器按投入级别选方案，工作流分 Single（单模型直接做）、Cascade（高效模型起草+只读评审打 1–5 分，低于 3 分升级）、Critique（一模型起草、最多三个不同家族评审再修订）；Standard/High/Max 三档（Max 开放 150+ 方案），只在划算时切模型以护缓存（Max 命中率 95%）。核心卖点是成本：每任务约 <strong>4.13 美元</strong>，仅为 Claude Code+Opus 5.5（12.61 美元）三分之一、降 67%；Terminal-Bench 4.1 解决率 <strong>71.2%</strong> 第一、评测成本 2000 vs 4700/16500 美元。已在 VS Code/Copilot App/CLI/JetBrains 全套餐可用，年底前付费套餐享模型费 30% 折扣。注：综合第一≠它是超越 Claude/GPT 的单一模型，成本为 API 标价非实际订阅费。</div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">榜单得分</div><div class="data-value">60 分</div></div>
+<div class="data-chip"><div class="data-label">成本降幅</div><div class="data-value">67%</div></div>
+<div class="data-chip"><div class="data-label">每任务</div><div class="data-value">$4.13</div></div>
+<div class="data-chip"><div class="data-label">终端解决率</div><div class="data-value">71.2%</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">蚂蚁 12 月 8 日开源原生多模态大模型 Ling-3.2-flash：560B 总参/25B 激活 MoE、100 万 token 上下文、图像文本视频统一处理，inclusionAI 发布、MIT 许可可自部署。Artificial Analysis Intelligence Index v5.0.2 得分 33（上代 Ling-3.1-flash-1019 为 30），DeepSWE 多步骤软件工程 72.1%（上代 59.7%）。与 11-30 的 560B 医疗 LingSante、11-26 周报的 124B Ling-3.2-air 区隔：本次是通用原生多模态新权重</span>
+        <span class="card-tag">🇨🇳 中国 AI / 开源 / P1</span>
+      </div>
+      <div class="card-desc">12 月 8 日，蚂蚁百灵团队开源原生多模态大模型 <strong>Ling-3.2-flash</strong>：总参数 560B、每 token 激活 25B、MoE 架构、上下文窗口 <strong>100 万 token</strong>，图像/文本/视频在统一模型内处理，由 inclusionAI 社区发布、模型卡标注 MIT 许可，可自部署或按业务微调。基准：Artificial Analysis Intelligence Index v5.0.2 得 <strong>33 分</strong>（上一代 Ling-3.1-flash-1019 为 30，+3），官方 DeepSWE 多步骤软件工程得 72.1%（上代 59.7%）。为科研与企业在长文档、图文混合任务上提供可本地化的国产底座。口径提示：跑分为厂商自测、需带完整口径，端侧/长文本实际效果仍看硬件成本。与两条旧闻区隔——11-30 期的 LingSante-3.1-flash 是 560B 医疗模型、11-26 周报的 Ling-3.2-air 是 124B，本次是通用原生多模态 560B/25B 激活的新权重，属蚂蚁开源连续剧新一集。</div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">总参数</div><div class="data-value">560B</div></div>
+<div class="data-chip"><div class="data-label">激活</div><div class="data-value">25B</div></div>
+<div class="data-chip"><div class="data-label">上下文</div><div class="data-value">1M</div></div>
+<div class="data-chip"><div class="data-label">AA 得分</div><div class="data-value">33</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">特斯拉 12 月 7 日向 SEC 提交 8-K 文件，宣布终止与 SpaceX 潜在合并谈判，特别委员会解散。文件称因估值等关键条款未达成一致；两家公司上周五市值分别约 1.45 万亿与 1.75 万亿美元，若合并将成史上最大企业合并案、全球第二大上市公司。消息后特斯拉盘前一度跌超 10%–11%、收跌约 9%。马斯克因同时任两家 CEO 有利益冲突未参与委员会。今日热度榜第二（+13119）</span>
+        <span class="card-tag">💰 海外 / 行业事件 / P0</span>
+      </div>
+      <div class="card-desc">特斯拉 12 月 7 日向 SEC 提交 <strong>8-K 文件</strong>，宣布终止与 SpaceX 潜在业务合并谈判，董事会特别委员会解散、外部顾问同步终止。文件称双方多轮谈判后未能就包括估值在内的关键条款达成一致。据彭博/路透，两家上周五收盘市值分别约 <strong>1.45 万亿</strong>与 <strong>1.75 万亿美元</strong>，若合并将成史上规模最大企业合并案、诞生全球第二大上市公司（仅次于苹果）。马斯克因同时任两家 CEO 存在利益冲突未参与委员会，但多次称合并是「一个好主意」。消息后特斯拉盘前一度跌超 10%–11%、收跌约 9%，SpaceX 小幅波动。两家已有资本业务联系：特斯拉 3 月对 SpaceX 约 20 亿美元股权投资（持股不足 1%），前三季售 Megapack 获 6.26 亿美元。同日美股在 AI 增长担忧、英伟达延迟提交 10-Q 等压力下走低、费半跌 5%。与 SpaceXAI 算力线（Colossus/Grok Build）相互独立，别误读成 AI 算力收缩。今日热度榜第二（+13119）。</div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">合并案</div><div class="data-value">终止</div></div>
+<div class="data-chip"><div class="data-label">特斯拉跌</div><div class="data-value">>10%</div></div>
+<div class="data-chip"><div class="data-label">合计市值</div><div class="data-value">3.2 万亿</div></div>
+<div class="data-chip"><div class="data-label">今日热度</div><div class="data-value">+13119</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. Into Your Hands</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">🎧 落到手边 · 语音与工作流变成生产力</div>
+    <div class="section-sub">最准语音识别开源、多模型协作模板可直接复用</div>
+
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">Cohere 开源语音识别模型 Transcribe 2（2B）与 Nano（450M），Apache 2.0、权重上 Hugging Face。Open ASR 榜英语 7 数据集 WER 4.39% 登顶开放权重、比 Whisper large-v3 低 3.45 个百分点；FLEURS 14 语言平均 2.99%。支持中文等 14 语言、词级时间戳（10ms）、自动语言检测、逐字/净文本双模式，可作强制对齐器；吞吐 8700 倍实时、Nano 超 2 万倍。局限：无原生流式/说话人分离/自定义词表</span>
+        <span class="card-tag">🎧 海外 / 开源 / P1</span>
+      </div>
+      <div class="card-desc">12 月 7 日，Cohere 发布并开源语音识别模型 <strong>Transcribe 2</strong>（2B）与轻量版 <strong>Nano</strong>（450M），均 Apache 2.0、权重上 Hugging Face。主模型为 Conformer 编码器-解码器（FastConformer 变体+RoPE/RMSNorm/SwiGLU+GQA），在 Hugging Face Open ASR Leaderboard 英语 7 数据集平均词错误率 <strong>4.39%</strong>，比上一代降 1.87pp、比 Whisper large-v3 低 3.45pp，登顶开放权重；FLEURS 14 语言平均 WER 2.99%，比 Whisper large-v3 与英伟达 Nemotron 3.5 低 40%+。Nano 仅四分之一体积却匹配原版精度、英语 WER 5.22%，超过 ElevenLabs Scribe v3、Mistral Voxtral Mini 等商用 API。两款原生支持 14 语言（含中文普通话/日/韩/英）的<strong>词级时间戳（10ms）、自动语言检测、逐字/净文本双模式</strong>，还能当强制对齐器；吞吐 Transcribe 2 达 8700 倍实时、Nano 超 2 万倍，vLLM 单 H100 上 4310/8120 倍。局限：暂不支持原生流式、说话人分离、自定义词表——更适合离线转写，实时字幕/多人会议仍需专门工具。</div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">英语 WER</div><div class="data-value">4.39%</div></div>
+<div class="data-chip"><div class="data-label">Nano 参数</div><div class="data-value">450M</div></div>
+<div class="data-chip"><div class="data-label">支持语言</div><div class="data-value">14 种</div></div>
+<div class="data-chip"><div class="data-label">实时吞吐</div><div class="data-value">8700×</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">公众号「数字生命卡兹克」分享社区流行的「100 倍优化 Prompt」与可复制工作流：给一个「妄想式目标」让 Agent 跳出原有架构思考，附万能模板；用 Gemini 4 Neon 探索、Claude Fable 5.2 独立验证、Codex 实现，固定流水线优化 AIHOT、合并 9 个 PR 上线；提醒 Gemini 幻觉多，验证须让模型直读原始代码和数据。今日 aihot.news 首页精选第一条</span>
+        <span class="card-tag">🛠 实用工具 / Prompt 工作流 / P2</span>
+      </div>
+      <div class="card-desc">公众号「数字生命卡兹克」12 月 7 日晚分享社区流行的<strong>「100 倍优化 Prompt」</strong>及一套可直接复用的多模型协作工作流。核心是给一个「妄想式目标」让 Agent 跳出原有架构思考，附可复制的万能模板。作者用 Gemini 4 Neon 负责探索、Claude Fable 5.2 独立验证、Codex 负责实现，用这条固定流水线优化 AIHOT、合并 <strong>9 个 PR</strong> 上线；同时提醒 Gemini 幻觉较多，验证环节必须让模型<strong>直接查看原始代码和数据</strong>而非依赖转述，防止错误级联。这条是今日 aihot.news 首页精选第一条（评分 73）。价值在于「发散—独立复核—落地」三模型分工的工作流范式可迁移；口径上「100 倍」是社区说法、效果因任务而异。与 w50 周报提过的「妄想提示词作弊码」属同一思路的具体落地。</div>
+      <div class="data-strip">
+<div class="data-chip"><div class="data-label">合并 PR</div><div class="data-value">9 个</div></div>
+<div class="data-chip"><div class="data-label">模型分工</div><div class="data-value">3 段</div></div>
+<div class="data-chip"><div class="data-label">首页精选</div><div class="data-value">评分 73</div></div>
+<div class="data-chip"><div class="data-label">定位</div><div class="data-value">P2 教程</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这 8 条，最值得咂摸的是「<strong>创作冲到一次成片、Agent 开始互认，而 AI 的生产力第一次被认真算了一遍</strong>」。</p>
+    <p><strong>① 能力、标准与实证（#1–#3）</strong>。阿里 HappyWan 把视频拉到一次直出 45 秒、70 组参考、13.5 元成片，热度榜第一（#1）；英伟达/微软/OpenAI/Notion 结盟让 Agent 跨平台互认互通，Notion 自曝智能体产生的数据已超人类（#2）；Anthropic 首个 RCT 给狂热泼冷水——多开 14% 研究、论文却没变多，瓶颈在数据与写作（#3）——<strong>能力在顶格往前冲，但「到底值不值」开始被认真度量</strong>。</p>
+    <p><strong>② 省钱、开源与退潮（#4–#6）</strong>。Copilot Fusion 靠多模型路由登顶编程榜、成本只有 Claude Code 三分之一（#4）；蚂蚁开源 560B 原生多模态 Ling-3.2-flash、AA 涨 3 分（#5）；特斯拉与 SpaceX 因估值分歧终止合并、盘中跌超 10%（#6）——<strong>工具在把成本打下来，资本却在退潮</strong>。</p>
+    <p><strong>③ 落到手边（#7–#8）</strong>。Cohere 把最准语音识别 Transcribe 2 开源、支持中文与词级时间戳（#7）；卡兹克的「100 倍优化 Prompt」用 Gemini 探索 + Claude 验证 + Codex 落地，把多模型协作变成可复制工作流（#8）——<strong>能力终于变成设计师和运营今天就能用的东西</strong>。</p>
+    <p>说到底：能力还在冲，但今天真正的底色是「算账」——算生产的账、算成本的账、也算「AI 到底有没有让我们多出活」这笔最难的账。</p>
+    <p>一句话：<strong>创作冲到一次成片、Agent 开始互认，AI 的生产力第一次被认真算了一遍</strong></p>
+    <p>今天最高分给到 <strong>#1 阿里 HappyWan 视频大模型（9.5 / P0）</strong>：45 秒一次成片、70 组参考、13.5 元起，是今天对内容生产最直接可用、也是全网最热（热度榜第一 +11129）的一条。</p>
+    <p>五条可执行线索：<strong>① 视频先出样片再精修</strong>——HappyWan 用 70 组参考+草图控走位做 45 秒预演，素材走合规流程、人工终审；<strong>② SOP 沉淀成可复用技能</strong>——按 #2 把版本规范/话术/审核清单做成一份文件，换工具不重教；<strong>③ 用结果口径做提效复盘</strong>——按 #3 衡量「上线多少条、省多少工时」而非「生成多少张」；<strong>④ 批量素材分级用模型</strong>——按 #4 简单步骤用便宜模型、关键节点上强模型，算一条成片的总账；<strong>⑤ 多语种字幕本地出初稿</strong>——按 #7 本地跑 Nano 出带时间轴初稿、专有名词自建纠错词典。</p>
+  </div>
+
+</div>
+</div>
+</div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
