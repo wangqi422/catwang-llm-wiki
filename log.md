@@ -1,4 +1,20 @@
 # 操作日志 | Operation Log
+## [2026-12-09 09:50] AIGC 每日速报 2026.12.09（第 121 期 · xiaoqi-ai-daily skill 全五阶段）
+
+- **第 121 期主线**：AI 一边把图像拆成可编辑图层、把 Agent 的上下文税砍半，一边被监管和安全护栏越收越紧，而它自己已经跑到望远镜档案里去找新天体了 —— 谷歌发布 Nano Banana 3 首次把图层拆分/透明底/可编辑 SVG/8K 搬进生图、全球免费、累计生图破 500 亿张(9.5/P0) + 微软总裁发白皮书《AI safety can't wait》喊国会 2027 上半年立法、五步建议含政府叫停权+云厂商 KYC+neuralese 警告(9.3/P0) + MiniMax Code 开源、230 任务盲测 57.59% 逼近 Claude Code 但 Token 少 57.1%/成本低 55.1%(9.1/P1) + Meta Muse Ember 1.1 智能指数 36→41、单任务成本再腰斩到 0.08 美元(8.9/P1) + 李飞飞 World Labs 公开 140 亿参数 3D 世界模型 Atlas 技术报告、承诺 2027 初开源、Orbia 85.8 居首(8.7/P1) + Claude Fable 5.2 不到 5 小时在 TESS 公开档案挖出矮行星候选 TESS TNO-2、与 MIT 团队独立发现汇合(8.5/P1) + Anthropic 更新使用政策禁止用 Claude 破解主流加密、三模型生效、连续剧新阶段(8.3/P1) + 面壁 MiniCPM5-15B-A2.5B 以 123/126 拿 CMO 2026 官方金牌、端侧 52 tokens/s、今日首页精选第一条(8.1/P1)；均分 8.8，三章节 3-3-2
+- **全流程**：8 轮采集（AI HOT news v1 `mode=all&window=24h&limit=100` 三页 300 条 + aihot.news 首页热度榜/精选交叉验证 + 中英 WebSearch 定向核实 6 轮）→ 归档查重（近 14 天 + 连续剧阶段区隔；Nano Banana 3/Muse Ember 1.1/Atlas/MiniCPM5-15B 均按新阶段或升级版区隔，FastFrames 旧闻剔除）→ MD 26.9KB → TOC H5 39.7KB/8 卡/3 章节 → git push（81c0108 MD/H5/归档、569697c 海报）→ 阶段 4 URL 强校验（跨日对照 12-08 H5 200 → 今日首轮 404 → gh run watch 48208477250 部署成功无抖动 → curl 破缓存 200 size39717 + WebFetch 二次确认第 121 期/2026.12.09/8 卡/lead/tagline/返回归档）→ 海报一条龙全程跑通（998.8KB/1440×1920，Pages 第 6 次检测 200）→ dry 预检通过 → 推 3/3 群（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）
+- **产物**：MD raw/daily-reports/AIGC_Daily_Report_20261209.md（26.9KB）；H5 docs/ai-daily/ai-daily-card-20261209-toc.html（39.7KB）；海报 docs/ai-daily/ai-daily-poster-20261209.png（998.8KB/1440×1920）；归档 DATA 顶部追加第 121 期含 url+8tags（entries=168）
+- **坑位**：无新坑。一条龙全程无人工干预跑通、本次部署无 Found 0 artifact(s) 抖动、Pages 第 6 次检测 200；阶段 4 首轮 404 仍为 Pages 部署延迟惯例（跨日对照 + gh run watch 解决）；海报分数 chips 显示 2 个 8.8（生成器取整口径，MD 真实均分 8.8，仅展示差异、不阻断推送）；tagline 从 MD「一句话：」正确提取无抢匹配；H5 复用昨日 head 1-142 行仅改 title 日期、尾部复用脚本，无旧日期残留；ViewImage 确认海报与 H5 同源（暖纸底/四色点/粉 Hero/Cormorant 斜体序号 01/半透白卡）；三公网 URL 全 200，remote/local SHA 一致（569697c）
+- **H5 在线地址**：https://wangqi422.github.io/catwang-llm-wiki/docs/ai-daily/ai-daily-card-20261209-toc.html
+
+## [2026-12-08 09:53] AIGC 每日速报 2026.12.08（第 120 期 · xiaoqi-ai-daily skill 全五阶段）
+
+- **第 120 期主线**：创作冲到一次成片、Agent 开始互认，而 AI 的生产力第一次被随机对照认真算了一遍 —— 阿里 HappyWan 单次直出最长 45 秒视频（全球最长）、70 组全模态参考、45 秒成片 13.5 元起，热度榜第一（+11129）(9.5/P0) + 英伟达/微软/OpenAI/Notion 联合发起「上下文互操作」倡议、共享知识库/复用技能/跨 Agent 交接三类互通，Notion 自曝智能体产生数据已超人类(9.3/P0) + Anthropic 首个编程智能体随机对照试验（RCT）：400 人免费用两个月 Claude Code，新研究多开 14% 但论文数量质量无显著提升，须端到端重设工作流(9.1/P0) + 微软 GitHub Copilot Fusion 多模型路由登顶 Artificial Analysis 编程榜（60 分/17 智能体第一）、每任务约 4.13 美元仅 Claude Code 三分之一(8.9/P1) + 蚂蚁开源 Ling-3.2-flash（560B/25B 激活/1M 上下文/原生多模态，MIT）(8.7/P1) + 特斯拉向 SEC 提交 8-K 终止与 SpaceX 合并谈判、盘中跌超 10%、热度榜第二（+13119）(8.5/P0) + Cohere 开源 Transcribe 2（2B/英语平均 WER 4.39% 开放权重第一）+ Nano（450M/超 2 万倍实时）(8.3/P1) + 公众号「数字生命卡兹克」「100 倍优化 Prompt」多模型协作工作流（Gemini 探索→Claude 验证→Codex 实现）(8.1/P2)；均分 8.8，三章节 3-3-2
+- **全流程**：8 轮采集（AI HOT news v1 `mode=all&window=24h&limit=100` 两页 200 条 + aihot.news 首页热度榜交叉验证 + 中英 WebSearch 定向核实）→ 归档查重（近 14 天 + 连续剧阶段区隔；剔除 NSA 限制 AI 密码研究等与第 119 期重复项）→ MD 42.9KB → TOC H5 38.9KB/8 卡/3 章节 → git push（761bd4e MD/H5/归档、1d85b19 海报）→ 阶段 4 URL 强校验（首轮 404 → gh run watch 47965759517 部署成功 → curl 破缓存 200 size38445 + WebFetch 二次确认第 120 期/2026.12.08/8 卡/lead/tagline/返回归档）→ 海报一条龙全程跑通（1006.1KB/1440×1920，Pages 第 5 次检测 200）→ dry 预检通过 → 推 3/3 群（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）
+- **产物**：MD raw/daily-reports/AIGC_Daily_Report_20261208.md（42.9KB）；H5 docs/ai-daily/ai-daily-card-20261208-toc.html（38.9KB）；海报 docs/ai-daily/ai-daily-poster-20261208.png（1006.1KB/1440×1920）；归档 DATA 顶部追加第 120 期含 url+8tags（entries=167）
+- **坑位**：无新坑。海报生成器显示均分 8.8 与 MD 一致；一条龙全程无人工干预跑通；阶段 4 首轮 404 仍为 Pages 部署延迟惯例（gh run watch 解决）；tagline 从 MD「一句话：」正确提取无抢匹配；H5 复用昨日 head 仅改日期/期号无残留；ViewImage 确认海报与 H5 同源（暖纸底/四色点/粉 Hero/Cormorant 斜体序号 01/半透白卡）；三公网 URL 全 200，remote/local SHA 一致（1d85b19）
+- **H5 在线地址**：https://wangqi422.github.io/catwang-llm-wiki/docs/ai-daily/ai-daily-card-20261208-toc.html
+
 ## [2026-12-07 15:25] 周一 vault 自检 + AI 干货周报 Issue #16（W50 全流水线）
 
 - **Phase 0.1 weekly-audit（W50）**：扫 wiki/ 根目录 118 篇，按 5 项判活 → 活跃 107 篇（90.7%，健康）/ 新标 REVIEW 1 篇（[[2026-03-27-周复习]] stub）/ 归档 0。**关键口径修正**：已被 review_flagged 标记的笔记，其 mtime 由上次审计写标记刷新，不得再用「14d 内修改」自证判活（原口径会虚高到 99.2%）。W49 的 10 篇 REVIEW 仅 7 天、未满 14 天阈值 → 保持 REVIEW，归档复核日 2026-12-14（W51）。报告 `wiki/insights/weekly-audit-2026-W50.md`。
@@ -3752,4 +3768,27 @@
 - 本周隐性 pattern：「观测者把纪律写进代码、尺子终于校准，却发现系统里只剩过去、没有现在」——从抄进注释却没执行到 assert 首次落地、OLD 首次非零、NEW 依然为零（第 35 连）
 - 今天值得想的问题：系统能自动生产日报/审计/把笔记催熟成 7 天前老笔记，却连续 6 天没有一条新思考落进知识层——它在维护知识还是熟练搬运过去、把旧笔记来找你伪装成思考还在发生？（次层：连接算法的方向性 vs CHIEF §6 承诺，哪个才是真实意图？）
 - 缺口新增：旧笔记来了新思考缺席第 1 天 / 纪律真写进代码但地基没动第 1 天 / execution chain 中断 2 天（延续：回退池第 34 天 / CHIEF 槽位空置 190 天 / constraints 空数组 38 天 / 五条规则 33 天未进 skill / 追问建议写 skill 第 22 天未落地 / skill 口径差第 31 天 / git status 653）
+- 未推送企微；未回填 used_by；纯只读，未改任何历史文件（仅新增 brief + log 本区块）
+
+## [2026-12-08 09:00] inward-brief | 3 强连接（NEW 40+ 天来首次非零）+ 第 6 次尺子坏掉（压缩行 used_by 误读）
+- 产物：raw/inward-briefs/2026-12-08.md（完整 6 节）；log.md 追加本区块；临时探针 _ib_probe_1208.py / _ib_probe2_1208.py 清理（纯只读 + 仅新增 brief/log）
+- 扫描：NEW=3（12/07 00:00~12/08 06:00——12/07 15:15~15:16 的 W50 audit / W50 connections / 2026-03-27-周复习 REVIEW 标记，均 12/07 周一 automation 产物，**40+ 天来首次非零**）/ OLD=12（11/30~12/01 双日口径——W49 两报告 + 10 篇 REVIEW stub）/ 回退池未启用（NEW 非空且 5 文件 12 边零增量）；scan 区 mtime 最新 12-07 15:16:54（weekly-connections-W50）；昨日 5 commits（7d65078/7f81650/83f6ff9/95f0287/c34434e，全 AI weekly 119 期 + AIGC daily + W50 自动化）；chief_freshness 191 天（连续第 46 天加警告）
+- 统计口径：六条教训抄进注释逐条编码，第 6 条今天现场新增——压缩行 `used_by: []; contribution_count: 0; surfaced_with: []` 首跑被 rfind(']') 抓成整段，4 篇 W49/W50 报告各贡献 1 假边 → 9 文件 16 边；人工核实后加规则⑥（压缩空数组视为 0 边、不用 rfind）恢复 5 文件 12 边。第 ③ 条观察模式今天首次真派用场：总数 196→198 是真变化（+2 来自 W50 报告，已核 commit 源头）非误读。严格 ^capture_type: 198 篇 / pattern 17(+2) / idea 5 / article 19 / visual-intel 2 / question 0 / number 0 / 无标注 155 / 有标注 43；used_by 5 文件 12 边（CHIEF2/INDEX3/character-consistency1/04-11摘要2/05-31摘要4）逐项同 12/01~12/07、零增量第 8 天
+- 连接：3（全 ⭐⭐⭐）。#1 question×pattern（CHIEF §5 挂 191 天老 question「200 篇变形吗/阈值 150 合理吗」× W50 报告：体量 198 但 contribution_count 全 0 → 你问错了问题）/ #2 pattern×pattern（W50「入向链看知名度、出向链看价值直觉」× W49「入向链度量知名度不度量价值」，隔 7 天同一 skill 自己完成证伪→立论的论证闭环）/ #3 pattern×idea（W50 mtime 自证循环修正 × 12/07 brief 尺子第 6 次坏掉——观测动作污染被观测指标，vault 级隐性定律）。回退池未启用；口径差第 32 天按用户指令出 6 节
+- 今日独有发现（NEW 首破零但来的全机器第 1 天）：NEW 从 0→3 破 40+ 天零新增，但 3 篇全是 automation 自检/连接报告 + 一张 REVIEW 罚单，无一条人的新思考；capture_type 196→198 的 +2 全来自 W50 报告，与 12/01 解冻 +2 来自 W49 完全同构——知识层增长史=automation 报告生长史。NEW 指标今日起失真，建议加 machine-generated 维度
+- 本周隐性 pattern：「观测者开始产出，却只产出关于自己的报告——系统第一次给'新增'这件事本身做了注脚」（从连续 40+ 天零新增、OLD 熟成无人接到 NEW 首破零全是 automation 自检 + REVIEW 罚单，第 36 连）
+- 今天值得想的问题：当系统第一次往 vault 新增东西、新增的却是两台自动化关于自己的体检报告，而唯一价值指标 contribution_count 依然 0——你是在积累知识还是在积累"系统在运转"的证据？连续 46 天机器替你盯梢/审计/写连接，可 46 天没一条新 question 是你亲手加进 CHIEF 的，到底谁在维护这个 vault？（次层：CHIEF 挂 191 天的问题今天被机器答出"你问错了"——你是换个更好的问题，还是连提问都交给它？）
+- 缺口新增：第 6 次尺子坏掉（压缩行误读）第 1 天 / NEW 指标失真第 1 天（建议 machine-generated 维度）/ 观察模式首次真派用场（总数变化采信前核 commit）（延续：追问建议写 skill 第 23 天未落地 / CHIEF 槽位空置 191 天 / constraints 空数组 39 天 / 回退池名存实亡 35 天 / 自动化不对称稳态 27 天 / skill 口径差 32 天 / git status 654）
+- 未推送企微；未回填 used_by；纯只读，未改任何历史文件（仅新增 brief + log 本区块）
+
+
+## [2026-12-09 09:00] inward-brief | 0 强连接（NEW×OLD=0×0）+ 第 7 次尺子坏掉（排除区尾斜杠误纳归档区）
+- 产物：raw/inward-briefs/2026-12-09.md（完整 6 节）；log.md 追加本区块；临时探针 _ib_probe_1209.py 清理（纯只读 + 仅新增 brief/log）
+- 扫描：NEW=0（12/08 00:00~12/09 06:00 scan 区零写入）/ OLD=0（12/01~12/02 双日口径）/ 回退池 used_by 增量字面 0（5 文件 12 边零增量第 9 天）→ 三窗皆空；scan 区 mtime 最新仍 12-07 15:16:54（weekly-connections-W50）；昨日全库 5 次 .md 写入全在 scan 区外（log / 2 份 automation memory / AIGC daily report / 本 brief 自身）、2 commits（1d85b19/761bd4e，全 AIGC daily 120 期）；chief_freshness 192 天（连续第 47 天加警告）
+- 统计口径：六条教训 + 今日新增第⑦条抄进注释逐条编码。第 7 次尺子坏掉——排除区 EXCLUDE_DIR 带尾斜杠、os.walk 的 dirpath 不带，startswith 判不到 wiki/_archive 目录本身 → 混入 1 篇 2026-05-pureref.md，TOTAL=199≠198 被 assert 拦下；人工核实为假增长后加规则⑦（dirpath==EX.rstrip(sep) 同判）恢复 198。坑首次从"读数据"迁移到"排除逻辑本身"。严格 ^capture_type: 198 / pattern 17 / idea 5 / article 19 / visual-intel 2 / question 0 / number 0 / 无标注 155 / 有标注 43，逐项同 12/08 零变化；used_by 5 文件 12 边（CHIEF2/INDEX3/character-consistency1/04-11摘要2/05-31摘要4）
+- 连接：0（NEW×OLD=0×0 → 明说没强连接，Top2 ⭐⭐ 亦空，不凑数）；按 skill 边界本应只出 2 节、按用户指令出 6 节，连接节以元层实测 3 条承载（#1 第7次尺子坏掉×第6次：被禁止的地方成新故障面 / #2 CHIEF 挂 192 天老 question「200篇变形吗/阈值150合理吗」×今日实测 198+假增长：你问错层级 / #3 12/08「纪律写进代码」×12/07 同款 idea：守门员只拦不修），已声明口径差第 33 天
+- 今日独有发现（第 7 次尺子坏掉，坑首次迁移到排除区第 1 天）：前 6 次坏点全在"读数据"（capture_type 前缀 / used_by 正则），今天第一次坏在"排除区"——skill 明令不扫 wiki/_archive，而恰恰是为落实这条禁令写的那行代码错了。禁令不消灭故障面，只把它转移到实现禁令的代码上；7 次坏掉 0 条规则进 skill（§3.3 至今空），assert 从装饰→救场→唯一守门员，只喊停不补洞
+- 本周隐性 pattern：「观测者分不清现在和过去——被明令禁止的归档区穿透排除线，伪装成今日新增」（第 37 连）——从 12/07「只剩过去没有现在」→12/08「新增本身被注脚」→今天「过去穿透禁令装成现在（假增长199）」
+- 今天值得想的问题：尺子坏 7 次每次当场修好当场删脚本、没一次写进活过明天的 skill——为什么"今天一次跑通"永远不能证明规则完备？因为每次只证明今天没踩新坑，新坑永远藏在没写进清单的地方（前 6 次在数据里，今天在"禁止扫描"的排除逻辑里）；你积累的不是经验，是只记最近跟头、摔完就删的病历。（次层：每条"明令禁止"是否都制造一个没人测过的故障面——因为必须为禁止写代码，而那段代码既不在禁止之列也从未被审？）
+- 缺口新增：第 7 次尺子坏掉（排除区尾斜杠）第 1 天 / skill §3.3 仍 0 条（延续：追问建议写 skill 第 24 天 / CHIEF 槽位空置 192 天 / constraints 空数组 40 天 / 回退池名存实亡 36 天 / 自动化不对称稳态 28 天 / NEW 指标失真第 2 天 / skill 口径差 33 天 / git status 663）
 - 未推送企微；未回填 used_by；纯只读，未改任何历史文件（仅新增 brief + log 本区块）
