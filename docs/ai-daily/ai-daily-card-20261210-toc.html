@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+
+
+<div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.10 &middot; 星期四 &middot; 第 122 期 &middot; 8 条速报</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Ledger · Canvas · Ecosystem</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>🚀 账本 · 画笔</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>英伟达补 10-Q</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>Midjourney V9</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>Gemini 4 进第三方</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Energy · Defense · Localization</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>💧 能耗 · 出海</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">1.</span>OpenAI 能耗账本</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">2.</span>Cloudflare 审计</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">3.</span>天工配音台</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Collaboration · Video</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🤝 协同 · 成片</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">1.</span>Agent Cast</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">2.</span>FLUX 3.1 Video</a>
+  </div>
+
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.10 &middot; Thu &middot; Issue 122</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>AI 一边低头补财报、算清每一度电，一边昂头把创作推到「边打字边出图」和「一集短剧说 38 种语言」——同一天里，账本和画笔各跑各的</strong> —— <strong>账本线</strong>英伟达补交 10-Q、黄仁勋年薪降到 1 美元、风险因素从 3 项涨到 11 项，OpenAI 首次公布单次查询 0.33 瓦时的能耗账；<strong>画笔线</strong>Midjourney V9 边打字边出图、思考模式自查重画，昆仑万维配音台让短剧一集说 38 种语言，FLUX 3.1 Video 把主视觉变成有声短片；<strong>生态线</strong>谷歌把 Gemini 4 住进 7 款第三方编码工具，卡兹克让 Agent 互相派活，Cloudflare 把安全审计交给代码。一句话：巨头补财报、AI 算能耗，Midjourney 边打字边出图，短剧一集能说 38 种语言</p>
+    <div class="header-meta">
+      <span class="meta-tag">📉 账本 · 画笔 · 生态</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">💧 能耗 · 出海 · 安全</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🤝 协同 · 成片</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.10 &middot; 第 122 期</span>
+    </div>
+  </div>
+
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Ledger · Canvas · Ecosystem</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">📉 账本 · 画笔 · 生态</div>
+    <div class="section-sub">巨头低头补财报，创作工具昂头狂飙，订阅走向跨工具通用</div>
+
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">英伟达赶在 5 天宽限期最后一天补交 10-Q，同时用 8-K 宣布复职 CEO 黄仁勋基本年薪降至 1 美元、放弃全部未归属股权（约 1.89 亿美元），并承认财务报告内控存在「重大缺陷」、不再依赖普华永道此前内控审计意见。风险因素从上季 3 项激增至 11 项：为数据中心建设承担最高 1180 亿美元担保（含为 OpenAI 关联客户 1050 亿额度）、持股约 1140 亿美元另有 200 亿承诺、三季度后又投 110 亿、非上市证券减值 18 亿、H200 对华计提 4 亿亏损，首次警告 129.3 亿美元收购 Hugging Face 或受反开源游说受阻。9 日收 132.82 美元、市值 3.2 万亿美元</span>
+        <span class="card-tag">📉 海外 / 行业事件 / P0</span>
+      </div>
+      <div class="card-desc">当地时间 12 月 9 日，英伟达赶在 5 天宽限期最后一天向 SEC 补交了延期超 20 天的 <strong>10-Q</strong>，同时用 8-K 宣布复职 CEO 黄仁勋基本年薪降至 <strong>1 美元</strong>、放弃全部未归属股权（按 11 月 11 日收盘价约值 1.89 亿美元）——此前三个财年他年薪每年都超 3400 万美元。消息后股价盘后一度跌超 5% 后转涨约 2.9%。<strong>①内控「重大缺陷」</strong>：承认高管未主动申报利益冲突、举报渠道升级机制有缺陷，不再依赖普华永道此前内控审计意见；董事会称无证据表明违法、白宫曾保证复职无国安顾虑。<strong>②风险从 3 项涨到 11 项</strong>：数据中心担保最高敞口 1180 亿美元（含为 OpenAI 关联客户 1050 亿）、持股约 1140 亿另有 200 亿承诺、三季度后又投 110 亿、非上市证券减值 18 亿、H200 对华计提 4 亿亏损。<strong>③收购暗礁</strong>：首次警告 129.3 亿美元收购 Hugging Face 可能因反开源游说受阻，若波政府安全许可资格部分保密合同也可能保不住。<strong>④高管留人</strong>：CFO 克雷斯获 25 万津贴 + 2000 万 RSU，每位高管 1500 万 RSU。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">年薪降至</div><div class="data-value">$1</div></div>
+        <div class="data-chip"><div class="data-label">风险项</div><div class="data-value">11 项</div></div>
+        <div class="data-chip"><div class="data-label">担保敞口</div><div class="data-value">$1180 亿</div></div>
+        <div class="data-chip"><div class="data-label">市值</div><div class="data-value">$3.2 万亿</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">Midjourney 北京时间 12 月 10 日凌晨发布 V9 图像模型并设为默认版本，官方称今年第六次发布。换用全新基础模型，四大升级直击老用户痛点：①输入提示词时网页实时出图预览、边打字边看效果当场改词，减少反复抽卡；②把 LLM「思考模式」搬进生图（加 --thinking），先自查物体错误/布局偏差/人体结构/文字拼写再重画，代价是多耗 GPU、风格可能变「听话」；③全新 4K 放大器取代 Subtle/Creative，标清放大四倍、高清两倍统一到 4096 像素；④文字渲染跃升，官方样张能出段落级英文长句与简单示意图、跨年代海报排版，但小号东亚文字仍混乱码。提示词长度约 V8.2 四倍（约 1024 token），编辑仍走更新后的 V8.2 模型。不开放权重/API，仅网页/Discord；给历史老订户白送 25 张体验图</span>
+        <span class="card-tag">🎨 海外 / 图像生成 / P0</span>
+      </div>
+      <div class="card-desc">北京时间 12 月 10 日凌晨，Midjourney 发布 <strong>V9</strong> 图像模型并设为默认，官方称这是今年第六次发布。V9 换用全新基础模型（非 V8.2 增量），四大升级几乎全冲着老用户「停订阅」的痛点去：①<strong>实时预览 + 思考模式</strong>，网页输入提示词时画面就跟着成形、构图不对当场改词；加 <code>--thinking</code> 开启思考模式，画完先自查物体错误/布局偏差/人体结构/文字拼写再重画一版，代价是多耗 GPU、画面可能「没那么有风格」；②<strong>文字与排版补短板</strong>，官方 4K 样张里一战火车站海报五行粗衬线长句一字不差、维也纳音乐会海报顺手画出小五线谱，大号繁体中文标题也写对了，但小号东亚文字仍混着伪字；③<strong>4K 放大与新编辑模型</strong>，标清放大四倍、高清两倍统一到 4096 像素，跨场景人脸与角色一致性再上一档；④提示词长度约 V8.2 四倍（约 1024 token）。不开放权重/API，仅网页/Discord，历史老订户白送 25 张体验图，新用户仍需订阅（10/30/60/120 美元四档），官方提醒海报文案仍需人工校对。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">实时预览</div><div class="data-value">边打字边出图</div></div>
+        <div class="data-chip"><div class="data-label">思考模式</div><div class="data-value">--thinking</div></div>
+        <div class="data-chip"><div class="data-label">4K 放大</div><div class="data-value">4096px</div></div>
+        <div class="data-chip"><div class="data-label">提示词</div><div class="data-value">约 1024 token</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">谷歌 12 月 9 日启动新试点：个人版 Google AI Ultra 订阅者可在 7 款第三方编码 Agent——Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi——中直接调用 Gemini 4 系列模型，试点至 2027 年 1 月 9 日。用户在模型设置选「Google AI Ultra plan」、浏览器授权个人 Gmail 账号即可，各工具共享一份独立月度额度、不占用 Antigravity/Gemini App/AI Studio 现有额度，用尽后可接自己的 API key。开放 4 款模型分工：Neon 深度推理、Carbon 最难长周期、Hydrogen 日常交互式编码、Gemini 3.5 Flash-Lite 低延迟高吞吐。连接只授予推理权限，不给 Gmail/Drive/Chat/账单/API key 访问权。今日 aihot.news 热度榜第 3（+10140，标「新」）</span>
+        <span class="card-tag">🌐 海外 / 生态开放 / P0</span>
+      </div>
+      <div class="card-desc">谷歌 12 月 9 日启动 30 天试点（至 2027 年 1 月 9 日）：个人版 <strong>Google AI Ultra</strong> 订阅者可在 Amp、Vercel fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi 共 <strong>7 款</strong>第三方编码 Agent 里直接调用 Gemini 4 系列模型，各工具共享一份独立月度额度、不占用 Antigravity/Gemini App/AI Studio 现有额度。今日 aihot.news 热度榜第 3（+10140，标「新」）。<strong>①接入方式</strong>：模型设置选「Google AI Ultra plan」、浏览器授权个人 Gmail 账号，每 7 天重授权；额度用尽可接自己的 API key 继续。<strong>②四模型分工</strong>：Neon 深度推理端到端、Carbon 攻最难长周期项目、Hydrogen 日常交互式编码、Gemini 3.5 Flash-Lite 管低延迟高吞吐轻量任务。<strong>③权限边界</strong>：只授予推理权限，不给 Gmail/Drive/Chat/Gemini 对话/账单/API key 访问权；资格严格限个人订阅者与家庭组付款人，Workspace/教育/商业版不可用。<strong>④小心条款</strong>：第三方请求按 Gemini API 未付费条款处理，提示词、代码上下文、工具调用与回复可能被记录用于改进模型，官方提醒勿用于保密代码。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">第三方 Agent</div><div class="data-value">7 款</div></div>
+        <div class="data-chip"><div class="data-label">试点截止</div><div class="data-value">2027-01-09</div></div>
+        <div class="data-chip"><div class="data-label">开放模型</div><div class="data-value">4 款</div></div>
+        <div class="data-chip"><div class="data-label">热度榜</div><div class="data-value">+10140</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. Energy · Defense · Localization</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">💧 能耗 · 安全 · 出海</div>
+    <div class="section-sub">算清每一度电、让代码自证安全、短剧一集说 38 种语言</div>
+
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">OpenAI 12 月 9 日发布技术报告，首次基于 2026 年 7 月真实请求与三家云厂商数据中心记录，估算 ChatGPT 与 Codex 单次查询的电力、水与碳排放（采样 0.1%、覆盖超四分之一推理算力）。典型（中位）查询耗电 0.33 瓦时（约电视开机 15 秒）、数据中心现场耗水 0.002 毫升（约一粒芝麻）、美国电网碳排 0.15 克 CO₂；但均值高达 2.9 瓦时、现场耗水 0.97 毫升，被 Codex 等少量长耗时复杂任务拉高。算上发电用水后跳升：美国中位 0.91 毫升、均值 11 毫升，总水足迹约为现场耗水的 5–9 倍。是业内首个同时统计现场用水与发电间接用水的研究；3–7 月靠软件优化使单次平均耗电降 27%、现场用水降 49%，但不含模型训练/API/芯片制造/数据中心建设</span>
+        <span class="card-tag">💧 海外 / 数据中心 / P1</span>
+      </div>
+      <div class="card-desc">OpenAI 12 月 9 日发布技术报告，首次基于 2026 年 7 月真实请求与三家云厂商记录，估算 ChatGPT 与 Codex 单次查询的电力、水与碳排放——采样 0.1% 查询、覆盖超四分之一推理算力，是业内首个同时统计数据中心现场用水与发电间接用水的研究。<strong>①中位数 vs 均值</strong>：典型查询耗电 <strong>0.33 瓦时</strong>（约电视开机 15 秒）、现场耗水 0.002 毫升、美国电网碳排 0.15 克 CO₂；但均值达 2.9 瓦时、现场耗水 0.97 毫升，被 Codex 等少量长耗时复杂任务拉高，第 90 百分位耗电 2.7 瓦时。<strong>②发电用水才是大头</strong>：算上发电环节，美国单次中位 0.91 毫升、均值 11 毫升（剔除水电则 0.55/5.7 毫升），总水足迹约为现场耗水的 5–9 倍。<strong>③效率在提升但口径有限</strong>：3–7 月靠软件优化使单次平均耗电降 27%、现场用水降 49%，同期 token 消耗还在涨；但不含模型训练/API/芯片制造/数据中心建设——若把某旗舰型号预训练分摊，每请求还要再加约 2.43 瓦时。<strong>④未独立验证</strong>：外部审阅者称未获底层数据与代码，WIRED 提示智能体任务增长可能抵消单次节能红利。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">中位耗电</div><div class="data-value">0.33 Wh</div></div>
+        <div class="data-chip"><div class="data-label">中位现场水</div><div class="data-value">0.002 mL</div></div>
+        <div class="data-chip"><div class="data-label">发电用水均值</div><div class="data-value">11 mL</div></div>
+        <div class="data-chip"><div class="data-label">耗电降幅</div><div class="data-value">27%</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">Cloudflare 12 月 9 日开源新版 security-audit-skill（MIT 协议），把审计编排从「提示词求模型自觉」改为代码 harness——脚本负责预估规模/拆单元/合并/出报告，模型只做只读审查与独立核查。每个代码单元配只读审查者看两遍（顺现有路径 + 找缺失校验），再由独立核查器回源码确认输入控制/后果/前提，无法定论标「不明确」；还会把可串联的两个弱点作为漏洞链上报、按最终可达后果评级。红队用自家 10 个已修复真实漏洞盲测：一次运行（约 190 美元、每仓库约 19 美元）找到 7 个 + 第 8 个关键部分，漏掉 2 个都在未读的第三方库；同一代码两次运行一致率近 90%，对比所测开源工具第二高的约 50%。典型服务全量审计 15–100 美元，可在 OpenCode/Claude Code/Codex/oh-my-pi 上跑。该 skill 今年 6 月初版已超 8 万 GitHub star</span>
+        <span class="card-tag">🔐 海外 / AI 安全 / P1</span>
+      </div>
+      <div class="card-desc">Cloudflare 12 月 9 日开源新版 <strong>security-audit-skill</strong>（MIT 协议），核心是把审计编排从「提示词求模型自觉」改成代码 harness——脚本负责预估规模、拆单元、合并、出报告，模型只做只读审查与独立核查。该 skill 今年 6 月初版已超 <strong>8 万 GitHub star</strong>，是平台星标最多的安全技能。<strong>①不靠模型自己管自己</strong>：旧版翻车过「模型声称成功执行漏洞利用、实际什么都没跑，第二个模型还认可」；新版把确定性工作全交给脚本，每个单元配只读审查者看两遍（顺现有路径 + 找缺失校验），再由独立核查器回源码确认谁能控输入、后果与前提，无法定论标「不明确」。<strong>②识别漏洞链</strong>：把可串联的两个弱点作为一条链上报、按最终可达后果评级、指出最易切断一环。<strong>③盲测数据</strong>：自家 10 个已修复真实漏洞一次运行（约 190 美元、每仓库约 19 美元）找到 7 个 + 第 8 个关键部分，漏掉的 2 个都在未读第三方库；同一代码两次运行一致率近 90%，对比所测开源工具第二高的约 50%。<strong>④可用成本</strong>：典型服务全量审计 15–100 美元、增量约五分之一，可在 OpenCode/Claude Code/Codex/oh-my-pi 上跑，无需专用安全模型。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">盲测命中</div><div class="data-value">7/10</div></div>
+        <div class="data-chip"><div class="data-label">一致率</div><div class="data-value">~90%</div></div>
+        <div class="data-chip"><div class="data-label">每仓库成本</div><div class="data-value">$19</div></div>
+        <div class="data-chip"><div class="data-label">GitHub star</div><div class="data-value">8 万+</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">昆仑万维旗下 SkyProduction 天工工作台 12 月 10 日正式上线「配音台」，官方称行业首家打通「38 种语言译制→智能配音→试听校对→成片交付」全流程的一站式工作台，配音低至 2 元/分钟。面向短剧出海给两种模式：「多语译制」一集短剧一次生成多语种配音版本，角色原声线/配乐/环境声保留，源语言自动识别、目标语言可逐个多选或按欧美/东南亚/日韩/拉美/中英成组一键选，同播放位切换原片与各语言版、双语字幕并排对照，译句偏长标出并可点一下提速对齐；「成片配音」面向已有视频对白重配/无声片补声，支持 SRT 字幕或粘贴台词，提供只换角色配音、角色+音乐音效、仅角色纯人声三种模式。入口 skyproduction.cn/voice-studio</span>
+        <span class="card-tag">🇨🇳 中国 AI / 创作工具 / P1</span>
+      </div>
+      <div class="card-desc">昆仑万维旗下 SkyProduction 天工工作台 12 月 10 日正式上线「<strong>配音台</strong>」，官方称行业首家打通「38 种语言译制→智能配音→试听校对→成片交付」全流程的一站式工作台，配音低至 <strong>2 元/分钟</strong>。<strong>①多语译制</strong>：一集短剧一次生成多个语种配音版本，角色原声线、配乐与环境声保留；源语言自动识别、目标语言可逐个多选或按欧美/东南亚/日韩/拉美/中英成组一键选。<strong>②可校对可验收</strong>：同一播放位可切换原片与各语言版、双语字幕并排对照，译句偏长会标出并可点一下提速对齐、让口型节奏对得上，每个语种单独验收、合格即导出。<strong>③成片配音模式</strong>：面向已有视频的对白重配、无声片补声，支持 SRT 字幕或粘贴台词，提供只换角色配音、角色+音乐音效、仅角色纯人声三种模式。<strong>④音色资产</strong>：官方音色库覆盖多语种与声音类型，也支持上传音频做音色参考、把常用音色存为资产供系列剧集复用。入口 skyproduction.cn/voice-studio。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">支持语言</div><div class="data-value">38 种</div></div>
+        <div class="data-chip"><div class="data-label">配音价格</div><div class="data-value">2 元/分</div></div>
+        <div class="data-chip"><div class="data-label">模式</div><div class="data-value">译制+成片</div></div>
+        <div class="data-chip"><div class="data-label">字幕对照</div><div class="data-value">双语并排</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. Collaboration · Video</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">🤝 协同 · 成片</div>
+    <div class="section-sub">让 Agent 互相派活，把主视觉直接变成有声短片</div>
+
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">数字生命卡兹克 12 月 9 日开源自用的 Agent 调度 Skill「Agent Cast」（MIT 协议，github.com/KKKKhazix/khazix-skills/tree/main/agent-cast），让用户在 Claude Code、Codex、Antigravity 等原有 Agent 客户端里一句话调用其他 Agent 协同，无需切窗口复制粘贴。安装只需把一段 prompt 发给主控 Agent，它不到 1 秒扫描本机已装的 Agent 产品，列出可调用助手、适用场景与各场景默认派给谁。「御三家」互相调用完整支持；另做 ACP 协议适配层，只要 Agent 提供符合协议的接口就能收发任务、续接会话，国内 DeepSeek Harness、ZCode、CodeBuddy、Qwen Code、Kimi Code、MiniMax Code 及 Hermes Agent/OpenClaw/pi 均可接入。Skill 只管「怎么规划、怎么派活、回来怎么处理」，各家上下文/缓存/工具/会话仍归各家 Harness。作者归纳五类协同场景，第一类「各出一份方案」强调独立——派任务只给原始需求、绝不透露自己已想好的方案以避免锚定。今日 aihot.news 首页精选（评分 72）</span>
+        <span class="card-tag">🤝 中国 AI / Agent / P2</span>
+      </div>
+      <div class="card-desc">数字生命卡兹克 12 月 9 日开源自用的 Agent 调度 Skill「<strong>Agent Cast</strong>」（MIT 协议），让用户在 Claude Code、Codex、Antigravity 等原有客户端里一句话调用其他 Agent 协同，无需切窗口复制粘贴。今日 aihot.news 首页精选（评分 72）。<strong>①零改造安装</strong>：把一段 prompt 发给主控 Agent 即可，它不到 1 秒扫描本机已装 Agent，列出可调用助手、适用场景与各场景默认派给谁。<strong>②ACP 协议打通长尾</strong>：「御三家」互相调用完整支持；另做 ACP 适配层，只要 Agent 提供符合协议的接口就能收发任务、续接会话，国内 DeepSeek Harness、ZCode、CodeBuddy、Qwen Code、Kimi Code、MiniMax Code 及 Hermes Agent、OpenClaw、pi 都能接入。<strong>③只管调度不管存储</strong>：Skill 只负责「怎么规划、怎么派活、回来怎么处理」，各家上下文、缓存、工具、会话仍归各家 Harness。<strong>④五类协同场景</strong>：第一类「各出一份方案」特意强调独立——派任务只给原始需求与必要背景约束，绝不把自己已想好的方案透露给对方，避免锚定判断。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">开源协议</div><div class="data-value">MIT</div></div>
+        <div class="data-chip"><div class="data-label">互调</div><div class="data-value">御三家</div></div>
+        <div class="data-chip"><div class="data-label">适配协议</div><div class="data-value">ACP</div></div>
+        <div class="data-chip"><div class="data-label">首页精选</div><div class="data-value">评分 72</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">Black Forest Labs 发布 FLUX 3.1 Video 参考图生视频模型，可在一次请求里同时组合图片、视频片段与音频生成带声音的视频，并保持角色与产品在多个镜头间的一致性，今日上线 fal 平台并给五折、支持 720p 原生生成再放大至 4K。对广告与概念片而言，这把「一张主视觉→一段有声短片」的链路进一步压缩。需注意与第 118 期 FLUX 3.1 图像版（3 秒出图）区隔——本次是同一版本号下的视频生成新模态，不是图像模型的再升级</span>
+        <span class="card-tag">🎬 海外 / 视频生成 / P1</span>
+      </div>
+      <div class="card-desc">Black Forest Labs 发布 <strong>FLUX 3.1 Video</strong> 参考图生视频模型，可在一次请求里同时组合图片、视频片段与音频生成带声音的视频，并保持角色与产品在多个镜头间的一致性，今日上线 fal 平台并给五折、支持 720p 原生生成再放大至 4K。<strong>①多模态一次成片</strong>：图片、视频片段、音频可一次请求组合，输出带声音视频，省去后期对齐音画环节。<strong>②角色/产品一致性</strong>：主打跨镜头保持主体一致，适合同一角色或产品反复出镜的宣传短片。<strong>③可用性与价格</strong>：已上线 fal 平台、首周五折，720p 原生生成后可放大到 4K。<strong>④区隔说明</strong>：与第 118 期 FLUX 3.1 图像版（3 秒出图）不同，本次是同一版本号下的视频生成新模态，而非图像模型再升级。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">生成方式</div><div class="data-value">参考图生视频</div></div>
+        <div class="data-chip"><div class="data-label">一致性</div><div class="data-value">跨镜头</div></div>
+        <div class="data-chip"><div class="data-label">原生分辨率</div><div class="data-value">720p→4K</div></div>
+        <div class="data-chip"><div class="data-label">首发平台</div><div class="data-value">fal 五折</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这 8 条凑在一起，像极了 AI 的<strong>两副面孔</strong>：一面是英伟达补财报、黄仁勋领 1 美元、OpenAI 逐瓦时算账——巨头们低头翻账本；另一面是 Midjourney 边打字边出图、天工让短剧说 38 种语言、FLUX 把主视觉变成有声短片——创作工具昂头狂飙。</p>
+    <p><strong>① 账本 · 画笔 · 生态（#1–#3）</strong>。英伟达补交延期 10-Q、自曝内控重大缺陷、风险从 3 项涨到 11 项，黄仁勋年薪降至 1 美元并放弃 1.89 亿股权（#1）；Midjourney V9 把抽卡改成实时预览 + 思考模式自查重画 + 4K 放大（#2）；谷歌把 Gemini 4 住进 7 款第三方编码工具、订阅变跨工具通行证（#3）——<strong>巨头低头算账，创作工具昂头狂飙</strong>。</p>
+    <p><strong>② 能耗 · 出海 · 安全（#4–#6）</strong>。OpenAI 首次公布单次查询 0.33 瓦时的水电账、中位数与均值差近 9 倍（#4）；Cloudflare 把安全审计编排交给脚本、模型只做审查，10 漏洞盲测找到 7 个（#5）；昆仑万维配音台打通 38 语种译制到成片交付、低至 2 元/分钟（#6）——<strong>把 AI 从「能演示」熬成「能天天用、还算得清成本」</strong>。</p>
+    <p><strong>③ 协同 · 成片（#7–#8）</strong>。卡兹克开源 Agent Cast 让 Claude/GPT/Gemini 在各自客户端互相派活、用 ACP 接管国产 Agent（#7）；FLUX 3.1 Video 一次请求组合图文音生成带声短片、保持角色跨镜头一致（#8）——<strong>多模型协同和一键成片，正成为宣发团队的日常工具</strong>。</p>
+    <p>说到底：今天真正值得咂摸的是这个反差——AI 已经能把短剧译成 38 种语言、把主视觉变成有声短片，而人类能做的，是先把账本算清、把护栏补上。</p>
+    <p>一句话：<strong>巨头补财报、AI 算能耗，Midjourney 边打字边出图，短剧一集能说 38 种语言</strong></p>
+    <p>今天最高分给到 <strong>#1 英伟达补交 10-Q（9.5 / P0）</strong>：内控重大缺陷、风险从 3 项涨到 11 项、黄仁勋年薪降到 1 美元、1180 亿美元担保敞口——这是今天对行业格局冲击最大、也最值得关注的一条。</p>
+    <p>五条可执行线索：<strong>① KV 做分层可复用稿</strong>——按 #2 用 V9 实时预览定构图、英文复古海报排版与 4K 放大出版本物料，中文小字人工校对；<strong>② 算力成本算细账</strong>——按 #4 把「抽卡式反复重试」改成先小样验证再放大，省预算也省算力；<strong>③ 多语种素材本地化</strong>——按 #6 用天工配音台做版本/角色 PV 的多语样片，品牌角色音色固化成资产保一致；<strong>④ 多方案独立比稿</strong>——按 #7 让不同模型各出方案再汇总评审，把调度沉淀成团队 Skill；<strong>⑤ 主视觉延展短片</strong>——按 #8 拿一张角色 KV 试出带声短片样片，用于版本预热与投流 A/B，商用授权逐条确认。</p>
+  </div>
+
+</div>
+</div>
+</div>
+</div>
+
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
