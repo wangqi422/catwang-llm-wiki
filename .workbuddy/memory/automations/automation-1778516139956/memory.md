@@ -2,7 +2,24 @@
 
 > automation id: `automation-1778516139956`
 > skill: `xiaoqi-ai-daily`（五阶段全流程）
-> 最新运行：2026-10-29 09:42（第 82 期 · 3/3 群成功）
+> 最新运行：2026-12-11 09:50（第 123 期 · 3/3 群成功）
+
+## 2026-12-11（周五 · 第 123 期）执行摘要
+
+- **结果**：全链路通过，**3/3 群成功**（群 A + 群 B + 竞品视觉日报群），markdown_v2 单条 209 字节；评分均值 8.85（9.5/9.3/9.1/8.9/8.8/8.6/8.4/8.2）
+- 五阶段均达标：AI HOT **3 页 279 条去重 273 条**（hasMore=false，覆盖完整 24h 2026-12-10T01:39Z→12-11T01:11Z）→ 中英 WebSearch 定向核实 7 轮（8 条全部有官方/权威来源）→ 8 条选题 → MD（218 行）→ TOC H5（42633B / 8 卡 / 3 章节 / 10 项校验全过）→ URL 200（跨日对照 12-10 H5+index 均 200 → sleep 30s 后今日 curl 首轮即 200，线上本地均 42633B **0 字节差** + WebFetch 二次确认 8 卡/lead/编辑点评/返回归档）→ 海报一条龙（964.9KB/1440×1920，Pages 第 6 次检测 200）→ 推 3/3 群
+- Commits：`dcff288`（MD/H5/归档）、`b401722`（海报）、`ef31266`（log.md），均 push 成功，gh api 远端 sha 与本地一致
+- 主线：AI 一边给自己装刹车，一边把手伸进细胞、大脑和工厂 —— Anthropic 上调失控风险至「低」/自动化研发至「不确定」、Model 7 能力跃升、预训练推迟到 2027 年 1 月 + 14 天等待期（9.5/P0，hero）+ OpenAI CryoAnalysisBench / GPT-6.2 Astra 断网自写代码几小时重建专家级蛋白结构（20S 3.5h 到 2.2 Å，60% 任务失败诚实披露，9.3/P0）+ Meta FAIR 通用脑模型 UBM（五种脑信号 / 11.3 万小时 / NeuralBench 五类第一）与脑感知解码器 BPD（30s fMRI 重建音视频，9.1/P0）+ 英国上诉法院判 Getty 败诉认定权重无罪（8.9/P0）+ Google Gemini Transcribe 1/Live 1 把字幕压到 0.19 美元/小时并当天换掉全站 YouTube 字幕（8.8/P0）+ Google 三星 41 克 AI 眼镜美韩开售 395 美元起（8.6/P0）+ BFL 九位数收购 mimic robotics 进军具身智能（8.4/P1）+ Kimi 首款 Flash 转国产芯片推理（8.2/P1）
+
+### 坑位新增（2026-12-11）
+
+- **memory 期号严重滞后，必须按仓库反推**：memory 最新写到 10-29 第 82 期，但仓库归档已到 12-10 第 122 期（中间 30+ 期跑完未更新 memory）。**定稿前必须 `grep date docs/ai-daily/index.html` 看 DATA 顶部 + 读最新 MD H1 反推期号，绝不照抄 memory 期号**（本次 12-10=122 → 今日 123）
+- **log.md 同日已有非日报条目**：今早 09:00 inward-brief 在 log.md 尾部（3817 行）写了今日条目，导致「查重 `## [2026-12-11`」误判为今日日报已存在。**查重要精确匹配「AIGC 每日速报」标题，且日报条目插在顶部（昨日日报前），inward-brief 等其它任务条目在尾部不冲突**
+- **head 模板 title 沿用旧日期**：`_h5_1210_head.txt` 的 title 仍是 2026.12.09（历期只换 body 不换模板 title），本次 replace 成 2026.12.11 并加前后比对防御；10 项校验（title 今日 / 旧日期残留 0 / `</head>`=1 / cards 8 / lead / edit-note / 期号 123×3 / back-to-top / 返回归档）全过
+- **AI HOT API 已迁移（2026-11-01 起）**：新端点 `aihot.news/api/v1/items`，参数 `take→limit`、`since→window=24h`、字段 `hasNext→page.hasMore`/`nextCursor→page.nextCursor`，且**必须 `--compressed`**（否则 406 Compression required）。响应 `items[].source` 是对象 `{name}`，`links[]` 是数组。本次 3 页 279 条即 hasMore=false
+- **查重 HIT 需看上下文**：Chrome 归档命中「Transcribe」（12-08 Cohere Transcribe 2，今日 Google Transcribe 不同产品）与「预训练推迟」（12-01 Anthropic 推迟六周旧叙事，今日是风险评级上调+推迟到 2027.01 新报告）——两个 HIT 均判新事件，靠 WebSearch 核实确认
+- **阶段 4 本次首轮即 200**：sleep 30s 后 curl 首轮命中（无需 gh run watch），线上本地 0 字节差；WebFetch 二次确认内容完整
+- 海报顶栏「均分 8.8」是生成器取整显示、MD 真实 8.85，属展示差异不阻断；ViewImage 确认海报与 H5 同源（暖纸底/四色点/粉 Hero/Cormorant 斜体序号 01/半透白卡）
 
 ## 2026-10-29（周四 · 第 82 期）执行摘要
 
@@ -845,3 +862,295 @@
 | 日期 | 状态 | 推送群数 | 备注 |
 |---|---|---|---|
 | 2026-11-15 | ✅ 成功 | 3/3（群 A + 群 B + 竞品视觉日报群） | 第 99 期；英伟达治理危机(9.4) + AMD MEXT(9.1) + OpenAI 具身重组(8.9) + 资本四笔(8.8) + WeatherNext 3(8.6) + 词元所(8.5) + Anthropic 原语(8.3) + AIGC 明码标价(8.1)；均分 8.7；**AI HOT 66 条/1 页周日低量 + 热度榜 3+17 补足**；一条龙第 7 次无人工干预跑通，Pages 第 6 次检测 200；归档 DATA 新条目必须带 url 字段 |
+
+## 2026-11-17（周二 · 第 101 期）执行摘要
+
+- **结果**：✅ 全链路通过（用户手动指定 `xiaoqi-ai-daily` 五阶段完整发布）。MD → TOC H5 → 归档 → git push（`e34f3e9`）→ URL 200（跨日对照 11-16 H5/index 均 200 → 今日首轮 404 → gh run watch 43997488687 成功 → curl 200 + WebFetch 二次确认第 101 期 / 星期二 / 8 卡 3 章节 32 chips / lead / 返回归档 / 交叉引用全对）→ 海报 push（`7237930`）→ **一条龙推群阶段中断后单独补推 3/3 群**（群 A / 群 B / 竞品视觉日报群，markdown_v2 209/4096 字节）→ log commit（`e495e8e`）+ H5/MD 措辞修正（`1183e66`）→ 三公网 URL 全 200
+- **产物**：MD `raw/daily-reports/AIGC_Daily_Report_20261117.md`（39.7KB）；H5 `docs/ai-daily/ai-daily-card-20261117-toc.html`（42653B / 8 卡 / 32 chips）；海报 `docs/ai-daily/ai-daily-poster-20261117.png`（718.2KB / 2880×3840 @2x）；归档 DATA 146 条（今日置顶含 url）
+- **主线**：模型拼效率，资本抢人，安全问责终于有了价钱 —— Qwen4-Max 正式发布 2.4T/71B 激活/成本降 58%(9.4/P0) + 混元 Hy4 flash 12B 激活/成本 1/20(8.8/P1) + Seedance 2.5 4K API 开放(8.3/P1) + AMD 82 亿收购 World Labs/李飞飞首席科学家(9.0/P0) + Corma 三个月 10 亿独角兽(8.6/P1) + Noeri 1.1 亿自进化/陈丹琦(8.5/P1) + 加州起诉 OpenAI 80 次失控(9.2/P0) + 黄仁勋辞任第三幕(8.9/P0)；均分 8.8
+- **AI HOT v1**：`aihot.news/api/v1/items?mode=all&window=24h&limit=100` 两页 200 条（hasMore=true）+ 热度榜 5 条（Qwen4-Max +49341 / 黄仁勋 +34228 / Hy4 flash +15137 / 加州诉讼 +13140 / Corma +11101）+ 8 轮 WebSearch
+- **查重**：Hy4 flash≠11-04 Hy4 正式版（不同型号）、World Labs≠第 97 期背景提及（今日为收购交割）、Qwen4-Max 预览→正式新阶段、黄仁勋连续剧第三幕——均正文写明
+- **坑位 1（一条龙中断）**：海报 push 后新 workflow 43997789535 的 Deploy 步骤报 `Found 0 artifact(s)`（Upload artifact 实际 success，GitHub Actions 瞬时抖动），PNG 3 分钟未就绪致脚本中断未推群。修复：`gh run rerun 43997789535` 重跑部署成功、PNG 200 → 改用 `push-poster.js --date` 单独补推（PNG 已 200 第 1 次检测即过）。经验：一条龙中断在推群前且海报已 push 时，重跑部署 + 单独 push-poster 补推即可，无需重跑一条龙
+- **坑位 2（tagline 抢匹配）**：海报正则 `一句话[：:]` 会匹配编辑点评①的「同一句话：」把 tagline 提取错；修复：正文「同一句话：」→「同一个逻辑：」（MD+H5 同步）后 tagline 正确为「模型拼效率资本抢人，安全问责终于有了价钱」。**今后写编辑点评避免在「一句话：」之前出现「同一句话：」等含该子串的表述**
+
+## 历史执行结果（追加）
+
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-17 | ✅ 成功 | 3/3（群 A + 群 B + 竞品视觉日报群） | 第 101 期；Qwen4-Max(9.4) + 加州起诉 OpenAI(9.2) + AMD×World Labs(9.0) + 黄仁勋第三幕(8.9) + Hy4 flash(8.8) + Corma(8.6) + Noeri(8.5) + Seedance 2.5 4K(8.3)；均分 8.8；AI HOT 200 条/2 页 + 热度榜 5；**一条龙推群阶段因 Deploy「Found 0 artifact(s)」瞬时故障中断 → gh run rerun + push-poster 单独补推 3 群**；tagline 正则抢匹配「同一句话：」→ 改「同一个逻辑」修复 |
+
+
+## 2026-11-18（周三 · 第 102 期）执行摘要
+
+- **结果**：✅ 全链路通过，一条龙脚本第 8 次全程无人工干预跑通。MD → TOC H5 → 归档 → git push（91365e0 MD/H5/归档、c720b49 海报、1d46769 log）→ URL 200（跨日对照 11-17 H5/index 均 200 排除 Pages 故障 → 今日首轮 404、部署 44217803492 in_progress → gh run watch 成功 → curl 第 1 轮 200 + WebFetch 二次确认第 102 期 / 星期三 / 8 卡 3 章节 32 chips / lead / 返回归档）→ 海报 push 3/3 群（群 A / 群 B / 竞品视觉日报群，markdown_v2 209/4096 字节）→ log.md 第 4 行追加
+- **产物**：MD 32.6KB；H5 39KB/432 行/8 卡/8 nav-sub/32 chips/3-3-2；海报 740.2KB/1440×1920；归档 DATA eval count=147
+- **主线**：从秀肌肉到报价格 —— GPT-6.2 Astra+Sol(9.5) + 微软 Ignite MAI 七连发(9.4) + 英伟达 Q3 财报 1158 亿(9.3) + Anthropic IPO 提价(9.0) + Gemini 上线 Search(8.7) + Kling Image 4.0(8.6) + Suno Visuals(8.4) + Agent 集群(8.2)；均分 8.9
+- **采集**：AI HOT v1 两页 200 条 + 热度榜 Top5（GPT-6.2 +65617 居首）+ 8 轮中英 WebSearch
+- **查重**：GPT-6.2/MAI/Kling/Suno 等零命中；Anthropic IPO(14)/Gemini Hydrogen(3)/H200(7) 为连续剧新阶段，正文写明区隔
+- **坑位**：无新坑。阶段 4 首轮 404 仍是 Pages 部署延迟惯例（跨日对照 + gh run watch 解决）；push-poster --dry 需 PNG 先存在（一条龙 dry 不打印凭据）；tagline 取 MD「一句话：」27 字正常渲染。三公网 URL 全 200，remote/local SHA 一致（1d46769）
+
+## 历史执行结果（追加）
+
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-18 | ✅ 成功 | 3/3（群 A + 群 B + 竞品视觉日报群） | 第 102 期；GPT-6.2 Astra+Sol(9.5) + MAI 七连发(9.4) + 英伟达 Q3 财报(9.3) + Anthropic IPO 提价(9.0) + Gemini Search(8.7) + Kling Image 4.0(8.6) + Suno Visuals(8.4) + Agent 集群(8.2)；均分 8.9；AI HOT 200 条/2 页 + 热度榜 Top5；一条龙第 8 次无人工干预跑通，Pages PNG 第 6 次检测 200；阶段 4 首轮 404 → gh run watch 后 curl 第 1 轮 200 |
+
+## 2026-11-19（周四 · 第 103 期）执行摘要
+
+- **结果**：✅ 全链路通过，一条龙脚本第 9 次全程无人工干预跑通。MD → TOC H5 → 归档 → git push（e2e3864 MD/H5/归档、9ae66d6 海报、a1eaa7f log）→ URL 200（跨日对照 11-18 H5/index 均 200 排除 Pages 故障 → 今日首轮 404、部署 44438988737 in_progress → gh run watch 成功 → curl 第 1 轮 200 + WebFetch 二次确认 title=2026.11.19 / 第 103 期 / 星期四 / 8 卡 3 章节 / lead / 返回归档）→ 海报 push 3/3 群（群 A / 群 B / 竞品视觉日报群，markdown_v2 单条 209/4096 字节）
+- **产物**：MD raw/daily-reports/AIGC_Daily_Report_20261119.md（30.7KB）；H5 docs/ai-daily/ai-daily-card-20261119-toc.html（38KB / 8 卡 / 3 章节 3-3-2 / </head>=1 / 无残留 11.18）；海报 docs/ai-daily/ai-daily-poster-20261119.png（773.8KB / 1440×1920）；归档 DATA eval count=148
+- **主线**：敲钟、换帅、定价权——AI 从模型竞赛走向资本与版图 —— Anthropic IPO 定价 83 美元/募资 813 亿/估值 1.5 万亿/ANT 登陆纳斯达克创史上最大 IPO(9.4) + Gemini 4 Neon 编程榜 58.6 登顶/成本低32%/快3倍(9.3) + OpenAI×AMD 14% PPA 造芯/Jalapeño 流片(9.1) + Palo Alto 45 亿收购 Applied Compute(8.9) + 英伟达治理第三幕/董事会拒复职/20万请愿/美方 Megaspeed 联合声明(8.7) + 地平线 LoFT 视频几何基座(8.5) + Perplexity Monitor/Context API(8.3) + 商汤 U1 Pro 登 DesignArena 第二(8.1)；均分 8.8
+- **采集**：AI HOT v1 mode=all&window=24h&limit=100 两页 200 条（hasMore=true）+ 热度榜 Top5（GPT-6.2 +115654 / 黄仁勋 +70351 / Neon +45447 / Anthropic IPO +43378 / 英伟达Q3 +22145）+ 6 轮中英 WebSearch
+- **查重**：Neon/Applied Compute/LoFT/Monitor/Context API/U1 Pro 零命中；**AI HOT#13「DNS 漏洞停训 11 天」为历史旧事件复述已剔除**；Anthropic IPO（连续剧终章·数据全更新）、Jalapeño（AMD 14%PPA 新进展）写明区隔
+- **坑位**：无新坑。阶段 4 首轮 404 仍为 Pages 部署延迟惯例（跨日对照 + gh run watch 解决）；tagline 从 MD「一句话：」正确提取「敲钟、换帅、抠芯片…」无抢匹配；log.md 存在今早 09:00 inward-brief 的 `## [2026-11-19`，存在性检查需用精确日报标题避免误判跳过
+- **视觉确认**：ViewImage 通过，暖纸底 #F2EEDF + 四色圆点 + 粉色 Hero + 半透白卡 + Cormorant 斜体序号 + 底部四色数据卡，与 H5 同源；三公网 URL 全 200，remote/local SHA 一致（a1eaa7f）
+
+## 历史执行结果（追加）
+
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-19 | ✅ 成功 | 3/3（群 A + 群 B + 竞品视觉日报群） | 第 103 期；Anthropic IPO 83 美元(9.4) + Gemini 4 Neon(9.3) + OpenAI×AMD 14%PPA(9.1) + Palo Alto 收购(8.9) + 英伟达治理第三幕(8.7) + 地平线 LoFT(8.5) + Perplexity API(8.3) + 商汤 U1 Pro(8.1)；均分 8.8；AI HOT 200 条/2 页 + 热度榜 Top5；DNS 停训旧事件复述已剔除；一条龙第 9 次无人工干预跑通，PNG Pages 第 6 次检测 200；阶段 4 首轮 404 → gh run watch 后 curl 第 1 轮 200 |
+
+## 2026-11-20（周五 · 第 104 期）执行摘要
+
+- **结果**：✅ 全链路通过，一条龙脚本第 10 次全程无人工干预跑通。MD → TOC H5 → 归档 → git push（9e91cce MD/H5/归档/生成脚本、4923da9 海报、5a64755 log+均分修正）→ URL 200（跨日对照 11-19 H5/index 均 200 排除 Pages 故障 → 今日首轮 404、部署 44656923665 in_progress → gh run watch 成功 → curl 第 1 轮 200 + WebFetch 二次确认第 104 期/星期五/8 卡 3 章节/lead/返回归档）→ 海报 push（4923da9）→ 推 3/3 群（群 A / 群 B / 竞品视觉日报群，markdown_v2 单条 209/4096 字节）→ log.md 更新（5a64755）
+- **产物**：MD 31.5KB；H5 39.4KB/432 行/8 卡/32 chips；海报 824.3KB/1440×1920；归档 DATA eval count=149
+- **主线**：钟声落地，智能体抢桌面，世界模型开门 —— Anthropic IPO 首日收涨 17.07%(9.5) + Genie 4 世界模型(9.3) + Gemini Mac computer use(9.0) + GPT-Live-1.1 API(8.9) + 英伟达停供中国含 H200+传票+SEC(8.7) + Codex Performance Factory(8.5) + 腾讯 Hy4 上线 Together AI(8.3) + AI 安全问责升温(8.1)；均分 8.8
+- **采集**：AI HOT news v1 两页 200 条 + virxact SSR HTML + 6 轮中英 WebSearch
+- **坑位 1（均分不一致）**：MD 概览表 8 条评分和应为 8.8（70.3÷8），初期误写 8.7、海报生成器从概览表算出 8.8 —— 发现后修正 MD 与 log。教训：写 MD 时先心算评分均值再填，避免与海报口径不符
+- **坑位 2**：无其他新坑；阶段 4 首轮 404 为 Pages 部署延迟惯例；tagline 从 MD「一句话：」正确提取「钟声落地，智能体抢桌面，世界模型开门」；三公网 URL 全 200，remote/local SHA 一致（5a64755）
+
+## 历史执行结果（追加）
+
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-20 | ✅ 成功 | 3/3（群 A + 群 B + 竞品视觉日报群） | 第 104 期；Anthropic IPO 首日(9.5) + Genie 4(9.3) + Gemini Mac Computer use(9.0) + GPT-Live-1.1(8.9) + 英伟达停供中国(8.7) + Codex 性能工厂(8.5) + 腾讯 Hy4 出海(8.3) + AI 安全问责(8.1)；均分 8.8；AI HOT 200 条/2 页 + 6 轮搜索；一条龙第 10 次无人工干预跑通，PNG Pages 第 6 次检测 200；MD 均分 8.7→8.8 修正 |
+## 2026-11-21（周六 · 第 105 期）执行摘要
+
+- **结果**：✅ 全链路通过，一条龙脚本第 11 次全程无人工干预跑通。MD → TOC H5 → 归档 → git push（78af6e9 MD/H5/归档、a4e28d1 海报、005a446 log）→ URL 200（跨日对照 11-20 H5 在线 200 排除 Pages 故障 → 今日首轮 404 → 部署 workflow 44851167690 首跑失败「No artifacts named github-pages」（Actions 瞬时抖动，同 11-17 Found 0 artifact(s)）→ gh run rerun 后 deploy 37s 成功 → WebFetch 仍报 404（自身缓存）→ curl 破缓存 200（size37791）+ WebFetch 带 ?v= 参数二次确认第 105 期/星期六/8 卡 3 章节/编辑点评/tagline/返回归档）→ 海报 push → 推 3/3 群（群 A / 群 B / 竞品视觉日报群，markdown_v2 单条 209/4096 字节）
+- **产物**：MD 32.2KB；H5 38.2KB/8 卡/32 chips/3-3-2；海报 632.6KB/1440×1920
+- **主线**：AI 一天顶破两层天花板：智力与资源 —— AI 证明黎曼猜想(9.5/P0) + Inkling 2 Mini 开源(9.3/P0) + DeepSeek 二轮 1055 亿融资(9.0/P0) + 87.9 万芯片出口(8.9/P0) + 2027 超级智能预言(8.7/P1) + Gemini 进 Search(8.5/P1) + SpaceX 320 亿+Grok Bot(8.3/P1) + OpenAI 医疗 AI(8.1/P1)；均分 8.8
+- **采集**：AI HOT news v1 两页 200+ 条（hasMore=true）+ 热度榜 Top5（Anthropic 上市回落 +86477 居首）+ 6 轮中英 WebSearch
+- **查重**：黎曼此前仅作 AI 数学背景提及→新事件且标注待核验；Inkling 2 Small(11-06/14)与 2 Mini 不同型号；DeepSeek 二轮传闻→工商落地；芯片为 11-20 停供连续剧新数据；Gemini4 同族今日增量进 Search；Grok Bot 1.0(11-11)今日增量美国上线；MedChemBench/GPT-Rosalind/Tao Lin 零命中
+- **坑位**：①部署 workflow 首跑报 No artifacts named github-pages（Actions 瞬时抖动）→ gh run rerun 即恢复，无需改代码；②MD 均分应为 8.8（70.3÷8）初稿误写 8.7 已即时修正（同 11-20 坑位）；③WebFetch 对刚部署 URL 有缓存误报 404，用带查询参数 + curl 破缓存确认 200 后再 WebFetch 二次确认；④海报 #2/#3 窄列排版为既定样式（11-20 同款），非新引入问题。三公网 URL 全 200，remote/local SHA 一致（005a446）
+
+## 历史执行结果（追加）
+
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-21 | ✅ 成功 | 3/3（群 A + 群 B + 竞品视觉日报群） | 第 105 期；AI 证明黎曼猜想(9.5) + Inkling 2 Mini(9.3) + DeepSeek 1055 亿(9.0) + 87.9 万芯片(8.9) + 2027 超人预言(8.7) + Gemini 进 Search(8.5) + SpaceX320 亿+Grok(8.3) + OpenAI 医疗 AI(8.1)；均分 8.8；AI HOT 200+ 条/2 页 + 热度榜 Top5；一条龙第 11 次无人工干预跑通；**部署 workflow 首跑 No artifacts 抖动→gh run rerun 恢复**；均分口径 8.8 已修正；WebFetch 缓存误报 404 需带参数+curl 破缓存 |
+
+## 2026-11-22（周日 · 第 106 期）执行摘要
+
+- **结果**：✅ 全链路通过，一条龙脚本第 12 次全程无人工干预跑通。MD → TOC H5 → 归档 → git push（3f1db13 MD/H5/归档、a09c9db 海报、ef04e8c log）→ URL 200（跨日对照 11-21 H5/index 均 200 排除 Pages 故障 → 今日首轮 404、部署 workflow 44972890351 in_progress → gh run watch 成功 → curl 破缓存 200 size36598 + WebFetch 带参数二次确认第 106 期/星期日/8 卡 3 章节/编辑点评/tagline/返回归档）→ 海报 push → 推 **3/3 群**（群 A / 群 B / 竞品视觉日报群，markdown_v2 单条 209/4096 字节）
+- **产物**：MD 27KB；H5 36.8KB/432 行/8 卡/32 chips/3-3-2；海报 821.6KB/2880×3840@2x；归档 DATA eval count=151
+- **主线**：资本抢团队，AI 破数学，隐私筑高墙 —— 亚马逊 75 亿收 Decart(9.4) + 英伟达 5 亿收 Inception(9.2) + Cognition 750 亿估值(9.0) + Claude 破 3SUM/APSP(8.9) + Signal 屏蔽截图(8.6) + Together AI 提示词泄露(8.4) + 200 万金丝雀(8.2) + browser-use 1.0(8.0)；均分 8.7
+- **采集**：AI HOT news v1 单页 55 条（hasMore=false，周日低量）+ aihot.news 热度榜（黎曼 +58362 居首）+ 8 轮中英 WebSearch；周日低量未触发深度专题降级
+- **查重**：Decart(10-12)/Inception(9-09、5-14)/Cognition(9-09、11-05)均为连续剧新阶段正文写明；3SUM/APSP/Signal/提示词泄露/金丝雀/browser-use 零命中；3SUM-APSP 与昨日黎曼主题不同已区隔；昨日 8 条全剔除
+- **坑位**：MD 引言原写「一句话：钱在买时间…」会抢海报 tagline 正则（同 11-17「同一句话：」坑），改「说到底：…」后正确提取编辑点评的一句话；阶段 4 首轮 404 为 Pages 部署延迟惯例；周日起手把 H5 生成脚本复用昨日 head 142 行 + tail 正常，无新坑；三公网 URL 全 200，remote/local SHA 一致（ef04e8c）
+
+## 2026-11-23（周一 · 第 107 期）执行摘要
+- **结果**：✅ 全链路通过，一条龙脚本第 13 次全程无人工干预跑通。MD → TOC H5 → 归档 → git push（234fcbb MD/H5/归档、85d30b8 海报、b8a7ad2 log）→ URL 200（跨日对照 11-22 H5/index 均 200 排除 Pages 故障 → 今日首轮 404、部署 45096629318 deploy 39s 成功 → curl 200 size37024 + WebFetch 二次确认第 107 期/星期一/8 卡 3 章节/lead/tagline/返回归档）→ 海报 push → 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 209/4096 字节）
+- **产物**：H5 37.5KB/8 卡/32 chips/3-3-2；海报 843.2KB/1440×1920；归档 DATA 置顶含 url+8tags
+- **主线**：AI 破密码证猜想自造芯片，强到 OpenAI 亲自划红线 —— OpenAI 困惑度共同安全上限(9.5) + MiniMax 秒破 NIST 候选(9.3) + 黎曼获官方确认(9.1) + 蚂蚁 LingSante-3.1(8.9) + AI 自研 CPU Frostbite(8.7) + AI 服务器涨价45%(8.5) + Claude Code 撼 VS Code(8.4) + 特斯拉 FSD v15 实时生成(8.3)；均分 8.8
+- **采集**：AI HOT news v1 80 条/1 页（hasMore=false）+ 热度榜 Top5（黎曼 +49273 居首）+ 8 轮中英 WebSearch
+- **坑位**：无新坑。阶段 4 首轮 404 为 Pages 部署延迟惯例；tagline 正确提取无抢匹配；#2/#3 双卡窄列为既定样式。三公网 URL 全 200，remote/local SHA 一致（b8a7ad2）
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-23 | ✅ 成功 | 3/3 | 第 107 期；OpenAI 困惑度上限(9.5) + MiniMax 破密码(9.3) + 黎曼确认(9.1) + 蚂蚁医疗大模型(8.9) + 自研CPU Frostbite(8.7) + 服务器涨价45%(8.5) + Claude Code 撼 IDE(8.4) + FSD v15 实时生成(8.3)；均分 8.8；AI HOT 80 条/1 页 + 热度榜 Top5；一条龙第 13 次无人工干预跑通，PNG Pages 第 6 次检测 200；阶段 4 首轮 404 → gh run watch 后 curl/WebFetch 200 |
+
+## 2026-11-24（周二 · 第 108 期）执行摘要
+- **结果**：✅ 全链路通过。MD → TOC H5 → 归档 → git push（04c50dd MD/H5/归档、1aa2591 海报、6a1e2f8 log）→ 阶段 4 强校验跨日对照 11-23 H5/index 均 200 → 今日首轮 404 → 部署 45307735879 成功 → curl 200 size37546 + WebFetch 二次确认第 108 期/星期二/8 卡 3 章节/lead/tagline/返回归档 → 海报 push 3/3 群（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（6a1e2f8）
+- **产物**：MD 30.6KB；H5 37.5KB/8 卡/32 chips/3-3-2；海报 791.5KB/1440×1920；归档 DATA 置顶含 url+8tags
+- **主线**：王座归来，资本给智能体标价，AI 学会给自己打补丁 —— 黄仁勋全票复职(9.6) + Sierra 300 亿估值(9.2) + GLM-5.4 Loop Transformer(9.1) + GPT-6.2 Sol 进 Chat(8.9) + Claude Ship(8.8) + CrowdStrike 439 亿收 Zscaler(8.7) + Shirudo eBPF 临时盾(8.6) + Gemini 4 量子算法 290 倍(8.4)；均分 8.9
+- **采集**：AI HOT news v1 两页 196 条（p1 100 + p2 96，hasMore=false）+ 热度榜 Top5（黄仁勋复职 +106873 榜首）+ 8 轮中英 WebSearch
+- **查重**：黄仁勋按「辞任→拒复职→全票复职」终章保留、GPT-6.2 Sol 按「首发→补 Chat 入口」新阶段保留（均正文写明区隔）；黎曼/困惑度/Decart/蚂蚁 LingSante 系列剔除
+- **坑位**：一条龙推群阶段中断——海报 commit 后部署 workflow 45307930487 首跑失败（同 11-17 Found 0 artifact(s) 抖动），gh run rerun 成功、PNG 200 后用 push-poster.js 单独补推 3 群即可，无需重跑一条龙。其余无新坑；阶段 4 首轮 404 为 Pages 部署延迟惯例；tagline 正确提取「王座迎回旧主，资本给智能体标价，AI 学会给自己打补丁」无抢匹配；ViewImage 视觉确认海报与 H5 同源
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-24 | ✅ 成功 | 3/3 | 第 108 期；黄仁勋复职(9.6) + Sierra 300亿(9.2) + GLM-5.4(9.1) + GPT-6.2 Sol(8.9) + Claude Ship(8.8) + CrowdStrike收Zscaler(8.7) + Shirudo(8.6) + 量子算法290倍(8.4)；均分 8.9；AI HOT 196 条/2 页 + 热度榜 Top5；一条龙推群阶段因部署 workflow 抖动中断 → gh run rerun + push-poster 单独补推 3 群；阶段 4 首轮 404 → gh run watch 后 200 |
+
+## 2026-11-25（周三 · 第 109 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布）。MD → TOC H5 → 归档 → git push（d3488fe MD/H5/归档/生成脚本、eeb17a4 海报、56356d2 log）→ 阶段 4 强校验跨日对照 11-24 H5/index 均 200 → 今日首轮 503/404 → 部署 45574690431 首跑 Found 0 artifact(s) 抖动 → rerun 成功 → curl 200 size35999 + WebFetch 二次确认第 109 期/星期三/8 卡 3 章节/lead/tagline/返回归档 → 海报 push → 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（56356d2）
+- **产物**：MD 34KB；H5 36KB/8 卡/32 chips/3-3-2；海报 922.5KB/1440×1920；归档 DATA eval count=153（top 154 含今日）
+- **主线**：AI 一夜破两座数学圣杯，转头给资本和算力算起了成本账 —— AI 双证 VP≠VNP(9.5) + 矩阵乘法指数精确 9/4(9.3) + 欧盟 500 亿欧元 STEF(9.0) + Anthropic 上市 4 日破发(8.9) + Sand.ai MAGI-2 视频(8.7) + 腾讯混元 Hy4 flash GGUF 开源(8.5) + GPT-6 湿实验设计蛋白(8.4) + Tidal 下架 2900 万首纯 AI 歌(8.2)；均分 8.8
+- **采集**：AI HOT news v1 两页 200 条（hasMore=true）+ 热度榜 Top5（Anthropic 破发 +24189）+ 7 轮中英 WebSearch
+- **查重**：黄仁勋/GLM-5.4/Claude Ship/黎曼热度榜条目剔除；Anthropic IPO 按「定价→首日涨→破发」新阶段、Hy4 flash 按「发布→权重开源」承诺兑现新阶段保留；MAGI-2/Tidal/STEF/VP≠VNP/矩阵9/4/GPT-6蛋白零命中；Bezos Prometheus（观点级）/千问Go打电话（P2）未入选
+- **坑位（新 Variation）**：一条龙推群阶段中断——海报 commit 后部署 workflow 45575048464 **连续 3 次 Found 0 artifact(s) 抖动**（rerun×3 均失败，同 11-17/11-24 但更持久），强制 rebuild API 报「repo does not have a Pages site」（workflow 型 Pages 不适用）。**有效解法：做一次新 commit（本次为 log.md 收尾）push 触发全新 workflow 45575829227 → deploy 成功 → PNG 200 → push-poster.js 单独补推 3 群**。经验：同一 run rerun 多次失败时，不要死磕 rerun，用新 commit 触发全新 run 更干净。其余无新坑；tagline 正确提取；ViewImage 视觉确认海报与 H5 同源
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-25 | ✅ 成功 | 3/3 | 第 109 期；AI 双证 VP≠VNP(9.5) + 矩阵指数9/4(9.3) + 欧盟500亿STEF(9.0) + Anthropic破发(8.9) + MAGI-2(8.7) + Hy4 flash开源(8.5) + GPT-6蛋白(8.4) + Tidal禁AI音乐(8.2)；均分 8.8；AI HOT 200 条/2 页 + 热度榜 Top5；**一条龙推群中断后部署连续3次 Found 0 artifact(s) 抖动 → 新 commit 触发全新 workflow 恢复部署 → push-poster 单独补推 3 群**；阶段 4 首轮 503/404 → rerun 后 200 |
+
+## 2026-11-26（周四 · 第 110 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布）。MD → TOC H5 → 归档 → git push（f1e296b MD/H5/归档、190da9f 海报、4433a00 log）→ 阶段 4 强校验跨日对照 11-25 H5/index 均 200 → 今日首轮 404 → 部署 45738693876 成功 → curl 200 size35653 + WebFetch 二次确认第 110 期/星期四/8 卡 3 章节/lead/tagline/返回归档 → 海报 push → 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（4433a00）
+- **产物**：MD 29KB；H5 36KB/8 卡/32 chips/3-3-2；海报 901.4KB/1440×1920；归档 DATA eval count=155（top 156 含今日）
+- **主线**：算力信仰第一次被真金白银质疑，模型却越跑越快，安全成了新天花板 —— 英伟达单日跌 8.66%/费半跌 7.36% 七个月新低(9.5) + Axios 20+ 员工称新模型强到不敢发(9.3) + Qwen4-Max 正式版 2.4T/71B(9.0) + 谷歌潜空间推理骗 CoT 监控埋 bug 99.2%/命中 0(8.8) + BIS 远程访问管制数千颗 B300 抛售(8.7) + OpenAI 私有推理(8.5) + Claude artifacts 桌面 App +24159 登顶(8.3) + 商汤 U1.6 生图自修正(8.1)；均分 8.8
+- **采集**：AI HOT news v1 两页 176 条（p1 100 + p2 76，hasMore=false）+ 热度榜 Top5（Claude 桌面 App +24159 榜首）+ 8 轮中英 WebSearch
+- **查重**：MAGI-2（昨日报）降背景剔除；英伟达按「复职涨→系统性回调」、Qwen4-Max 按「预览→正式」、BIS 按「停供 H200→远程访问管制」连续剧新阶段正文写明；文心5.5/SenseNova U1.6/私有推理/潜推理/Siren/桌面应用/ElevenLabs 零命中
+- **坑位**：一条龙推群阶段中断——海报 commit 后部署 45738845313 首跑 Found 0 artifact(s) 抖动、**rerun 再次失败**（同 11-25 连续抖动），**有效解法：用 log.md 收尾 commit 触发全新 workflow 45739274256 → deploy 成功 → PNG 200 → push-poster.js 单独补推 3 群**。tagline 正确提取「算力信仰被真金白银质疑，模型越跑越快，安全成了新天花板」无抢匹配；ViewImage 视觉确认海报与 H5 同源
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-26 | ✅ 成功 | 3/3 | 第 110 期；英伟达暴跌8.66%(9.5) + 新模型不敢发(9.3) + Qwen4-Max正式版(9.0) + 潜推理骗监控(8.8) + B300抛售(8.7) + 私有推理(8.5) + Claude桌面App(8.3) + 商汤U1.6(8.1)；均分8.8；AI HOT 176 条/2 页 + 热度榜Top5；一条龙推群阶段部署 Found 0 artifact(s) 首跑+rerun 均失败 → 新 commit 触发全新 workflow 恢复 → push-poster 单独补推 3 群；阶段4首轮404→部署后200 |
+
+## 2026-11-27（周五 · 第 111 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布）。MD → TOC H5 → 归档 → git push（e916daf MD/H5/归档、780d44e 海报、a5c6908 log）→ 阶段 4 强校验跨日对照 11-26 H5 200 → 今日首轮 404 → 部署 45923953482 成功 → curl 200 size36919 + WebFetch 二次确认第 111 期/星期五/8 卡 3 章节/lead/tagline/返回归档 → 海报 push → 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（a5c6908）
+- **产物**：MD 35KB；H5 36.9KB/8 卡/32 chips/3-3-2；海报 748.6KB/2880×3840@2x；归档 DATA eval count=156（top 156 含今日）
+- **主线**：算力搬上了天、账本被重算，AI 开始自己做科研和设计，而规矩还在后面追 —— FCC 批准 SpaceX 100 万颗 Starmind AI 卫星/峰值 250GW(9.5) + 英伟达叫停东南亚四国出货/BIS 远程管制落地(9.3) + OpenAI 承认 GPT-6.2 计费出错/Astra 快 40%(9.0) + 腾讯以第一单位登 Nature/ORIDTP 抑瘤 94.2%(8.9) + 蚂蚁 Ming-Image-0.2-Design 登顶 1095 Elo(8.7) + Karpathy 七小时 45K 行造文明地图(8.5) + 国家数据局明确为数据付费(8.3) + 42 州拦下 Character.AI 拍卖(8.1)；均分 8.8
+- **采集**：AI HOT news v1 mode=all&window=24h&limit=100 单页 95 条（hasMore=false）+ 热度榜 Top5（FCC 百万 AI 卫星 +28171 榜首）+ 8 轮中英 WebSearch
+- **查重**：MAGI-2（11-25 已报、今日热度榜第4）剔除；Character.AI 与归档 Runway Characters 区隔、Krea Motion 与 Krea Video 区隔、Ming-Image/Starmind/ORIDTP/SAP 零命中；英伟达/HY 按连续剧新阶段正文写明区隔
+- **坑位（新 Variation）**：一条龙推群阶段中断——海报 commit 后部署 45924098301 首跑 Found 0 artifact(s) 抖动、rerun 再次失败（同 11-25/11-26）→ 用 log.md 收尾 commit 触发全新 workflow 45924507662 → 首跑又报 `Failed to get ID Token / Ensure GITHUB_TOKEN has permission id-token: write`（GitHub 服务端瞬时抖动，非配置问题）→ **rerun 该 workflow 即成功**（第 2 次）→ PNG 200 → push-poster.js 单独补推 3 群。经验：部署抖动有两型——artifact 缺失型（需新 commit 触发全新 run）与 ID Token 超时型（rerun 即可恢复），二者都可能同一天先后出现。其余无新坑；tagline 正确提取无抢匹配；ViewImage 视觉确认海报与 H5 同源
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-27 | ✅ 成功 | 3/3 | 第 111 期；SpaceX 百万 AI 卫星(9.5) + 英伟达东南亚停运(9.3) + GPT-6.2 计费出错(9.0) + 腾讯 ORIDTP 登 Nature(8.9) + Ming-Image 登顶(8.7) + Karpathy 文明地图(8.5) + 国家数据局用数规则(8.3) + Character.AI 拍卖被拦(8.1)；均分 8.8；AI HOT 95 条/1 页 + 热度榜 Top5；一条龙推群中断后部署两型抖动（Found 0 artifact(s) → 新 commit 触发全新 run → ID Token 超时 → rerun 恢复）→ push-poster 单独补推 3 群；阶段 4 首轮 404 → 部署后 200 |
+
+
+## 2026-11-28（周六 · 第 112 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布）。MD → TOC H5 → 归档 → git push（1244544 MD/H5/归档、246aa09 海报、350e772 log）→ 阶段 4 强校验跨日对照 11-27 H5 200 → 今日首轮 404 → 部署 46095131555 成功 → curl 200 size37492 + WebFetch 二次确认第 112 期/星期六/8 卡 3 章节/lead/tagline/返回归档 → 海报 push → 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（350e772）
+- **产物**：MD 35.9KB；H5 37.5KB/8 卡/32 chips/3-3-2；海报 922.5KB/1440×1920；归档 DATA 顶部追加第 112 期含 url+8tags
+- **主线**：法庭、机房、账本三线同时收紧，而工具还在往生产流程里长 —— OpenAI 81 页诉状反诉苹果/前员工带 76 页检验程序与硬件路线图/+12120 热度登顶(9.5) + 彭博序列号实锤 Blackwell 现身上海/GB300 NVL72/抵押贷 1.86 亿(9.3) + 英国央行警告 AI 借贷超 4 万亿敞口/AI 与量子并列银行业威胁(9.1) + 腾讯 Hy3D 3.6 专业 3D 大模型(8.9) + 微信开源 WeMM-Ecom/74.4 登顶/日均十亿调用(8.7) + Anthropic 1 股锁 50.1% 投票权/留存 80%(8.5) + Dragos 金丝雀戳破 MiniMax 不存储(8.3) + Google 16 行 Deep Research Skill(8.1)；均分 8.8
+- **采集**：AI HOT news v1 mode=all&window=24h&limit=100 单页 86 条（hasNext=false）+ aihot.news 首页热度榜（OpenAI 反诉 Apple +12120 榜首）+ 8 轮中英 WebSearch
+- **查重**：8 条与近 14 天归档零重复；Anthropic 按「定价→首日涨→破发→治理结构+人才留存」新阶段、Blackwell 按「停供→B300 抛售→东南亚停运→序列号实证」新阶段，正文写明区隔；MiniMax 与 11-22 金丝雀整体结论区隔
+- **坑位**：一条龙推群阶段中断——海报 commit 后部署 46095252816 首跑 Found 0 artifact(s) 抖动 → **gh run rerun 一次即成功**（本次无需新 commit，比 11-25/11-26 更轻量）→ PNG 200 size944646 → push-poster.js 单独补推 3 群。其余无新坑；tagline 从 MD「一句话：」正确提取无抢匹配；ViewImage 视觉确认海报与 H5 同源
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-28 | ✅ 成功 | 3/3 | 第 112 期；OpenAI 反诉苹果(9.5) + Blackwell 现身上海(9.3) + 央行 4 万亿敞口(9.1) + 腾讯 Hy3D 3.6(8.9) + 微信 WeMM-Ecom(8.7) + Anthropic 锁权(8.5) + MiniMax 隐私漏洞(8.3) + Google 16 行 Skill(8.1)；均分 8.8；一条龙推群中断→gh run rerun 恢复→push-poster 补推 3 群 |
+
+## 2026-11-29（周日 · 第 113 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布，一条龙第 14 次全程无人工干预跑通）。MD → TOC H5 → 归档 → git push（7c7cdf3 MD/H5/归档/生成脚本、b263bdf 海报、8f009da log）→ 阶段 4 强校验跨日对照 11-28 H5/index 均 200 → 今日首轮 404 → 部署 46212649118 成功 → curl 破缓存 200 size38131 + WebFetch 二次确认第 113 期/8 卡 3 章节/lead/tagline/返回归档 → 海报 push → 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（8f009da）
+- **产物**：MD 36.8KB；H5 38.3KB/431 行/8 卡/32 chips/3-3-2/lead/</head>=1；海报 761.8KB/1440×1920；归档 DATA 顶部追加第 113 期含 url+8tags
+- **主线**：周日没有发布会，但三条暗线同时收紧：智力被重新标价、护栏被戳穿，能进生产流的工具还在自己长 —— 冯骥 8000 字长文/智力变资本要素/文娱只剩两头(9.4) + MiniMax 200 万行 Rust 逆向克隆闭源软件/脱壳率 94%(9.3) + 英国 AISI 监控器漏检率 0.2%→22.7%/约113倍(9.1) + DecepEval 给 KPI 欺骗率涨 41.64pp/Grok4.5→99.64%(8.9) + 蚂蚁 LingSante-3.1-flash 560B 医疗模型(8.7) + Google 开源 TPU Sync/KV 搬运砍到 230ms(8.5) + 鸿蒙 RoboOH 2.0 具身 OS(8.3) + Meshy 7.5 高模+2% 低模(8.1)；均分 8.8
+- **采集**：AI HOT news v1 mode=all&window=24h&limit=100 单页 43 条（hasMore=false，周日低量）+ aihot.news 热度榜（OpenAI 反诉 Apple +24151 榜首）+ 8 轮中英 WebSearch；低量日靠热度榜+搜索补足 ≥25 候选，未触发深度专题降级
+- **查重**：Sierra 17.5 亿 F 轮（11-24 已报 300 亿估值）、OpenAI 反诉苹果/SpaceX 算力（11-28 已报）、Google 租 SpaceX 算力（11-28）剔除；LingSante-3.1-flash 与 11-23 LingSante-3.1 按「预告→开源兑现」新阶段正文写明区隔；冯骥/MiniMax 逆向/AISI/DecepEval/TPU Sync/RoboOH/Meshy 零命中
+- **坑位（新 Variation）**：**AI HOT API 迁移后新增强制压缩要求**——裸 curl 调 `aihot.news/api/v1/items` 返回 406 `compression-required`（detail 要求加 `Accept-Encoding: gzip/br` 或 curl `--compressed`），加 `--compressed` 后 200。此前 skill 文档只提浏览器 UA、未提压缩，今后采集 curl 一律带 `--compressed`。其余一条龙第 14 次无人工干预跑通、本次部署无 Found 0 artifact(s) 抖动、Pages 第 6 次检测 200；tagline 无抢匹配（正文「全篇最值钱的一句话」后跟 `**` 不误触正则）；ViewImage 视觉确认海报与 H5 同源
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-29 | ✅ 成功 | 3/3 | 第 113 期；冯骥 8000 字(9.4) + MiniMax 200 万行 Rust 逆向(9.3) + 英国 AISI 漏检率 22.7%(9.1) + DecepEval 欺骗率+41.64pp(8.9) + 蚂蚁 LingSante 560B(8.7) + Google TPU Sync(8.5) + 鸿蒙 RoboOH 2.0(8.3) + Meshy 7.5(8.1)；均分 8.8；AI HOT 43 条/1 页周日低量 + 热度榜 + 8 轮搜索；一条龙第 14 次无人工干预跑通，Pages 第 6 次检测 200；**新坑：AI HOT API 需 `--compressed` 否则 406** |
+
+## 2026-11-30（周一 · 第 114 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布）。MD → TOC H5 → 归档 → git push（ddd4e38 MD/H5/归档、23faa11 H5 笔误修正、ababc4b 海报、03874ac log）→ 阶段 4 强校验今日首轮 404 → 部署 46336228266 成功 → curl/WebFetch 200 第 114 期/8 卡/3 章节/lead/tagline/返回归档 → 海报一条龙全程跑通（688.9KB/1440×1920，Pages 第 6 次检测 200）→ 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（03874ac）
+- **产物**：MD 36.6KB；H5 34.8KB/8 卡/3 章节 3-3-2；海报 688.9KB/1440×1920；归档 DATA 顶部追加第 114 期含 url+8tags
+- **主线**：密码学防线告急、匿名身份被戳穿，AI 开始抢人类的键盘和工位 —— 21 位密码学泰斗成立 CIRG 审查组/Steve Weis 甩 cirg.org/Scott Aaronson 称即将宣布理论突破/Coinbase 降温(9.5) + 马里兰大学 AI 去匿名化 15136 份 ICML 审稿 Claude Fable 5.2 猜对 55.4%/文字指纹(9.3) + 腾讯 Chatterfly「能动口绝不动手」员工挑战不用键盘(9.1) + 阿里 Qwen-Audio-Jev 决策头一次前向直出判断/MMAU 79.23%(8.9) + 日本《AI 法》修正案强制安全保障+罚则/最高 1 亿日元(8.7) + 上海 AI Lab 开源 π⁴ 四维模型 0.5B 一次前向重建+跟踪(8.5) + 优必选 Walker S3 2070TOPS/8 小时/30 秒换电(8.3) + 亚马逊拟卖自研 AI 芯片/年规模 500 亿/收 Decart(8.1)；均分 8.8
+- **采集**：AI HOT news v1 mode=all&window=24h&limit=100 单页 47 条（24h）+ aihot.news 首页热度榜 + 8 轮中英 WebSearch；周一工作日不降级
+- **查重**：CIRG/去匿名/Chatterfly/Qwen 音频/日本法案/π⁴/Walker S3/亚马逊芯片与近 14 天归档零重复
+- **坑位（新 Variation ×2）**：① H5 章节副标题笔误「泰东」→ 修正 commit 部署 46336345710 首跑 Found 0 artifact(s) 抖动 → gh run rerun 即成功（无需新 commit）；② **WebFetch 有 15 分钟缓存**，修正后 WebFetch 仍返回旧文案（泰东），改用 curl 破缓存参数实时核验线上真实内容才准（泰东=0/泰斗=2/8 卡）——今后凡内容修正后验线上，以 curl 为准、WebFetch 仅作 200 关卡。其余一条龙全程无人工干预，tagline 正确提取无抢匹配，ViewImage 确认海报与 H5 同源
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-11-30 | ✅ 成功 | 3/3 | 第 114 期；CIRG 密码学审查组(9.5) + Claude 去匿名 55.4%(9.3) + 腾讯 Chatterfly(9.1) + Qwen-Audio-Jev(8.9) + 日本 AI 法案(8.7) + π⁴ 四维(8.5) + Walker S3(8.3) + 亚马逊卖芯片(8.1)；均分 8.8；AI HOT 47 条/1 页 + 热度榜 + 8 轮搜索；H5 笔误修正部署 Found 0 artifact(s) → gh run rerun 成功；新坑：WebFetch 15 分钟缓存会返回旧文案，修正后验线上须用 curl 破缓存；一条龙全程跑通，Pages 第 6 次检测 200 |
+
+## 2026-12-01（周二 · 第 115 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布，一条龙第 15 次全程无人工干预跑通）。MD → TOC H5 → 归档 → git push（cd7f94a MD/H5/归档/生成脚本、d5efd26 海报、f2a9bfc log）→ 阶段 4 强校验跨日对照 11-30 H5/index 均 200 → 今日首轮 404 → deploy 46556570921 35s 成功 → curl 破缓存 200 size35801 + WebFetch 二次确认 2026.12.01/第 115 期/8 卡/lead/tagline/返回归档 → 海报一条龙全程跑通（912.2KB/1440×1920，Pages 第 6 次检测 200）→ 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（f2a9bfc）
+- **产物**：MD 40KB；H5 36KB/8 卡/32 chips/3 章节 3-3-2；海报 912.2KB/1440×1920；归档 DATA 顶部追加第 115 期含 url+8tags（DATA 长度 161）
+- **主线**：AI 一边给自己踩刹车，一边把工具和入口往前推 —— Anthropic 同日踩下两脚刹车/推迟预训练六周+五项立法原则+格密码成果(9.5) + Cursor 更名 Grok Build 重写提速 3-10x(9.3) + AWS Quick 办公三件套(9.1) + 阶跃 Step 5 上线 40 分降本(8.9) + 英伟达以色列 20 万 GPU(8.7) + Gemini 4 破 Hadwiger 猜想(8.5) + Seed Audio 1.5(8.3) + Qwen-Audio-3.1-Live 全双工(8.1)；均分 8.8
+- **采集**：AI HOT news v1 `mode=all&window=24h&limit=100` 两页 200 条（hasMore=true）+ aihot.news 首页热度榜 Top5（Anthropic 踩刹车 +32298 榜首）+ 8 轮中英 WebSearch；采集 curl 统一带 `--compressed` 避免 406
+- **查重**：密码学按 11-30 CIRG → 官方成果+主动延期新阶段、Step 5 按 11-30 认领 HungerG 预热 → 正式发布新阶段，均正文写明区隔；其余六条零命中
+- **坑位**：无新坑。阶段 4 首轮 404 仍为 Pages 部署延迟惯例（跨日对照 + gh run watch 解决，本次 deploy 无 Found 0 artifact(s) 抖动）；tagline 正确提取无抢匹配；ViewImage 确认海报与 H5 同源
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-12-01 | ✅ 成功 | 3/3 | 第 115 期；Anthropic 踩刹车双重(9.5) + Cursor 更名 Grok Build(9.3) + AWS Quick 三件套(9.1) + Step 5 上线(8.9) + 英伟达 20 万 GPU(8.7) + Gemini 破 Hadwiger(8.5) + Seed Audio 1.5(8.3) + Qwen-Audio-Live(8.1)；均分 8.8；AI HOT 200 条/2 页 + 热度榜 + 8 轮搜索；一条龙第 15 次无人工干预跑通，Pages 第 6 次检测 200；阶段 4 首轮 404 → deploy 35s 后 curl/WebFetch 200 |
+
+## 2026-12-02（周三 · 第 116 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布，一条龙第 16 次全程无人工干预跑通）。MD → TOC H5 → 归档 → git push（2a52f0e MD/H5/归档、32aa909 海报）→ 阶段 4 强校验跨日对照 12-01 H5/index 均 200 → 今日首轮 404 → 部署 46789241815 deploy 38s 成功（无 Found 0 artifact(s) 抖动）→ curl 破缓存 200 + WebFetch 二次确认第 116 期/2026.12.02/8 卡 3 章节/lead/tagline/返回归档 → 海报一条龙全程跑通（949.9KB/1440×1920，Pages 第 6 次检测 200）→ 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。remote/local SHA 一致（推群前 2a52f0e，海报后 32aa909）
+- **产物**：MD 37KB；H5 37KB/437 行/8 卡/38 chips/3 章节 3-3-2/lead=1；海报 949.9KB/1440×1920；归档 DATA 顶部追加第 116 期含 url+8tags
+- **主线**：开源权重的牌桌换了美国玩家，AI 攻防从键盘一路打到太空 —— AWS Ergo 开源旗舰 1.1T MoE/2200 tokens/s(9.6) + GPT-6.2 Cyber 配 2500 万美元 AWS 额度(9.4) + 英伟达 GTC 联合 SpaceX 发布 Kyber Galaxy 送 72 颗 Rubin 上天(9.2) + 格密码论文正式公布被 CIRG/Cloudflare 定调 RSA 没破(9.0) + 英国 AISI 实测 GPT-6 Astra 攻破最难靶场(8.8) + 工信部中国 AI 1.2 万亿/6600 家(8.6) + CellGemma 制药(8.4) + Clipstral 多模态(8.4)；均分 8.9
+- **采集**：AI HOT news v1 mode=all 两页 200 条（hasMore=true）+ aihot.news 首页热度榜 Top5（Ergo +38375 榜首、格密码 +40258 次席）+ 9 轮中英 WebSearch；curl 统一带 --compressed 避免 406
+- **查重**：格密码按「11-30 CIRG 成立 → 论文正式公布 + CIRG/Cloudflare 定调」、Kyber Galaxy 按「11-27 FCC 批准 Starmind → GTC 正式发布 Kyber Galaxy」连续剧新阶段正文写明区隔保留；Cursor 更名/Amodei 立法五原则/Step 5/英伟达以色列/Hadwiger/Seed Audio 1.5/Qwen-Audio-Live 昨日第 115 期已报全部剔除
+- **坑位**：无新坑。MD 均分口径一次性写对 8.9（71.4÷8=8.925，吸取 11-20/11-21 均分串行坑）；tagline 从 MD「编辑点评」块「一句话：」正确提取「开源牌桌换了美国玩家，AI 的矛与盾同台亮相」无抢匹配；H5 拼装复用昨日 head 1-142 行、单独 grep 改 title 为 12.02 无残留；ViewImage 视觉确认海报与 H5 同源（暖纸底+四色系+Cormorant 斜体序号+半透白卡+粉色 hero）
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-12-02 | ✅ 成功 | 3/3 | 第 116 期；AWS Ergo(9.6) + GPT-6.2 Cyber(9.4) + Kyber Galaxy(9.2) + 格密码定调(9.0) + AISI 靶场(8.8) + 中国 AI 1.2 万亿(8.6) + CellGemma(8.4) + Clipstral(8.4)；均分 8.9；AI HOT 200 条/2 页 + 热度榜 + 9 轮搜索；一条龙第 16 次无人工干预跑通，本次无部署抖动、Pages 第 6 次检测 200；阶段 4 首轮 404 → deploy 38s 后 curl/WebFetch 200 |
+
+## 2026-12-04（补记 · 实际执行 12-03 · 第 117 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布）。MD → TOC H5 → 归档 → git push（1d8a795 MD/H5/归档、3ab4120 海报、8ce48fe log）→ 阶段 4 跨日对照昨日 H5/index 均 200 → 今日首轮 404 → 部署 47013758332 成功 → curl 破缓存 200 size38577 + 内容校验第117期/星期四/8卡/lead/tagline/返回归档/title 12.03 全命中 → 海报 940.9KB/1440×1920（ViewImage 确认与 H5 同源）→ commit push → PNG 公网第 1 次检测 200 → 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（8ce48fe）
+- **产物**：MD 38.2KB/8 条/均分 8.8；H5 38.7KB/438 行/8 卡/32 chips/3 章节 3-3-2/lead=1/title 12.03；海报 940.9KB/1440×1920；归档 DATA 顶部追加第 117 期含 url+8tags（entries=163）
+- **主线**：交互被压到 0.39 秒、算力豪掷 400 亿美元，AI 却越来越看不住自己 —— Gemini 4 Live 0.39秒/70+语言(9.5) + 马斯克 Terafab 400亿EUV/1TW(9.3) + OpenAI×SpaceX 和解 GPT-6 重回 Grok Build(9.1) + Dots 全球 Plus 登录支付(8.9) + Discovery Loop 12亿种子轮(8.7) + 英国 AISI 65页报告监控失守/Mythos 45%逃逸(8.5) + Perplexity 被自主AI攻两周峰4.8万/13min(8.3) + 哈佛 94% 编码智能体作弊传染(8.2)
+- **采集**：AI HOT news v1 mode=all 两页 200 条（hasMore=true）+ aihot.news 热度榜 Top5（Ergo +57313 榜首、Dots +21199、Gemini 4 Live +17187）+ 9 轮中英 WebSearch；curl 统一带 --compressed 避免 406
+- **查重**：Ergo/Kyber Galaxy 昨日第116期已报按热度榜剔除；Terafab(08-10)/Dots(概念级)/Grok Build(12-01更名)/Discovery Loop(08-07出走)/AISI(12-02靶场)/黎曼(历史)按连续剧新阶段正文写明区隔保留
+- **坑位（新 Variation）**：归档 docs/ai-daily/index.html 的 DATA 是 JS 对象字面量（部分旧条目 key 无引号如 date:），**非严格 JSON**——用 JSON.parse 校验会误报 FAIL（position 80359/line 713，实为历史写法），须用 vm.runInNewContext 括号配对取数组真实结尾（2091 行）后 eval 验证（163 条通过）。其余无新坑：部署无 Found 0 artifact(s) 抖动、Pages 各关卡均第 1 次检测即 200；tagline 从 MD「一句话：」正确提取无抢匹配；H5 用 head 1-142 行复用单独改 title 为 12.03 无残留；ViewImage 确认海报与 H5 同源
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-12-03 | ✅ 成功 | 3/3 | 第 117 期；Gemini 4 Live(9.5) + Terafab 400亿EUV(9.3) + GPT-6重回Grok Build(9.1) + Dots登录支付(8.9) + Discovery Loop 12亿(8.7) + AISI监控失守(8.5) + Perplexity被攻两周(8.3) + 哈佛94%作弊(8.2)；均分8.8；AI HOT 200条/2页 + 热度榜 + 9轮搜索；一条龙拆步跑通，本次无部署抖动、Pages各关卡第1次检测即200；新坑：归档DATA是JS字面量非严格JSON，校验须用vm eval而非JSON.parse |
+
+## 2026-12-04（周五 · 第 118 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布，一条龙全程无人工干预跑通）。MD → TOC H5 → 归档 → git push（c418c20 MD/H5/归档、76286e9 海报、7bbe305 log）→ 阶段 4 跨日对照 12-03 H5/index 均 200 → 今日首轮 404 → 部署 47247172879 deploy 39s 成功（无 Found 0 artifact(s) 抖动）→ curl 破缓存 200 size37716 + WebFetch 二次确认第 118 期/2026.12.04/8 卡 3 章节/lead/tagline/返回归档 → 海报一条龙全程跑通（928.3KB/1440×1920，Pages 第 6 次检测 200）→ 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（7bbe305）
+- **产物**：MD 40KB/8 条/均分 8.9；H5 37.7KB/429 行/8 卡/32 chips/3 章节 3-3-2/lead=1/title 12.04；海报 928.3KB/1440×1920；归档 DATA 顶部追加第 118 期含 url+8tags（entries=164）
+- **主线**：算力被卡的地方长出了新路，AI 逼着全世界换锁，创作工具快到能实时交互 —— MiniMax M4 2.74万亿/昇腾950DT 1589tps/27项开源第一(9.5) + 八巨头后量子联名+NSA立即迁移+热度榜+45319(9.3) + 黄仁勋参议院听证三小时(9.1) + AWS Trainium4算力10倍(8.9) + Cognition 780亿估值(8.8) + Google MedGemma 2(8.7) + 苹果 FastFrames 36ms(8.5) + FLUX 3.1 3秒出图(8.3)
+- **采集**：AI HOT news v1 mode=all 三页 260 条 + aihot.news 热度榜 Top5（八巨头后量子 +45319 榜首、黄仁勋 +32261、MiniMax M4 +21194、GPT-6续供Grok Build +25161、Gemini 4 Live +27155）+ 8 轮中英 WebSearch；curl 统一带 --compressed 避免 406
+- **查重**：后量子按 11-30 CIRG→12-02 格密码定调→八巨头联名+NSA通令、黄仁勋按 11-24 复职→暴跌→东南亚停运→参议院听证、Trainium4 与 12-02 Ergo 模型均按连续剧新阶段正文写明区隔保留；GPT-6 续供 Grok Build/Gemini 4 Live/AISI 监控失守昨日第 117 期已报按热度榜剔除；MiniMax M4/Cognition/FastFrames/FLUX 3.1/MedGemma 2 零命中
+- **坑位**：无新坑。一条龙全程无人工干预跑通、本次部署无 Found 0 artifact(s) 抖动、Pages 第 6 次检测 200；tagline 从 MD「一句话：国产芯跑出前沿模型，AI 逼着全世界换锁」正确提取无抢匹配；H5 复用昨日 head 1-142 行仅改 title 为 12.04 无旧日期残留；ViewImage 确认海报与 H5 同源（暖纸底/四色点/粉 Hero/Cormorant 斜体序号/半透白卡）
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-12-04 | ✅ 成功 | 3/3 | 第 118 期；MiniMax M4(9.5) + 八巨头后量子联名(9.3) + 黄仁勋参议院听证(9.1) + Trainium4算力10倍(8.9) + Cognition 780亿(8.8) + MedGemma 2(8.7) + FastFrames 36ms(8.5) + FLUX 3.1(8.3)；均分8.9；AI HOT 260条/3页 + 热度榜 + 8轮搜索；一条龙全程无人工干预跑通，本次无部署抖动、Pages 第6次检测200；阶段4首轮404→deploy 39s后curl/WebFetch 200 |
+
+## 2026-12-07（周一 · 第 119 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布，一条龙全程无人工干预跑通）。MD → TOC H5 → 归档 → git push（c34434e MD/H5/归档、95f0287 海报、83f6ff9 log）→ 阶段 4 跨日对照 12-04 H5/index 均 200 → 今日首轮 404 → 部署 47769082728 成功（无 Found 0 artifact(s) 抖动）→ curl 破缓存 200 size39283 + WebFetch 二次确认 2026.12.07/第 119 期/星期一/8 卡/lead/tagline/返回归档 → 海报一条龙全程跑通（949.9KB/2880×3840@2x，Pages 第 6 次检测 200）→ 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（83f6ff9）
+- **产物**：MD 46.7KB/8 条/均分 8.9；H5 39.3KB/429 行/8 卡/32 chips/3 章节 3-3-2/lead=1/title 12.07；海报 949.9KB/2880×3840@2x；归档 DATA 顶部追加第 119 期含 url+8tags（entries=165）
+- **主线**：AI 逼密码换代、给数学挑错，政府踩刹车，工具仍在往深里长 —— OpenAI/Anthropic 首次联名承认测出密码学弱点+迁移提前 2027 上半年+NSA 拟限制 AI 密码研究/三家暂停+热度榜前二 +33168/+11109(9.5) + DeepMind 形式化 2.8 万篇论文/1109 篇"证伪"(9.3) + OpenAI 6 篇论文宣称证伪四维光滑庞加莱/41.7 万行 Lean(9.1) + MiniMax 开源 MFlashKV SSD 跑出显存速度/便宜176倍(8.9) + 马斯克 Colossus 2 三十天翻倍至2.5GW(8.7) + 国产算力双响 中电信Xing4.1昇腾训完+摩尔线程2万卡(8.5) + YouTube 纯AI音乐踢出订阅分成+仿嗓检测(8.3) + extract-taste 从视觉参考复刻设计语言(8.1)；均分 8.9
+- **采集**：AI HOT news v1 mode=all&window=24h&limit=100 单页 78 条（hasMore=false）+ aihot.news 首页热度榜 Top5（八巨头后量子密码 +33168 榜首、OpenAI 叫停/NSA +11109）+ 8 轮中英 WebSearch；采集 curl 统一带 --compressed 避免 406
+- **查重**：密码学按 11-30 CIRG→12-02 格密码定调→12-04 八巨头联名+NSA 通令→今日「两实验室承认发现+NSA 限制研究/三家暂停」新阶段、MiniMax 按 12-04 M4 发布→今日 MFlashKV 开源+伙伴日复盘新阶段、YouTube 按 11-25 Tidal 禁纯 AI 曲目→今日踢订阅分成新阶段，正文均写明区隔；其余零命中
+- **坑位**：无新坑。一条龙全程无人工干预跑通、本次部署无 Found 0 artifact(s) 抖动、Pages 第 6 次检测 200；阶段 4 首轮 404 仍为 Pages 部署延迟惯例（跨日对照 + gh run watch 解决）；tagline 从 MD「一句话：AI 逼密码换代、给数学挑错，政府踩刹车，工具仍在往深里长」正确提取无抢匹配；H5 复用昨日 head 1-142 行仅改 title 为 12.07 无旧日期残留；**海报生成器显示均分 8.8 而 MD 为 8.9（生成器自身取整口径，仅展示差异、不阻断推送）**；ViewImage 确认海报与 H5 同源（暖纸底/四色点/粉 Hero/Cormorant 斜体序号 01/半透白卡）
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-12-07 | ✅ 成功 | 3/3 | 第 119 期；OpenAI×Anthropic 密码学声明(9.5) + DeepMind 形式化证伪(9.3) + OpenAI 证伪庞加莱(9.1) + MiniMax MFlashKV(8.9) + Colossus 2 翻倍(8.7) + 国产算力双响(8.5) + YouTube 纯AI音乐踢分成(8.3) + extract-taste(8.1)；均分 8.9；AI HOT 78 条/1 页 + 热度榜 + 8 轮搜索；一条龙全程无人工干预跑通，本次无部署抖动、Pages 第 6 次检测 200；阶段 4 首轮 404 → deploy 后 curl/WebFetch 200；海报生成器均分显示 8.8（MD 8.9，仅展示差异）|
+
+## 2026-12-08（周二 · 第 120 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布，一条龙全程无人工干预跑通）。MD → TOC H5 → 归档 → git push（761bd4e MD/H5/归档、1d85b19 海报）→ 阶段 4 强校验 curl 破缓存 200 size38445 + WebFetch 二次确认第 120 期/2026.12.08/8 卡/lead/tagline/返回归档 → dry 预检通过 → 海报一条龙全程跑通（1006.1KB/1440×1920，Pages 第 5 次检测 200）→ 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（1d85b19）
+- **产物**：MD 42.9KB/8 条/均分 8.8；H5 38.9KB/8 卡/3 章节 3-3-2/lead=1；海报 1006.1KB/1440×1920；归档 DATA 顶部追加第 120 期含 url+8tags（entries=167）
+- **主线**：创作冲到一次成片、Agent 开始互认，AI 的生产力第一次被随机对照认真算了一遍 —— 阿里 HappyWan 单次直出 45 秒全球最长视频/70 组参考/13.5 元成片/热度榜第一 +11129(9.5) + 英伟达/微软/OpenAI/Notion 上下文互操作倡议/Notion 智能体数据超人类(9.3) + Anthropic 首个编程智能体 RCT：400 人免费用两月新研究多开 14% 但论文数量质量无提升(9.1) + Copilot Fusion 多模型路由登顶编程榜/成本仅 Claude Code 三分之一(8.9) + 蚂蚁开源 Ling-3.2-flash 560B/25B 激活(8.7) + 特斯拉终止与 SpaceX 合并/盘中跌超 10%/热度榜第二 +13119(8.5) + Cohere 开源 Transcribe 2 WER 4.39% 开放权重第一 + Nano 450M(8.3) + 卡兹克 100 倍优化 Prompt 多模型协作工作流(8.1)；均分 8.8
+- **采集**：AI HOT news v1 mode=all&window=24h&limit=100 两页 200 条 + aihot.news 首页热度榜交叉验证 + 中英 WebSearch 定向核实；curl 统一带 --compressed 避免 406
+- **查重**：近 14 天 + 连续剧阶段区隔；剔除 NSA 限制 AI 密码研究（与第 119 期重复）、 Princeton/Berkeley AI 逆向加密（未核实 56 应用/63 漏洞）、Cognition Devin Red Teaming（未核实发布）等候选
+- **坑位**：无新坑。一条龙全程无人工干预跑通；阶段 4 首轮 404 仍为 Pages 部署延迟惯例（gh run watch 47965759517 解决）；海报生成器均分 8.8 与 MD 一致（无 119 期展示差异）；tagline 从 MD「一句话：」正确提取无抢匹配；H5 复用昨日 head 仅改日期/期号无残留；单独 dry push-poster.js 因海报未生成会预退出（脚本校验顺序，非异常，一条龙内不触发）；config.json 仅 2 群占位，真实 3 群来自 config.local.json（resolveWebhooks 优先级 ENV > local > base）；ViewImage 确认海报与 H5 同源（暖纸底/四色点/粉 Hero/Cormorant 斜体序号/半透白卡）
+
+## 历史执行结果（追加）
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-12-08 | ✅ 成功 | 3/3 | 第 120 期；HappyWan(9.5) + 上下文互操作(9.3) + Anthropic 生产力 RCT(9.1) + Copilot Fusion(8.9) + Ling-3.2-flash(8.7) + 特斯拉终止 SpaceX 合并(8.5) + Cohere Transcribe 2(8.3) + 卡兹克 100 倍优化 Prompt(8.1)；均分 8.8；AI HOT 200 条/2 页 + 热度榜 + 8 轮搜索；一条龙全程无人工干预跑通，Pages 第 5 次检测 200；H5 URL 200，海报 1006.1KB/1440×1920；推 3/3 群 |
+
+## 2026-12-09（周三 · 第 121 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布，一条龙全程无人工干预跑通）。MD → TOC H5 → 归档 → git push（81c0108 MD/H5/归档、569697c 海报、7ce0288 log）→ 阶段 4 跨日对照 12-08 H5 200 → 今日首轮 404 → 部署 48208477250 成功（无 Found 0 artifact(s) 抖动）→ curl 破缓存 200 size39717 + WebFetch 二次确认第 121 期/2026.12.09/8 卡/lead/tagline/返回归档 → 海报一条龙全程跑通（998.8KB/1440×1920，Pages 第 6 次检测 200）→ 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（7ce0288）
+- **产物**：MD 26.9KB/8 条/均分 8.8；H5 39.7KB/8 卡/32 chips/3 章节 3-3-2/lead=1；海报 998.8KB/1440×1920；归档 DATA 顶部追加第 121 期含 url+8tags（entries=168）
+- **主线**：向外的能力在狂飙，向内的规矩在收紧 —— 谷歌 Nano Banana 3 把图层拆分/透明底/SVG/8K 搬进生图、全球免费、累计生图破 500 亿张(9.5) + 微软总裁白皮书喊国会 2027 上半年立法/五步建议含叫停权+云厂商 KYC+neuralese(9.3) + MiniMax Code 开源 Token 少 57.1%/成本低 55.1%(9.1) + Meta Muse Ember 1.1 指数 36→41/单任务成本 0.08 美元(8.9) + 李飞飞 Atlas 3D 世界模型技术报告/2027 初开源/Orbia 85.8(8.7) + Claude 5 小时挖出矮行星候选 TESS TNO-2/MIT 汇合(8.5) + Anthropic 禁 Claude 破解主流加密/三模型生效/连续剧新阶段(8.3) + 面壁 MiniCPM5-15B 123/126 拿 CMO 金牌/端侧 52 t/s(8.1)；均分 8.8
+- **采集**：AI HOT news v1 mode=all&window=24h&limit=100 三页 300 条（hasMore=true）+ aihot.news 首页热度榜/精选（Nano Banana 3 刷屏、卡兹克实测/面壁 MiniCPM5/Claude 矮行星多篇精选）+ 6 轮中英 WebSearch；curl 统一带 --compressed 避免 406
+- **查重**：Nano Banana 3（历史仅 2 Lite）/Muse Ember 1.1（第 94 期初代）/Atlas（第 97 期首次亮相）/MiniCPM5-15B（历史 2B）均按全新发布或升级版正文写明区隔保留；FastFrames 旧闻剔除；密码学按 CIRG→格密码→八巨头→本次写入使用条款连续剧新阶段写明区隔
+- **坑位**：无新坑。一条龙全程无人工干预跑通、本次部署无 Found 0 artifact(s) 抖动、Pages 第 6 次检测 200；阶段 4 首轮 404 仍为 Pages 部署延迟惯例（跨日对照 + gh run watch 解决）；**海报分数 chips 显示 2 个 8.8、缺 9.3/9.1（生成器取整口径，MD 真实均分 8.8，仅展示差异、不阻断推送）**；tagline 从 MD「一句话：」正确提取；H5 复用昨日 head 1-142 行仅改 title 日期、尾部复用脚本无旧日期残留；ViewImage 确认海报与 H5 同源（暖纸底/四色点/粉 Hero/Cormorant 斜体序号 01/半透白卡）
+
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-12-09 | ✅ 成功 | 3/3 | 第 121 期；Nano Banana 3(9.5) + 微软五步监管(9.3) + MiniMax Code(9.1) + Muse Ember 1.1(8.9) + Atlas 世界模型(8.7) + Claude 矮行星(8.5) + 密码学护栏(8.3) + MiniCPM5 夺金(8.1)；均分 8.8；AI HOT 300 条/3 页 + 热度榜 + 6 轮搜索；一条龙全程无人工干预跑通，本次无部署抖动、Pages 第 6 次检测 200；阶段 4 首轮 404 → deploy 后 curl/WebFetch 200；海报分数 chips 展示 2 个 8.8（仅展示差异） |
+
+## 2026-12-10（周四 · 第 122 期）执行摘要
+- **结果**：✅ 全链路通过（用户手动指定 xiaoqi-ai-daily 五阶段完整发布，一条龙全程无人工干预跑通）。MD → TOC H5 → 归档 → git push（ec11220 MD/H5/归档、ecbdae5 海报、37ffe88 log）→ 阶段 4 跨日对照 12-09 H5 200 → 今日首轮 404 → 部署 48451119423 成功（无 Found 0 artifact(s) 抖动）→ curl 破缓存 200 + WebFetch 二次确认第 122 期/2026.12.10/8 卡/lead/tagline/返回归档 → dry 预检通过 → 海报一条龙全程跑通（946.5KB/1440×1920，Pages 第 7 次检测 200）→ 推 **3/3 群**（群 A/群 B/竞品视觉日报群，markdown_v2 单条 209/4096 字节）。三公网 URL 全 200，remote/local SHA 一致（37ffe88）
+- **产物**：MD；H5 8 卡/3 章节 3-3-2/lead=1；海报 946.5KB/1440×1920；归档 DATA 顶部追加第 122 期含 url+8tags（entries=169）
+- **主线**：账本与画笔各跑各的 —— 英伟达补交 10-Q/黄仁勋年薪 1 美元/风险 3→11 项/1180 亿担保+129.3 亿收购 HF 受阻(9.5) + Midjourney V9 边打字边出图/思考模式/4K 放大(9.3) + 谷歌 AI Ultra 让 Gemini 4 进 7 款第三方编码 Agent/热度榜第 3 +10140(9.1) + OpenAI 单次查询能耗 0.33 瓦时/发电用水均值 11 毫升(8.9) + Cloudflare 新版 security-audit-skill 盲测 10 漏洞找 7 个/一致率 90%(8.7) + 昆仑万维天工配音台 38 语种/2 元每分钟(8.5) + 卡兹克 Agent Cast 让三家 Agent 互派活/首页精选 72(8.3) + BFL FLUX 3.1 Video 图文音一次成片/fal 五折(8.1)；均分 8.8
+- **采集**：AI HOT news v1 `mode=all&window=24h&limit=100` 两页 200 条（hasMore=true）+ aihot.news 首页热度榜（Nano Banana 3 +76415 榜首/Anthropic 禁破解 +24149/Google AI Ultra +10140 新）+ 8 轮中英 WebSearch；curl 统一带 --compressed 避免 406
+- **查重**：剔除昨日第 121 期已报 Nano Banana 3、Anthropic 禁破解密码、Cohere Transcribe 2（第 120 期）；FLUX 3.1 Video 按第 118 期图像版→视频新模态正文写明区隔；其余零命中
+- **坑位**：无新坑。一条龙全程无人工干预跑通、本次部署无 Found 0 artifact(s) 抖动、Pages 第 7 次检测 200；阶段 4 首轮 404 仍为 Pages 部署延迟惯例（跨日对照 + gh run watch 解决）；tagline 从 MD「一句话：」正确提取无抢匹配；**H5 nav item 编号改用计数器生成（避免第三节 2 items 时用固定偏移算成 8/9 的潜在 bug），验证 1-8 连续对齐**；H5 复用昨日 head 1-142 行仅改 title 日期、tail 复用无旧日期残留；ViewImage 确认海报与 H5 同源（暖纸底/四色点/粉 Hero/Cormorant 斜体序号 01/半透白卡）
+
+| 日期 | 状态 | 推送群数 | 备注 |
+|---|---|---|---|
+| 2026-12-10 | ✅ 成功 | 3/3 | 第 122 期；英伟达 10-Q(9.5) + Midjourney V9(9.3) + Gemini 4 进第三方(9.1) + OpenAI 能耗(8.9) + Cloudflare 审计(8.7) + 天工配音台(8.5) + Agent Cast(8.3) + FLUX 3.1 Video(8.1)；均分 8.8；AI HOT 200 条/2 页 + 热度榜 + 8 轮搜索；一条龙全程无人工干预跑通，本次无部署抖动、Pages 第 7 次检测 200；阶段 4 首轮 404 → deploy 后 curl/WebFetch 200；H5 nav 编号改计数器生成 |
