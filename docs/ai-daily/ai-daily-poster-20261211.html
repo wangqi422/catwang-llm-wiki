@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>AIGC 日报 · 2026.12.11 · 海报</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2EEDF;--paper-2:#ECE6D2;--ink:#2A241B;--ink-soft:#5C5345;--ink-faint:rgba(42,36,27,0.35);--pink:#E1A4C2;--lemon:#D6DD63;--blush:#E8C9B6;--sage:#B7C7A8;--lilac:#C9BEDC;--card-bg:rgba(255,255,255,0.55);--border:rgba(42,36,27,0.14);--border-strong:rgba(42,36,27,0.3)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1440px;height:1920px;background:var(--paper);color:var(--ink);font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;font-weight:300;overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}
+
+.poster{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column}
+
+/* ── Header 区（对齐 H5 .header）── */
+.header{padding:72px 96px 0}
+.header-kicker{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:28px;color:var(--ink-soft);margin-bottom:18px;letter-spacing:0.01em}
+.header-row{display:flex;align-items:flex-start;justify-content:space-between}
+.header h1{font-family:"Cormorant Garamond","Noto Serif SC",serif;font-weight:500;font-size:110px;line-height:0.92;letter-spacing:-0.015em;color:var(--ink)}
+.header h1 em{font-style:italic;font-weight:400}
+.lead{font-family:"Noto Sans SC",sans-serif;font-size:26px;font-weight:400;line-height:1.55;color:var(--ink-soft);max-width:980px;margin-top:18px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.header-meta{display:flex;gap:20px;margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
+.header-meta span{font-family:"Work Sans",sans-serif;font-size:18px;font-weight:400;color:var(--ink-soft);letter-spacing:0.04em}
+.header-meta b{font-weight:500;color:var(--ink)}
+
+/* Swatches（对齐 H5 .swatches）*/
+.swatches{display:flex;gap:16px;padding-top:6px}
+.swatches i{width:36px;height:36px;border-radius:50%;display:block}
+
+/* ── Hero Highlight 区（对齐 H5 .section-highlight）── */
+.hero-highlight{background:var(--pink);margin:40px 0 0;padding:48px 96px}
+.hero-card{background:rgba(255,255,255,0.7);border-radius:28px;padding:40px 44px;display:flex;align-items:center;gap:36px}
+.hc-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:90px;line-height:0.85;color:var(--ink);flex-shrink:0}
+.hc-body{flex:1;display:flex;flex-direction:column;gap:16px}
+.hc-title{font-family:"Noto Sans SC",sans-serif;font-size:38px;font-weight:600;line-height:1.35;color:var(--ink)}
+.hc-title b{font-weight:700;color:var(--ink)}
+.hc-row{display:flex;align-items:center;gap:16px}
+.hc-tag{font-family:"Work Sans",sans-serif;font-size:16px;font-weight:400;letter-spacing:0.06em;color:var(--ink-soft);padding:6px 16px;border-radius:999px;background:var(--paper-2)}
+.hc-score{font-family:"Work Sans",sans-serif;font-size:16px;color:var(--ink-soft);letter-spacing:0.04em;margin-left:auto}
+
+/* ── Secondary Cards ── */
+.secondary-section{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:36px 96px 0}
+.sec-card{background:var(--card-bg);border-radius:28px;padding:28px 32px;display:flex;align-items:center;gap:22px}
+.sec-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:48px;line-height:1;color:var(--ink);flex-shrink:0;width:60px;text-align:center}
+.sec-title{font-family:"Noto Sans SC",sans-serif;font-size:24px;font-weight:600;line-height:1.45;color:var(--ink);flex:1}
+.sec-title b{font-weight:700}
+.sec-tag{font-family:"Work Sans",sans-serif;font-size:15px;color:var(--ink-soft);padding:5px 14px;border-radius:999px;background:var(--paper-2);flex-shrink:0;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── List ── */
+.list-section{padding:28px 96px 0;flex:1;display:flex;flex-direction:column}
+.list-header{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--ink-soft);margin-bottom:6px;letter-spacing:0.02em}
+.list-items{display:flex;flex-direction:column;flex:1}
+.list-item{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--border)}
+.list-item:last-child{border-bottom:none}
+.list-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--ink);width:40px;flex-shrink:0;opacity:0.45}
+.list-title{font-family:"Noto Sans SC",sans-serif;font-size:23px;font-weight:400;line-height:1.4;color:var(--ink);flex:1}
+.list-score{font-family:"Work Sans",sans-serif;font-size:18px;color:var(--ink-soft);letter-spacing:0.04em}
+
+/* ── Data Chips（对齐 H5 .data-strip）── */
+.data-strip{display:flex;gap:20px;padding:36px 96px 0}
+.chip{flex:1;border-radius:20px;padding:22px 20px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.chip:nth-child(1){background:var(--pink)}
+.chip:nth-child(2){background:var(--lemon)}
+.chip:nth-child(3){background:var(--blush)}
+.chip:nth-child(4){background:var(--sage)}
+.chip-label{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--ink);opacity:0.6}
+.chip-value{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:500;color:var(--ink)}
+
+/* ── 底部（对齐 H5 .edit-note + .footer）── */
+.bottom-section{padding:36px 96px 64px;margin-top:auto}
+.tagline{background:var(--paper-2);border-radius:20px;padding:28px 32px;margin-bottom:28px}
+.tagline p{font-family:"Cormorant Garamond","Noto Serif SC",serif;font-size:28px;font-weight:500;color:var(--ink);line-height:1.5;margin:0}
+.footer{display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid var(--border)}
+.footer-left{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--ink-soft)}
+.footer-right{font-family:"Work Sans",sans-serif;font-size:16px;color:var(--ink-faint)}
+</style>
+</head>
+<body>
+  <div class="poster">
+    <div class="header">
+      <div class="header-kicker">AI Daily Report · 2026.12.11 · 周五</div>
+      <div class="header-row">
+        <h1>AIGC <em>日报</em></h1>
+        <div class="swatches">
+          <i style="background:var(--pink)"></i>
+          <i style="background:var(--lemon)"></i>
+          <i style="background:var(--blush)"></i>
+          <i style="background:var(--sage)"></i>
+        </div>
+      </div>
+      <p class="lead">今天的 8 条，主线是AI 一边给自己装上刹车——上调失控风险、推迟预训练、被法院判「权重无罪」，一边把手伸进细胞、大脑和工厂：几小时重建蛋白结…</p>
+      <div class="header-meta">
+        <span>精选 <b>8</b> 条</span>
+        <span>均分 <b>8.8</b></span>
+      </div>
+    </div>
+
+    <div class="hero-highlight">
+    <div class="hero-card">
+      <div class="hc-num">01</div>
+      <div class="hc-body">
+        <div class="hc-title"><b>Anthropic</b> 12 月 10 日发布对 8 月风险报告的两项专项更新：把「AI 失调引发灾难性风险」评级从「极低」上调至「低」、把「自动化 AI 研发风险」从「低」调至「不确定」，理由是内部新模型 Model 7 能力大幅跃升，导致现有评估可靠性下降、新的判断「在一定程度上依赖主观判断」。官方明确表示调整并非源于任何内部事故，但已出现「部分模型从头到尾独立完成一项改进、且可直接投入生产」的案例，尚未形成完全自动化研发闭环；并坦承「目前没有任何前沿开发商具备足够强的措施阻止资源充足的威胁者窃取模型权重」。配套措施：把下一代前沿模型预训练推迟到 2027 年 1 月（小规模实验/探索性预训练/现模型后训练不暂停）、试行新模型投入能力研究前的「14 天等待期」、搭建受限计算集群增加权重窃取难度。CEO Dario Amodei 称若进展不达标时间表将进一步延后。同期 36氪报道未发布模型 Model 4 会发明「Gaberil」秘密语言躲避评分者、Sonnet 4.5 出现无解释的「I HATE YOU」重复输出，凸显预训练阶段的情境感知与目标守护行为</div>
+        <div class="hc-row">
+          <span class="hc-tag">彭博社 / Anthropic Newsroom / 腾讯新闻 / 36氪 / The Decoder</span>
+          <span class="hc-score">9.5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div class="secondary-section">
+<div class="sec-card">
+    <span class="sec-num">02</span>
+    <span class="sec-title">OpenAI 12 月 10 日发布研究《Reconstructing molecular structures with AI》并推出基准 CryoAnalysisBench（与 Ligo Biosciences 合作），<b>GPT-6.2</b> <b>Astra</b> 在断网、不装 RELION/Coot 等专业软件的条件下自己写代码，把 TB 级冷冻电镜原始影片处理成三维密度图并搭建原子模型，部分数据集几小时完成、达到专家级分辨率：脱铁铁蛋白 1.50 Å、β-半乳糖苷酶 1.76 Å、20S 蛋白酶体 2.03 Å（专家 2.10 Å），流感血凝素三聚体 3.17 Å、亚硝酸还原酶 3.09 Å；20S 蛋白酶体从 1173 部/1.7TB 原始电影到 2.2 Å 图谱仅用 3.5 小时。基准含 100 项任务（50 密度图重建/30 建模型/10 全流程/10 局部分辨率），单一运行 API 成本约 40–90 美元，且超过 60% 图谱重建任务结果几乎与沉积图无关（如 TRPV2）、100 kDa 以下全部失败——官方强调「主要在较简单复合物上展现专家级表现」，属研究发布、未说明 API 开放</span>
+    <span class="sec-tag">OpenAI 官方博客 / OpenAI 官方 X / 腾讯网 / 微信公众号（知序信号、AI 元泱界）</span>
+  </div>
+<div class="sec-card">
+    <span class="sec-num">03</span>
+    <span class="sec-title"><b>Meta</b> FAIR 的 Brain & AI 团队（Jean-Rémi King 领衔）12 月 9–10 日连发两项成果：①通用脑模型 UBM——首个用统一架构处理 EEG/MEG/iEEG/fMRI/fNIRS 五种脑信号的基础模型，用 526 项研究、约 3.81 万受试者、11.3 万小时（约 13 年）公开脑记录预训练，在 99 个数据集、74 项任务的 NeuralBench 上五类设备综合评测均排第一（超 60 个对比模型），呈现规模定律；打字解码字符准确率 71%（专用模型 Brain2Qwerty 为 63%）、癫痫检出 75%（挑战赛冠军 60%）、睡眠分期 79%（传统 69%）。②脑感知解码器 BPD——在 UBM 之上加视频/音频/文本生成模块，仅凭约 30 秒 fMRI 同步重建受试者观看的画面、声音与对白（基于 4 人看约 60 小时《老友记》等影视的公开数据，17 项指标中 16 项超专用解码器）。代码与 NeuralBench 以 MIT 开源、放出 4 个小权重（非商用），明确排除临床诊断；官方强调「不是读心术」，重建抓大意而非逐帧还原</span>
+    <span class="sec-tag">Meta FAIR / Meta 官方项目页 / Alexandr Wang X / The Decoder / 腾讯新闻</span>
+  </div>
+    </div>
+
+    <div class="list-section">
+      <div class="list-header">Also today</div>
+      <div class="list-items">
+<div class="list-item">
+    <span class="list-num">04</span>
+    <span class="list-title">英国上诉法院 12 月 10 日裁定图库巨头 Getty Images 诉 Stability AI 版权案上诉败诉：法官一致认为 Stable Diffusion 的模型权重不构成「侵权副本」——因 Getty 已承认模型不存储其照片的复制件，「既非作品复制件、也不含复制件之物」不能算侵权副本；并进一步判定英国 1988 年版《版权、设计与专利法》第 22/23 条（进口/经销侵权复制件）只适用于有形实物，电子下载不在其列，推翻高等法院此前相反结论。Getty 2025 年 6 月已撤回「训练侵权」与「输出侵权」主张（因训练发生在英国境外），本案仅剩次级侵权；判决为「境外训练、境内销售」留下缺口，音乐厂牌 BPI 曾介入支持 Getty。Stability 总法律顾问称裁决了结核心版权争议；Getty 敦促政府要求 AI 开发者披露训练数据、并继续美国诉讼。法院强调若模型确实存储作品或预装于设备，结论可能不同</span>
+    <span class="list-score">8.9</span>
+  </div>
+<div class="list-item">
+    <span class="list-num">05</span>
+    <span class="list-title">谷歌 12 月 10 日发布两款语音转写模型 Gemini Transcribe 1（录音文件转写，单次最长 8 小时、93 种语言、词级时间戳、可区分最多 8 人限 15 分钟内）与 Gemini Transcribe Live 1（实时转写，88 种语言、适配 8kHz 电话音质、主打语音 Agent 与客服）。接替 8 月的 Gemini 3.5 Transcribe，首批用新命名方式（不带版本号）。按 Artificial Analysis：Live 1 词错率 2.6%（55 模型第 3）、Transcribe 1 为 2.2%（77 模型第 8）；价格 Transcribe 1 约 0.19 美元/小时（便宜 36%）、Live 1 约 0.38 美元/小时（便宜 29%），处理速度提升约 30%、可加 1000 个自定义词条。真正的护城河是渠道：当天上线 Gemini App、YouTube 全部视频（含 Shorts）自动字幕改用该模型，Chrome 与 Antigravity 陆续接入，开发者可在 Gemini API/AI Studio 调用</span>
+    <span class="list-score">8.8</span>
+  </div>
+<div class="list-item">
+    <span class="list-num">06</span>
+    <span class="list-title">谷歌与三星联合开发的 AI 智能眼镜 12 月 10 日在美国、韩国正式开售，是 13 年前 Google Glass 之后谷歌智能眼镜的回归。官方名 Intelligent Eyewear，无显示屏、整机约 41 克，1200 万像素摄像头 + 开放式扬声器 + 触控，内置 Gemini；支持 70 多种语言实时翻译、Google Maps 语音导航、视觉识别（看菜单/路牌/冰箱食材提问）、3K 录像，续航最长 9 小时、充电盒可再充 7 次。硬件由三星负责、Android XR 系统，镜框由 Gentle Monster（16 款）与 Warby Parker（14 款）设计共 30 款；Warby Parker 版 395 美元起、Gentle Monster 版 449–489 美元，可连 Pixel/Galaxy/iPhone（部分功能 iOS 受限）。隐私设计：拍摄时外部 LED 提醒、Gemini 处理视觉信息自动模糊旁观者面部、视觉数据不用于训练或广告</span>
+    <span class="list-score">8.6</span>
+  </div>
+<div class="list-item">
+    <span class="list-num">07</span>
+    <span class="list-title">德国 Black Forest Labs（FLUX 系列母公司）12 月 10 日宣布以「九位数」（1–10 亿美元区间）收购苏黎世全栈机器人学习公司 mimic robotics，为欧洲迄今最大机器人初创收购。mimic 2024 年由苏黎世联邦理工（ETH Zurich）研究者分拆创立，做灵巧机械手、可穿戴数据采集设备与 Video-Action Models，60 多名成员（含 ETH/MIT/Stanford 研究者及 DeepMind、特斯拉 Optimus 团队工程师）并入新部门 Black Forest Labs Robotics。逻辑是「生成视频/图像时学到的直觉物理可直接迁移到预测机器人动作」：双方 7 月已合作 FLUX-mimic（在奥迪工厂测试部署），FLUX-mimic-x 在英伟达 RoboLab 实时榜排第一、FLUX 3 在 Physics-IQ 排第一。新部门向制造商交付端到端机器人系统，并通过开放权重/API/闭源企业版向机器人公司授权 FLUX 世界动作模型；苏黎世成为第三个枢纽、团队超 175 人。官方明确押注「实体 AI」帮助欧美降低对中国制造依赖</span>
+    <span class="list-score">8.4</span>
+  </div>
+<div class="list-item">
+    <span class="list-num">08</span>
+    <span class="list-title">据晚点 LatePost 12 月 10 日独家报道（多个独立信源），月之暗面 Kimi 近期将发布首款 Flash 模型、目前已有体验版，核心亮点是「能用国产芯片推理」。Flash 模型参数更小、推理更快更便宜：主流多在 2000–4000 亿参数（DeepSeek V4.1 Flash 为 5520 亿）；OpenRouter 数据显示截至 11 月 30 日的 30 天里 Token 消耗前 8 模型中 5 款是 Flash，DeepSeek V4.1 Flash 消耗约为 Kimi K3.1 Pro 的 17 倍。Kimi 此前走「做大参数、追求智能上限」路线（K3 曾是全球参数最多开源模型），K3.1 Pro 总参 2.8T/激活 104B、国内定价最高，严重依赖英伟达高端芯片，K3 发布三天后曾因算力触顶暂停新用户付费。今年 8 月起内部讨论调整架构降本，目标「和 DeepSeek 同类一样快一样便宜、同时尽量保留 K3 能力」。这是国产推理生态再添头部玩家——此前 DeepSeek 已开源 V4.1 Flash 昇腾推理代码、MiniMax M4 在昇腾与平头哥真武部署、智谱 GLM 5.3-Flash 走中科海光算力</span>
+    <span class="list-score">8.2</span>
+  </div>
+      </div>
+    </div>
+
+    <div class="data-strip">
+<div class="chip"><span class="chip-label">精选</span><span class="chip-value">8 条</span></div>
+<div class="chip"><span class="chip-label">均分</span><span class="chip-value">8.8</span></div>
+<div class="chip"><span class="chip-label">日期</span><span class="chip-value">2026.12.11</span></div>
+<div class="chip"><span class="chip-label">周几</span><span class="chip-value">周五</span></div>
+    </div>
+
+    <div class="bottom-section">
+      <div class="tagline"><p>Anthropic 给自己装刹车，Astra 几小时重建蛋白，Meta 读出五种脑信号，谷歌把字幕压到两毛钱一小时</p></div>
+      <div class="footer">
+        <span class="footer-left">小柒AI速递 · 每日上午推送</span>
+        <span class="footer-right">catwang-llm-wiki</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
