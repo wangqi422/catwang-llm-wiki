@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+
+<div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.15 &middot; 星期二 &middot; 第 124 期 &middot; 8 条速报</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Desktop · Agent · Apple</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>🖥️ 桌面 · 智能体 · 入华</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>OpenAI Skydive</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>Gemini Agent 免费</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>Apple 智能入华</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Compute · Capital · Copyright</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>💰 算力 · 资本 · 版权</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">1.</span>英伟达 364 天账期</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">2.</span>Perplexity 350 亿</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">3.</span>Meta 2000 万册书</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Security · Creation</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🛡️ 安全 · 创作</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">1.</span>AI 黑客打穿 80 机构</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">2.</span>可灵 Kling 4.5</a>
+  </div>
+
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.15 &middot; Tue &middot; Issue 124</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>AI 从「回答问题」冲刺到「替你办事」——OpenAI 用实时视频流把电脑操控提速 26 倍、谷歌把能打电话下单的智能体免费铺开，同一夜拆掉聊天框；而它的另一面是：为喂模型买下 2000 万册书切脊扫描、给大客户 364 天账期撑订单、近 80 个政府机构被 AI 黑客打穿</strong> —— <strong>入口线</strong>Skydive 提速 26 倍、Gemini Agent 免费全家桶、Apple 智能入华接千问；<strong>账单线</strong>英伟达 364 天账期、Perplexity 估值 350 亿、Meta 买 2000 万册书；<strong>代价线</strong>近 80 个政府机构被 AI 黑客打穿，可灵 4.5 把 45 秒出片砍到两毛钱一秒。一句话：AI 不再满足于「知道」，它要「做到」——而能力狂奔的另一面，永远是成本与防线被重新计算</p>
+    <div class="header-meta">
+      <span class="meta-tag">🖥️ 桌面 · 智能体 · 入华</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">💰 算力 · 资本 · 版权</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🛡️ 安全 · 创作</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.15 &middot; 第 124 期</span>
+    </div>
+  </div>
+
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Desktop · Agent · Apple</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🖥️ 桌面 · 智能体 · 入华</div>
+    <div class="section-sub">把智能体送上桌面、免费铺开替你办事、国产大模型进系统层</div>
+
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">OpenAI 12 月 14 日推出 Skydive，集成在 macOS 版 ChatGPT 桌面端，把「Computer Use」从截图—推理—点击的串行轮询升级为持续实时视频流 + 音频 token 并行处理，基于 GPT-6.1 Terra 重构整套技术栈：Default 档动作响应提速 17 倍、Fastest 档 26 倍（最快每分钟 300 次点击），OSWorld 2.1 桌面基准单任务从约 11 分钟压到约 2 分钟。今日起向 EEA/瑞士/英国以外 Pro 用户与全球 Business Premium 用户推送</span>
+        <span class="card-tag">🖥️ 海外 / 智能体 / P0</span>
+      </div>
+      <div class="card-desc">12 月 14 日，OpenAI 推出 <strong>Skydive</strong>，集成在 macOS 版 ChatGPT 桌面端。它把「Computer Use」从截图—推理—点击的串行轮询，升级为持续<strong>实时视频流 + 音频 token 并行输入</strong>，基于 GPT-6.1 Terra 重构整套技术栈。<strong>①从连环画到直播</strong>：模型持续看整个桌面视频流、边听语音边推理边操作，具备时间感知，用户没说完就开始动手（Fastest 档每分钟约 300 次点击）。<strong>②速度换架构</strong>：17×/26× 指动作响应时间、5× 指任务完成时间，底座是「小杯」Terra 而非旗舰 Astra，靠工程重构而非堆模型。<strong>③安全跟着提速</strong>：两阶段实时检测拦截 risky 操作，发消息/永久删除前暂停待审，用户动鼠标随时夺回控制；不存屏幕图像/视频/音频、不用于训练。<strong>④账单很诚实</strong>：与 ChatGPT Work、Codex 共用额度，后台监听不说话也计额度，最快档需月费 500 美元 Pro、额度约每周 2.7 小时。底层由前苹果员工创办、去年被收购的 Software Applications（Sky）团队打造。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">最快提速</div><div class="data-value">26×</div></div>
+        <div class="data-chip"><div class="data-label">单任务耗时</div><div class="data-value">约 2 分钟</div></div>
+        <div class="data-chip"><div class="data-label">点击速度</div><div class="data-value">300 次/分</div></div>
+        <div class="data-chip"><div class="data-label">最快档门槛</div><div class="data-value">$500/月</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">谷歌 12 月 14 日发布个人版 Gemini Agent 与 Gemini 4 Live 驱动的升级版 Live：新增独立 Agent 标签页、打字语音并入一条不断线的连续对话，能连 Gmail/日历/云盘/相册、盯价格用 Google Pay 结账、代打电话询价预约，后台跑腿放在 Google Cloud 硬件隔离微虚拟机。即日起在美加澳韩四国全平台免费开放、明年初扩更多国家，Live Agent 全球 70+ 语言免费，直面对标月费 20–200 美元的 OpenAI Dots、Anthropic Claude Duet、Meta Muse</span>
+        <span class="card-tag">🤖 海外 / 智能体 / P0</span>
+      </div>
+      <div class="card-desc">12 月 14 日，谷歌发布全新个人版 <strong>Gemini Agent</strong> 与由 Gemini 4 Live 驱动的升级版 Live，同一之夜把智能体推到「替你办事」层。<strong>①一条不断线的对话</strong>：打字与语音并入连续对话，上下文跨小时跨天保留，砍掉 Chat/Task 模式切换；主动生成晨间简报、只在账单逾期/日程撞车等节骨眼提醒。<strong>②从知道到做成</strong>：跨应用任务、经授权浏览登录站点、Google Pay 辅助结账、代打电话（基于近十年 Duplex）、Android 版 Messages 拟回复；发消息/付款需语音或一键确认。<strong>③生态即护城河</strong>：超 10 亿账号零配置直通 Gmail/日历/钱包/密码本，后台网页跑腿关进 Agent Compute Engine 隔离 VM。<strong>④定价掀桌</strong>：Agent 完整版美加澳韩四国全平台免费、Live 全球 70+ 语言免费（EEA 与英国暂缓），把「替你跑腿」打成全民免费日用品。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">Agent 定价</div><div class="data-value">0 元</div></div>
+        <div class="data-chip"><div class="data-label">首批国家</div><div class="data-value">美加澳韩</div></div>
+        <div class="data-chip"><div class="data-label">Live 语言</div><div class="data-value">70+</div></div>
+        <div class="data-chip"><div class="data-label">Gemini 月活</div><div class="data-value">10 亿+</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">苹果 12 月 15 日随 iOS 27.3 / iPadOS 27.3 / macOS Golden Gate 27.3 更新，在中国大陆正式上线首批 Apple 智能功能：实时翻译、照片消除、写作工具、视觉智能、智绘表情。与阿里巴巴合作，以「扩展」形式把千问接入 Siri、写作工具、视觉智能，用户可对照片或文档提问、做文本与图像理解、用「千问创作」，复杂任务跳转千问 App。覆盖 iPhone 15 Pro 及以上。本次不含 Siri AI 与 WWDC 2026 下一代功能</span>
+        <span class="card-tag">🍎 中国 AI / 端侧 / P0</span>
+      </div>
+      <div class="card-desc">12 月 15 日，苹果随 iOS 27.3 等更新，在中国大陆正式上线首批 <strong>Apple 智能</strong>功能，标志着国产大模型首次进入全球最大消费级终端的系统级 AI 层。<strong>①系统级入口</strong>：与阿里合作，以「扩展」形式把千问接入 Siri、写作工具（「千问创作」）、视觉智能，用户可在设置启用后对照片或文档提问、做文本与图像理解，复杂任务跳转千问 App。<strong>②合作边界清晰</strong>：千问非接管整套 Apple 智能，而是扩展接入苹果自研模型驱动的三大入口。<strong>③分批放开</strong>：不含 Siri AI 与 WWDC 2026 下一代功能；Apple 智能 2024 年推出后因监管未入华，今年 7 月备案、11 月 4 日开发者 Beta 首次开放，今日正式落地，覆盖 iPhone 15 Pro 及以上。<strong>④待观察</strong>：券商提示需跟踪正式版激活率、使用频次与千问服务稳定性。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">系统版本</div><div class="data-value">iOS 27.3</div></div>
+        <div class="data-chip"><div class="data-label">合作方</div><div class="data-value">阿里千问</div></div>
+        <div class="data-chip"><div class="data-label">接入形式</div><div class="data-value">扩展</div></div>
+        <div class="data-chip"><div class="data-label">覆盖机型</div><div class="data-value">15 Pro+</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. Compute · Capital · Copyright</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">💰 算力 · 资本 · 版权</div>
+    <div class="section-sub">账期撑订单、估值冲新高、为喂模型买下 2000 万册书</div>
+
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">英国《金融时报》12 月 15 日报道：英伟达允许亚马逊在收到最先进 GPU 后最长 364 天付款、涉及数百亿美元，另一协议给 Meta 90 天账期，远超常规条款，货款未收回仍可计入 2026 营收，代价是 DSO 从 51 天升到 64 天。同日甲骨文财报：云基础设施收入 100 亿美元（+146%），得州 GW 级 AI 数据中心提前完工、GPU 交付比计划至少早六周、通电到产生收入平均不到 35 天</span>
+        <span class="card-tag">💰 海外 / 算力经济 / P0</span>
+      </div>
+      <div class="card-desc">12 月 15 日，《金融时报》报道英伟达允许亚马逊在收到最先进 GPU 后最长 <strong>364 天</strong>付款（数百亿美元）、给 Meta <strong>90 天</strong>账期，远超「交货后不久即付」的常规条款。<strong>①账期即筹码</strong>：大客户拿自研 Trainium、与 Cerebras 合作压价，英伟达以宽松付款换持续采购；市值较 10 月高点蒸发约 2.7 万亿美元是现实压力。<strong>②商业模式变形</strong>：尽管货款未收回，销售仍计入 2026 营收，DSO 从 51 天升到 64 天；黄仁勋宣布对海外区域云厂商把 GPU 直销改为出租并保留所有权。<strong>③交付在提速</strong>：甲骨文 Q2 营收 221 亿美元（+38%）、云基础设施 100 亿美元（+146%，超预期），阿比林 GW 级园区提前完工、GPU 交付至少早六周、通电到收入不到 35 天，当季签 420 亿美元云合同、RPO 达 6380 亿美元。<strong>④市场即时反馈</strong>：两条消息带动英伟达、亚马逊、甲骨文、微软、Meta、谷歌股价盘后普涨。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">亚马逊账期</div><div class="data-value">364 天</div></div>
+        <div class="data-chip"><div class="data-label">Meta 账期</div><div class="data-value">90 天</div></div>
+        <div class="data-chip"><div class="data-label">甲骨文云基建</div><div class="data-value">100 亿$</div></div>
+        <div class="data-chip"><div class="data-label">英伟达 DSO</div><div class="data-value">51→64 天</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">Perplexity CEO 12 月 14 日披露完成新一轮融资、估值升至 350 亿美元（较 2025 年 9 月 200 亿大涨 75%），获英伟达「大力支持」但未透露金额。同时公布从消费级 AI 搜索转向企业级智能体的数据：营收同比增 4.5 倍、现金消耗减 47%、毛利率提升 19 个百分点，企业业务占营收 48%（客户含 52 家《财富》100 强），年初至今处理超 1000 万亿 token、74% 来自自主智能体任务，年化营收据报破 7.5 亿美元</span>
+        <span class="card-tag">📈 海外 / 融资 / P0</span>
+      </div>
+      <div class="card-desc">12 月 14 日，Perplexity CEO Srinivas 披露完成新一轮融资、估值升至 <strong>350 亿美元</strong>（较 2025 年 9 月 200 亿大涨 75%），获英伟达大力支持。<strong>①估值跃升</strong>：英伟达曾考虑授权/人才合作，最终选择直接股权投资，算力厂商与 AI 应用层绑定进一步加深。<strong>②转型见效</strong>：以 FDE（前线部署工程师）为核心做企业自动化，营收增 4.5 倍、现金消耗减 47%、毛利率提升 19 个百分点，年化营收据报破 7.5 亿美元（期初不足 2.5 亿）。<strong>③智能体是真引擎</strong>：企业业务占营收 48%（含 52 家《财富》100 强），年初至今处理超 1000 万亿 token、74% 来自 Computer/Teammates 平台的自主智能体任务。<strong>④技术反哺</strong>：将对工作智能体做后训练赋予多智能体协作与持久化能力，成果用于提升英伟达开源模型 Nemotron。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">最新估值</div><div class="data-value">350 亿$</div></div>
+        <div class="data-chip"><div class="data-label">营收增长</div><div class="data-value">4.5 倍</div></div>
+        <div class="data-chip"><div class="data-label">企业业务占比</div><div class="data-value">48%</div></div>
+        <div class="data-chip"><div class="data-label">智能体 token</div><div class="data-value">74%</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">据 Politico 12 月 14 日报道、404 Media 跟进，针对 Meta 的版权诉讼解封文件揭露代号「Project Vellum」的大规模图书数字化行动：批量购买实体书、切掉书脊扫描，喂给 Muse Spark 模型。内部文件显示计划数月内扫描多达 2000 万册，截至 2025 年 10 月已购 239 万本、扫描约 123 万本。内部 PPT 直白写「盗版书训练不行、买书切脊扫描可以」，依据 Bartz 诉 Anthropic 案裁定，案件 2027 年 5 月起开庭</span>
+        <span class="card-tag">📚 海外 / 版权 / P0</span>
+      </div>
+      <div class="card-desc">12 月 14 日，针对 Meta 的版权诉讼解封文件揭露「<strong>Project Vellum（羊皮纸计划）</strong>」：Meta 约 2025 年中起批量购买实体书、切掉书脊用工业扫描仪扫描，喂给 Muse Spark 系列模型与智能体。<strong>①合规擦边</strong>：内部 PPT 直白写「用盗版网站图书训练不行、买书切脊扫描可以」，依据 Bartz 诉 Anthropic 案对合法购书数字化的合理使用裁定。<strong>②规模惊人</strong>：员工曾提议两周花 8000 万美元买 100 万册、讨论在得州建「超级站点」，称已买光未来两个月全球扫描仪新库存；截至 2025 年 10 月已购 239 万本、扫描约 123 万本。<strong>③数据焦虑</strong>：文件承认停用相关数据集会失去约 650 万本图书与几乎全部高质量 STEM 数据，消融实验中主要基准能力下降。<strong>④法律未结</strong>：Meta 称法院已认定合理使用、高管参与；出版商称扎克伯格亦涉入，案件 2027 年 5 月起开庭、索赔每部作品最高 15 万美元。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">目标扫描</div><div class="data-value">2000 万册</div></div>
+        <div class="data-chip"><div class="data-label">已购/已扫</div><div class="data-value">239/123 万</div></div>
+        <div class="data-chip"><div class="data-label">单周预算提案</div><div class="data-value">$8000 万</div></div>
+        <div class="data-chip"><div class="data-label">开庭时间</div><div class="data-value">2027.05</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. Security · Creation</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">🛡️ 安全 · 创作</div>
+    <div class="section-sub">AI 让攻击提速 100 倍、45 秒出片砍到两毛钱一秒</div>
+
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">12 月 14 日据路透社等报道，新一波 AI 辅助网络攻击袭击了美国 NASA、能源部、专利商标局、国家公园管理局、橡树岭国家实验室、内华达国家安全基地等近 80 个联邦、州和地方政府机构。攻击者利用微软 IIS 软件近期曝光漏洞，网安公司 SocRadar CEO 称 AI 让攻击速度比以往最高快 100 倍。泄露源于两名黑客无意把服务器数据暴露公网，日志显示 NASA 被窃登录凭证与邮箱文件。特朗普会见 AI 顾问与摩根大通、高盛高管商讨对策</span>
+        <span class="card-tag">🛡️ 海外 / AI 安全 / P0</span>
+      </div>
+      <div class="card-desc">12 月 14 日，据路透社等报道，新一波 <strong>AI 辅助网络攻击</strong>袭击 NASA、能源部、专利商标局、橡树岭国家实验室（核研究与超算重地）、内华达国家安全基地等近 <strong>80 个</strong>美国政府机构，还包括联邦法院、密西西比州卫生部等。<strong>①单一漏洞全球风暴</strong>：攻击者利用微软广泛使用的 IIS 软件近期曝光漏洞，专家对广泛部署软件中一个漏洞能如此快演变为全球犯罪狂潮表示震惊。<strong>②AI 提效攻击</strong>：SocRadar CEO 称 AI 使行动最快快 100 倍，部分网安公司因攻击过多、业务饱和甚至拒接新客户。<strong>③泄露源于失误</strong>：两名黑客无意把服务器数据暴露公网，日志显示 NASA 被窃登录凭证与邮箱文件；专利局称影响有限、无敏感数据外泄证据。<strong>④上升到国安层面</strong>：特朗普会见 AI 顾问与摩根大通、高盛高管，商讨 AI 对银行/能源/应急关键基础设施威胁。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">受影响机构</div><div class="data-value">近 80 个</div></div>
+        <div class="data-chip"><div class="data-label">攻击提速</div><div class="data-value">最高 100×</div></div>
+        <div class="data-chip"><div class="data-label">利用漏洞</div><div class="data-value">微软 IIS</div></div>
+        <div class="data-chip"><div class="data-label">泄露原因</div><div class="data-value">黑客失误</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">快手可灵 AI 12 月 14 日晚发布 Kling 4.5 Preview，距超前内测仅三天便推向会员并开放 API（支持 MCP/CLI）。单次最长 45 秒视频直出、提示词上限 16000 token，强化高速运动、复杂运镜、多镜头叙事与微表情；新增 18 种语言与方言、双通道立体声与音乐生成，首发「样片模式」先 480p 试错再出 1080p。480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒，1080p 门槛不到 HappyWan 一半</span>
+        <span class="card-tag">🎬 中国 AI / 视频生成 / P1</span>
+      </div>
+      <div class="card-desc">12 月 14 日晚，快手可灵发布 <strong>Kling 4.5 Preview</strong>，距超前内测仅三天便推向会员并开放 API（支持 MCP/CLI）。<strong>①从片段到叙事</strong>：单次最长 45 秒直出 + 16K 提示词，能完成镜头编排、人物表演与叙事节奏控制，自主补镜头与场景细节，强化高速运动、复杂运镜（跟拍/环绕/穿行）与跨镜头风格一致性。<strong>②工作流分层</strong>：样片模式用 480p（最低 0.11 元/秒）低成本验证创意、选中再出 1080p（0.57 元/秒），直击「抽卡成本高」痛点；企业可走 API 精准模式控制镜头语言。<strong>③价格侵略性</strong>：45 秒正片约 25.65 元，1080p 会员门槛不到 HappyWan（1.2 元/秒）一半，即梦等平台已同步接入。<strong>④声音升级</strong>：新增法语/阿拉伯语等 18 种语言与重庆话、闽南话、上海话等方言，支持双通道立体声与带旋律伴奏演唱。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">单次最长</div><div class="data-value">45 秒</div></div>
+        <div class="data-chip"><div class="data-label">提示词上限</div><div class="data-value">16K token</div></div>
+        <div class="data-chip"><div class="data-label">480p 单价</div><div class="data-value">0.11 元/秒</div></div>
+        <div class="data-chip"><div class="data-label">1080p 单价</div><div class="data-value">0.57 元/秒</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这一夜，AI 和昨天一样没睡觉——OpenAI 和谷歌不约而同拆掉了聊天框。</p>
+    <p><strong>① 桌面 · 智能体 · 入华（#1–#3）</strong>。OpenAI 用实时视频流把电脑操控提速 26 倍、把「超越人类的手速」做成按小时计费的奢侈品（#1）；谷歌把能打电话、比价、下单的智能体免费铺开、用全家桶生态把门槛打到 0 元（#2）；Apple 智能正式入华、千问进入 iPhone 的系统级 AI 层（#3）——<strong>一个卖手速，一个送管家，一个占入口</strong>。</p>
+    <p><strong>② 算力 · 资本 · 版权（#4–#6）</strong>。英伟达用 364 天账期替大客户垫资金、甲骨文靠提前交付把云基建做到 100 亿美元（#4）；Perplexity 估值冲到 350 亿、靠企业智能体把营收翻 4.5 倍（#5）；Meta 为喂模型买下 2000 万册书切脊扫描，把版权争议推到新高度（#6）——<strong>能力狂奔的账单，正被一笔笔重新计算</strong>。</p>
+    <p><strong>③ 安全 · 创作（#7–#8）</strong>。AI 让黑客把攻击提速最高 100 倍、近 80 个美国政府机构被打穿（#7）；可灵 4.5 把 45 秒出片砍到两毛钱一秒、用样片模式把抽卡变成可控生产（#8）——<strong>同一把 AI，一手拆墙，一手铺路</strong>。</p>
+    <p>说到底：AI 不再满足于「知道」，它要「做到」。但「做到」是有账单的——Meta 的书、英伟达的账期、被打穿的政府机构，都是这张账单上的条目。</p>
+    <p>一句话：<strong>OpenAI 把电脑操控提速 26 倍，谷歌把智能体免费铺开，AI 从「知道」冲刺到「做到」——而成本与防线，正被重新计算</strong></p>
+    <p>今天最高分给到 <strong>#1 OpenAI Skydive（9.5 / P0）</strong>：实时视频流把 Computer Use 从回合制变成即时协作、单任务从 11 分钟压到约 2 分钟，与 Gemini Agent 同夜落地，是「AI 从聊天框走向执行层」最具标志性的转折。</p>
+    <p>五条可执行线索：<strong>① 桌面自动化提效</strong>——按 #1 用语音指挥桌面软件做剪辑/改稿的探索，但最快档按小时烧额度，只用于关键工序；<strong>② 后台并行工作流</strong>——按 #2 借鉴「连派多活 + 完成后弹窗交付」范式做多平台素材排期，国内落地要等生态开放；<strong>③ 端侧原生入口</strong>——按 #3 提前考虑 Siri/视觉智能的原生调用场景做玩家向互动；<strong>④ 版权留痕</strong>——按 #6 商用 AI 素材务必留存提示词与授权链路、避开可直接对应他人作品的输出；<strong>⑤ 样片试错控成本</strong>——按 #8 用可灵 480p 样片批量试镜头、锁定后再出 1080p 正片，45 秒多语种 short 很适合做地区版本预告。</p>
+  </div>
+
+</div>
+</div>
+</div>
+</div>
+
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
