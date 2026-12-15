@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>AIGC 日报 · 2026.12.15 · 海报</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2EEDF;--paper-2:#ECE6D2;--ink:#2A241B;--ink-soft:#5C5345;--ink-faint:rgba(42,36,27,0.35);--pink:#E1A4C2;--lemon:#D6DD63;--blush:#E8C9B6;--sage:#B7C7A8;--lilac:#C9BEDC;--card-bg:rgba(255,255,255,0.55);--border:rgba(42,36,27,0.14);--border-strong:rgba(42,36,27,0.3)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1440px;height:1920px;background:var(--paper);color:var(--ink);font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;font-weight:300;overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}
+
+.poster{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column}
+
+/* ── Header 区（对齐 H5 .header）── */
+.header{padding:72px 96px 0}
+.header-kicker{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:28px;color:var(--ink-soft);margin-bottom:18px;letter-spacing:0.01em}
+.header-row{display:flex;align-items:flex-start;justify-content:space-between}
+.header h1{font-family:"Cormorant Garamond","Noto Serif SC",serif;font-weight:500;font-size:110px;line-height:0.92;letter-spacing:-0.015em;color:var(--ink)}
+.header h1 em{font-style:italic;font-weight:400}
+.lead{font-family:"Noto Sans SC",sans-serif;font-size:26px;font-weight:400;line-height:1.55;color:var(--ink-soft);max-width:980px;margin-top:18px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.header-meta{display:flex;gap:20px;margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
+.header-meta span{font-family:"Work Sans",sans-serif;font-size:18px;font-weight:400;color:var(--ink-soft);letter-spacing:0.04em}
+.header-meta b{font-weight:500;color:var(--ink)}
+
+/* Swatches（对齐 H5 .swatches）*/
+.swatches{display:flex;gap:16px;padding-top:6px}
+.swatches i{width:36px;height:36px;border-radius:50%;display:block}
+
+/* ── Hero Highlight 区（对齐 H5 .section-highlight）── */
+.hero-highlight{background:var(--pink);margin:40px 0 0;padding:48px 96px}
+.hero-card{background:rgba(255,255,255,0.7);border-radius:28px;padding:40px 44px;display:flex;align-items:center;gap:36px}
+.hc-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:90px;line-height:0.85;color:var(--ink);flex-shrink:0}
+.hc-body{flex:1;display:flex;flex-direction:column;gap:16px}
+.hc-title{font-family:"Noto Sans SC",sans-serif;font-size:38px;font-weight:600;line-height:1.35;color:var(--ink)}
+.hc-title b{font-weight:700;color:var(--ink)}
+.hc-row{display:flex;align-items:center;gap:16px}
+.hc-tag{font-family:"Work Sans",sans-serif;font-size:16px;font-weight:400;letter-spacing:0.06em;color:var(--ink-soft);padding:6px 16px;border-radius:999px;background:var(--paper-2)}
+.hc-score{font-family:"Work Sans",sans-serif;font-size:16px;color:var(--ink-soft);letter-spacing:0.04em;margin-left:auto}
+
+/* ── Secondary Cards ── */
+.secondary-section{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:36px 96px 0}
+.sec-card{background:var(--card-bg);border-radius:28px;padding:28px 32px;display:flex;align-items:center;gap:22px}
+.sec-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:48px;line-height:1;color:var(--ink);flex-shrink:0;width:60px;text-align:center}
+.sec-title{font-family:"Noto Sans SC",sans-serif;font-size:24px;font-weight:600;line-height:1.45;color:var(--ink);flex:1}
+.sec-title b{font-weight:700}
+.sec-tag{font-family:"Work Sans",sans-serif;font-size:15px;color:var(--ink-soft);padding:5px 14px;border-radius:999px;background:var(--paper-2);flex-shrink:0;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── List ── */
+.list-section{padding:28px 96px 0;flex:1;display:flex;flex-direction:column}
+.list-header{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--ink-soft);margin-bottom:6px;letter-spacing:0.02em}
+.list-items{display:flex;flex-direction:column;flex:1}
+.list-item{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--border)}
+.list-item:last-child{border-bottom:none}
+.list-num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--ink);width:40px;flex-shrink:0;opacity:0.45}
+.list-title{font-family:"Noto Sans SC",sans-serif;font-size:23px;font-weight:400;line-height:1.4;color:var(--ink);flex:1}
+.list-score{font-family:"Work Sans",sans-serif;font-size:18px;color:var(--ink-soft);letter-spacing:0.04em}
+
+/* ── Data Chips（对齐 H5 .data-strip）── */
+.data-strip{display:flex;gap:20px;padding:36px 96px 0}
+.chip{flex:1;border-radius:20px;padding:22px 20px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.chip:nth-child(1){background:var(--pink)}
+.chip:nth-child(2){background:var(--lemon)}
+.chip:nth-child(3){background:var(--blush)}
+.chip:nth-child(4){background:var(--sage)}
+.chip-label{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--ink);opacity:0.6}
+.chip-value{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:500;color:var(--ink)}
+
+/* ── 底部（对齐 H5 .edit-note + .footer）── */
+.bottom-section{padding:36px 96px 64px;margin-top:auto}
+.tagline{background:var(--paper-2);border-radius:20px;padding:28px 32px;margin-bottom:28px}
+.tagline p{font-family:"Cormorant Garamond","Noto Serif SC",serif;font-size:28px;font-weight:500;color:var(--ink);line-height:1.5;margin:0}
+.footer{display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid var(--border)}
+.footer-left{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--ink-soft)}
+.footer-right{font-family:"Work Sans",sans-serif;font-size:16px;color:var(--ink-faint)}
+</style>
+</head>
+<body>
+  <div class="poster">
+    <div class="header">
+      <div class="header-kicker">AI Daily Report · 2026.12.15 · 周二</div>
+      <div class="header-row">
+        <h1>AIGC <em>日报</em></h1>
+        <div class="swatches">
+          <i style="background:var(--pink)"></i>
+          <i style="background:var(--lemon)"></i>
+          <i style="background:var(--blush)"></i>
+          <i style="background:var(--sage)"></i>
+        </div>
+      </div>
+      <p class="lead">今天的 8 条，主线是AI 从「回答问题」冲刺到「替你办事」——OpenAI 用实时视频流把电脑操控提速 26 倍、谷歌把能打电话下单的智能体免…</p>
+      <div class="header-meta">
+        <span>精选 <b>8</b> 条</span>
+        <span>均分 <b>8.7</b></span>
+      </div>
+    </div>
+
+    <div class="hero-highlight">
+    <div class="hero-card">
+      <div class="hc-num">01</div>
+      <div class="hc-body">
+        <div class="hc-title">OpenAI 12 月 14 日推出 Skydive，集成在 macOS 版 ChatGPT 桌面端，把「Computer Use」从截图—推理—点击的串行轮询升级为持续实时视频流 + 音频 token 并行处理，基于 <b>GPT-6.1</b> Terra 深度重构整套技术栈：Default 档动作响应提速 17 倍、Fastest 档 26 倍（最快每分钟 300 次点击），OSWorld 2.1 桌面基准单任务从约 11 分钟压到约 2 分钟（超 5 倍）、准确率持平，而人类中位数为 1.6 小时。模型能在用户没说完时就开始动手，两阶段实时安全机制拦截 risky 操作、发消息/删文件前暂停待审、用户动鼠标随时夺回控制；官方承诺不保存屏幕图像/视频/麦克风音频、不用于训练，仅在安全告警时保留文字记录与操作摘要。底层是由前苹果员工创办、去年被 OpenAI 收购的 Software Applications（Sky）团队打造，负责人 Ari Weinstein；演示中用语音指挥 Adobe Premiere 完成剪辑调色导出，凸显无障碍价值。今日起向 EEA/瑞士/英国以外全部 Pro 用户与全球 Business Premium 用户推送。商业侧激进：Skydive 与 ChatGPT Work、Codex 共用额度，后台监听即使不说话也计额度，用满 5 小时或周额度超 50% 会暂停询问是否继续；最高速档需月费 500 美元 Pro、额度约每周 2.7 小时。同期 ChatGPT 把 Chat 与 Work 标签合并为统一界面、Instant 模式可自动启用更高推理</div>
+        <div class="hc-row">
+          <span class="hc-tag">OpenAI 官方博客 / The Verge / TechCrunch / 凤凰网科技 / 腾讯新闻 / IT之家</span>
+          <span class="hc-score">9.5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div class="secondary-section">
+<div class="sec-card">
+    <span class="sec-num">02</span>
+    <span class="sec-title">谷歌 12 月 14 日发布面向个人的全新 Gemini Agent 与升级版 Gemini Live（由 Gemini 4 Live 驱动），同一之夜把智能体推到「替你办事」层：新增独立 Agent 标签页，打字与语音并入一条不断线的连续对话，快速提问、长期计划与后台任务共享上下文，砍掉 Chat/Task 模式切换；能连接 Gmail、日历、云盘、相册，主动生成晨间简报（日程冲突/待付账单/紧急邮件/重复预订/订了酒店没租车），经授权用 Google Password Manager 登录外部网站、盯价格用 Google Pay 结账（限美国）、代打电话询价预约（美加澳新，基于近十年 Duplex 电话技术），后台跑腿放在 Google Cloud Agent Compute Engine 的硬件隔离微虚拟机里，发消息/付款需语音或一键确认，Gemini 图标会变成正在操控的应用图标作实时反馈。发布演示中副总裁 Josh Woodward 让 Gemini 同时致电五家轮胎店比价并附通话记录。定价是最大杀招——Agent 完整版即日起在美、加、澳、韩四国全平台（Android/iOS/网页/macOS/Windows）分批免费开放、明年初扩更多国家，Live Agent 全球 70+ 语言免费（EEA 与英国暂缓），直面对标月费 20–200 美元的 OpenAI Dots、<b>Anthropic</b> Claude Duet、<b>Meta</b> Muse/Instinct。谷歌称 Gemini 月活已破 <b>10 亿</b>，把智能体视为「获取下一个数十亿用户」的关键</span>
+    <span class="sec-tag">Google 官方博客 / Google DeepMind / Sundar Pichai X / 21财经 / 财联社 / 36氪 / The Verge</span>
+  </div>
+<div class="sec-card">
+    <span class="sec-num">03</span>
+    <span class="sec-title">苹果 12 月 15 日随 iOS 27.3 / iPadOS 27.3 / macOS Golden Gate 27.3 更新，正式在中国大陆上线首批 Apple 智能功能，标志着国产大模型首次进入全球最大消费级终端的系统级 AI 层。首批功能包括实时翻译、照片消除工具、写作工具改写/校对/摘要、视觉智能、智绘表情等；苹果与阿里巴巴达成合作，在部分体验中以「扩展」形式接入千问（非接管整套 Apple 智能），用户可在系统设置启用后，直接在 Siri、写作工具（「千问创作」）、视觉智能中对照片或文档提问、做文本与图像理解，复杂任务（商品查询、资料整理）可跳转千问 App 继续。覆盖 iPhone 15 Pro 及以上机型，潜在用户基数庞大。需注意：本次不含 Siri AI 及 WWDC 2026 宣布的其他下一代 Apple 智能功能；Apple 智能 2024 年推出后因监管要求一直未进中国大陆，今年 7 月完成备案、11 月 4 日通过 iOS 27.3 开发者 Beta 首次向中国用户开放，今日为正式版落地</span>
+    <span class="sec-tag">苹果官网 / 中证网 / 光明网 / 证券时报 / 南方+ / 第一财经</span>
+  </div>
+    </div>
+
+    <div class="list-section">
+      <div class="list-header">Also today</div>
+      <div class="list-items">
+<div class="list-item">
+    <span class="list-num">04</span>
+    <span class="list-title">英国《金融时报》12 月 15 日报道，英伟达今年早些时候与亚马逊签署协议，允许其在收到最先进 GPU 后最长 364 天（近一年）付款、涉及金额达数百亿美元；另一单独协议给 Meta 90 天账期，均远超「交货后不久即付」的常规条款。尽管货款未收回，相关销售仍可计入 2026 日历年营收；代价是应收账款从 1 月底到 10 月底翻逾一倍、DSO 从 51 天升到 64 天。背景是英伟达市值较 10 月高点蒸发约 2.7 万亿美元、面临大客户削减资本开支压力，黄仁勋近期宣布对海外区域云厂商把 GPU 直销改为出租并保留所有权。亚马逊、Meta 一边承诺部署数百万颗英伟达芯片，一边用自研 Trainium、与 Cerebras 合作等筹码压价。同日甲骨文发布 2027 财年 Q2 财报：营收 221 亿美元（同比 +38%）、云基础设施收入 100 亿美元（+146%，超预期的 90.6 亿），位于得州阿比林 GW 级 AI 数据中心园区提前完工、绝大部分 GPU 交付比计划至少早六周、从通电到产生收入平均不到 35 天，上半年算力交付超整个 2026 财年，当季与谷歌、Meta 等签 420 亿美元新云合同，RPO 达 6380 亿美元。两条消息盘后带动英伟达、亚马逊、甲骨文、微软、Meta、谷歌股价同步拉升</span>
+    <span class="list-score">8.8</span>
+  </div>
+<div class="list-item">
+    <span class="list-num">05</span>
+    <span class="list-title">Perplexity CEO Aravind Srinivas 12 月 14 日在 LinkedIn/社交平台披露，公司完成新一轮融资、估值升至 350 亿美元（约 2730 亿港元），较 2025 年 9 月 200 亿美元估值融资 2 亿美元大涨 75%（部分口径为去年 8 月），获英伟达「大力支持」但未透露金额与其他投资方；此前英伟达曾考虑授权/人才合作，最终选择直接股权投资。同时公布年终经营数据，宣告从消费级 AI 搜索转向 FDE（前线部署工程师）驱动的企业级自动化：2026 年营收同比增 4.5 倍、现金消耗减 47%、毛利率提升 19 个百分点，企业业务占总营收 48%（客户含 52 家《财富》100 强），年初至今处理超 1000 万亿 token、其中 74% 来自 Computer 或 Teammates 平台的自主智能体任务，年化营收据报已破 7.5 亿美元（期初不足 2.5 亿）。未来将对工作智能体做后训练赋予多智能体协作与持久化能力，并用于提升英伟达开源模型 Nemotron 性能。现有投资者含软银愿景基金二期、贝佐斯</span>
+    <span class="list-score">8.6</span>
+  </div>
+<div class="list-item">
+    <span class="list-num">06</span>
+    <span class="list-title">据 Politico 12 月 14 日报道、404 Media 跟进，针对 Meta 的版权诉讼解封文件揭露代号「Project Vellum（羊皮纸计划）」的大规模图书数字化行动：Meta 约 2025 年中启动，批量购买实体书、切掉书脊用工业扫描仪扫描，把文本喂给 Muse Spark 系列模型与智能体。内部文件显示员工曾提议两周内斥资 2000 万–8000 万美元购入 100 万册，并计划数月内获取扫描多达 2000 万册（重点 STEM 教科书「黄金书单」），还讨论在得州建「超级站点」、与哈佛法学院机构数据计划合作；截至 2025 年 10 月已购 239 万本、扫描约 123 万本，员工称「已开始影响全球扫描仪供应，买光或预订了未来两个月新库存」。一张内部 PPT 直白写道：用盗版网站图书训练「不行」、买书切脊扫描「可以」，依据 Bartz 诉 Anthropic 案对合法购书数字化的合理使用裁定；文件显示停止相关数据集会让 Meta 失去约 650 万本图书与几乎全部高质量 STEM 数据（消融实验中主要基准能力下降）。Meta 回应称法院已认定属合理使用、首席 AI 官 Alexandr Wang 与 CFO Susan Li 参与，拒谈预算与项目是否仍在运行；出版商称未解封证据将显示扎克伯格亦参与，相关案件 2027 年 5 月 3 日起陆续开庭、新原告索赔每部作品最高 15 万美元</span>
+    <span class="list-score">8.4</span>
+  </div>
+<div class="list-item">
+    <span class="list-num">07</span>
+    <span class="list-title">12 月 14 日，据路透社等报道，新一波由 AI 辅助实施的网络攻击袭击了美国 NASA、能源部、专利商标局、国家公园管理局，以及田纳西州橡树岭国家实验室（核研究与超算重地）、内华达国家安全基地（曾用于核试验）等近 80 个联邦、州和地方政府机构，还包括联邦法院、密西西比州卫生部、新墨西哥州环境部等。攻击者利用微软广泛使用的互联网信息服务（IIS）软件中近期曝光的一个漏洞；追踪该活动的网络安全公司 SocRadar CEO Huzeyfe Onal 称 AI 让攻击速度比以往最高快 100 倍，大量系统跑在 IIS 上使攻击规模与速度达到前所未有程度。此次泄露源于两名黑客无意把自己的服务器数据暴露在公网，日志显示 NASA 被窃取登录凭证与邮箱文件；美国专利局称上周四检测到「蓄意入侵」但影响有限、无敏感数据泄露证据。一些网安公司因 AI 攻击过多、业务饱和甚至拒接新客户。特朗普近日会见 AI 顾问与摩根大通、高盛等高管，商讨 AI 对银行、能源、应急服务等关键基础设施的威胁，白宫称万斯亦参会</span>
+    <span class="list-score">8.2</span>
+  </div>
+<div class="list-item">
+    <span class="list-num">08</span>
+    <span class="list-title">快手可灵 AI 12 月 14 日晚发布新一代视频生成模型 Kling 4.5 Preview（预览版），距 12 月 11 日启动超前内测仅三天便推向会员，并同步向部分企业客户/开发者开放 API（支持 MCP 与 CLI）。核心升级是单次最长 45 秒视频直出、提示词上限提升至 16000 token，能按要求完成镜头编排、人物动作、表演与叙事节奏控制，并自主补充镜头与场景细节；强化了高速运动、复杂运镜（跟拍/环绕/穿行）、多镜头叙事与物理规律推演，增强眼神/语气/肢体等微表情与跨镜头风格一致性。声音全面升级，新增法语、阿拉伯语、意大利语、泰语等 18 种语言（原 8 种）并支持重庆话、闽南话、上海话等方言、双通道立体声与带旋律节奏伴奏演唱的音乐生成。首次引入「样片模式」：先用 480p 低成本验证创意再出 1080p 正片（480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒，45 秒分别约 4.95/25.65 元），企业可通过 API「精准模式」用详尽提示词直接控制镜头语言。海外 480p 0.014 美元/秒、1080p 0.072 美元/秒，1080p 会员门槛不到 HappyWan（1.2 元/秒）一半；即梦等平台已同步接入。官方称正式版仍在迭代</span>
+    <span class="list-score">8.0</span>
+  </div>
+      </div>
+    </div>
+
+    <div class="data-strip">
+<div class="chip"><span class="chip-label">精选</span><span class="chip-value">8 条</span></div>
+<div class="chip"><span class="chip-label">均分</span><span class="chip-value">8.7</span></div>
+<div class="chip"><span class="chip-label">日期</span><span class="chip-value">2026.12.15</span></div>
+<div class="chip"><span class="chip-label">周几</span><span class="chip-value">周二</span></div>
+    </div>
+
+    <div class="bottom-section">
+
+      <div class="footer">
+        <span class="footer-left">小柒AI速递 · 每日上午推送</span>
+        <span class="footer-right">catwang-llm-wiki</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
