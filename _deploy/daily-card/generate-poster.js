@@ -67,11 +67,12 @@ function extractData(mdContent) {
       if (cells.length >= 5) {
         const titleCell = cells[1].trim();
         const m = titleCell.match(/\[(.+?)\]/);
+        // 若标题列是 [短标题] 用之；否则暂存长描述，稍后用详情区 ### #N 短标题覆盖
         items.push({
           num: cells[0].trim(),
           title: m ? m[1] : titleCell,
           source: cells[2].trim(),
-          tags: cells[3].trim().split(/\s+/).filter(t => t.startsWith('#')).map(t => t.slice(1)),
+          tags: cells[3].trim().split(/[\/、,，]/).map(t => t.trim().replace(/^#/, '')).filter(Boolean),
           score: parseFloat(cells[4].trim()) || 0,
         });
       }
@@ -79,14 +80,28 @@ function extractData(mdContent) {
     }
   }
 
+  const normNum = n => String(n).match(/\d+/)[0]; // "1 ⭐" / "#1" → "1"
+
   // 评分回填：概览表「重要性」列是 P0/P1/P2，parseFloat 会得 0；从详情区「评分：X.X/10」提取真实分数
   const scoreRe = /###\s*#(\d+)[\s\S]*?评分[^：:]*?[：:]\s*([\d.]+)/g;
   let sm;
   while ((sm = scoreRe.exec(mdContent)) !== null) {
     const num = sm[1];
     const score = parseFloat(sm[2]);
-    const item = items.find(it => it.num === num);
+    const item = items.find(it => normNum(it.num) === num);
     if (item && !Number.isNaN(score)) item.score = score;
+  }
+
+  // ⭐ 短标题回填（2026-12-15 修复）：概览表标题列常是几百字完整描述，直接当海报标题会把 Hero 卡撑爆。
+  // 详情区「### #N ⭐ 短标题」才是为展示而写的标题，优先用它覆盖。
+  // 若概览表标题已是 [短标题] 形式则不覆盖（该情况 extract 阶段已取到短标题）。
+  const detailTitleRe = /^###\s*#(\d+)\s*[⭐*]*\s*(.+)$/gm;
+  let dm;
+  while ((dm = detailTitleRe.exec(mdContent)) !== null) {
+    const num = normNum(dm[1]);
+    const shortTitle = dm[2].trim().replace(/\*\*/g, '');
+    const item = items.find(it => normNum(it.num) === num);
+    if (item && shortTitle && shortTitle.length < 60) item.title = shortTitle;
   }
 
   // 副标题：MD 里通常没有独立副标题行，优先从同日 TOC HTML 的 .subtitle 提取
@@ -102,11 +117,12 @@ function extractData(mdContent) {
     }
   }
 
-  // 编辑点评里的「一句话：xxx」作为 tagline（兼容有无** 包裹）
+  // 编辑点评里的「一句话：xxx」作为 tagline（兼容 ## 标题 与 > **编辑点评** blockquote 两种格式）
   let tagline = '';
-  const edIdx = lines.findIndex(l => l.startsWith('## 编辑点评'));
+  let edIdx = lines.findIndex(l => l.startsWith('## 编辑点评'));
+  if (edIdx < 0) edIdx = lines.findIndex(l => l.includes('编辑点评'));
   if (edIdx >= 0) {
-    const block = lines.slice(edIdx + 1, edIdx + 40).join('\n');
+    const block = lines.slice(edIdx, edIdx + 40).join('\n');
     const m = block.match(/一句话[：:]\s*\*{0,2}([^*\n。]{4,60}[。！]?)/);
     if (m) tagline = m[1].trim().replace(/[。]$/, '');
   }
