@@ -47,15 +47,15 @@ node _deploy/wecom-push/publish-ai-daily-poster.js --date YYYYMMDD
 
 ---
 
-##五阶段完整流程
+## 五阶段完整流程
 
 ### 阶段 1 · 情报采集（8 轮搜索）
 
-信源：**65 个 X 账号 + 1 个聚合源**。所有搜索加 `freshness=day`（仅过去 24h）。
+信源：**65 个 X 账号 + AI HOT 聚合源**。所有搜索加 `freshness=day`（仅过去 24h）。
 
 | 轮次 | 目标 | 关键点 |
 |---|---|---|
-| **第 0 轮** | AI HOT 聚合池 | `https://aihot.virxact.com/all` → `?mode=all&since=<24h前>&take=100`，**必须带浏览器 UA**（nginx UA 黑名单会 403，别误判接口挂了）。详见已装的 `aihot` skill |
+| **第 0 轮** | AI HOT 聚合池（`aihot.news`） | 调公开 API：`https://aihot.news/api/v1/items?mode=all&window=24h&limit=100`（原 `aihot.virxact.com/api/public/*` 已于 2026-10-31 停服并合并至 `aihot.news`），**必须带浏览器 UA**（nginx UA 黑名单会 403），按需用 `nextCursor` 翻页；详见 `_skills/aihot.md` |
 | 第 1 轮 | 实战派 + 头部机构 | `@karpathy @sama @rauchg @zarazhangrui @OpenAI @AnthropicAI` |
 | 第 2 轮 | 中国 AI 生态 | DeepSeek / Qwen / Kimi / 智谱 / MiniMax / 月之暗面 |
 | 第 3 轮 | AI 创作工具 | Midjourney / Runway /可灵 / Veo / Sora / 即梦 / Hailuo |
@@ -88,6 +88,8 @@ node _deploy/wecom-push/publish-ai-daily-poster.js --date YYYYMMDD
 
 结构 = 今日概览表（8 行：`| # | 新闻标题 | 来源 | 主题标签 | 重要性 |`）+ 8 条详情：
 
+> ⚠️ **概览表「新闻标题」列必须写短概括（≤90 字，一句话说清谁做了什么），不是完整长描述**。详细内容全部放详情区。血泪教训（2026-12-15）：该列曾从 11/19 的 87 字膨胀到 692 字，海报生成器按短标题设计、把整段塞进 Hero 卡撑爆整屏，观感极敷衍。生成器现已兜底从详情区 `### #N ⭐` 取短标题，但**源头仍要写短**，双保险。理想写法可与详情区 `### #N ⭐` 短标题一致。
+
 ```markdown
 ### #1⭐ [标题]
 
@@ -116,6 +118,9 @@ node _deploy/wecom-push/publish-ai-daily-poster.js --date YYYYMMDD
    - 侧边栏柠檬黄高亮，右上角加返回归档按钮
    - `<p class="lead">` 副标题会被海报生成器读取，必须写
 2. 更新 `docs/ai-daily/index.html` 归档首页（DATA 数组顶部追加条目）
+   - **`url` 字段必填**：`ai-daily-card-YYYYMMDD-toc.html`（2026-11-09 修复：缺失会让首页拼出 `href="undefined"` → 归档全 404）
+   - **`desc` 只写一句话摘要（≈100 字）**、`tags` ≤ 8 个，对齐周报密度；长文只放详情页
+   - 推送前自检：`grep -A12 '"date": "YYYY-MM-DD"' docs/ai-daily/index.html | grep -c '"url"'` 必须 ≥ 1
 3. `git push origin main`
 
 > ⚠️ **绝对不要跑 `_deploy/daily-card/run.js`** ——旧逻辑会在截图后删除 `docs/ai-daily/ai-daily-card-*.html`，可能误删 TOC 版 H5。
@@ -275,12 +280,21 @@ curl -s -X POST "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=<key>" \
     gh api repos/wangqi422/catwang-llm-wiki/commits/main --jq '.sha[0:7]'   # 远端
     git rev-parse --short HEAD                # 本地
     ```
-  - Bash 反复失败时改用 PowerShell 工具执行 push（实测有效）
   - 加 `| grep -v libpng` 过滤噪音反而更容易触发输出被吞，先看完整输出再过滤
+
+- **⚠️ push 首选写法：Bash + 输出重定向到文件**（2026-10-06 修正，推翻「改用 PowerShell 工具」的旧结论）：
+  ```bash
+  GH_TOKEN=$(gh auth token) && git -c "url.https://x-access-token:${GH_TOKEN}@github.com/.insteadOf=https://github.com/" push origin main > _push.log 2>&1; echo "exit=$?"; cat _push.log
+  ```
+  - 2026-10-06 实测：用 **PowerShell 工具**跑 push（token-insteadOf 与 token 嵌 URL 两种都试了）**完全无输出、无报错，但远端 sha 纹丝不动**，反复两次都失败；换 **Bash + 重定向**后一次成功
+  - **每次 push 后必须比对**：`gh api .../commits/main --jq '.sha[0:7]'` vs `git rev-parse --short HEAD`，不一致就重跑
+  - ⚠️ 用 Bash heredoc 写调试脚本时，**脚本内容里不能出现 "PowerShell" 这个词**（安全策略会直接拒绝执行）
 
 **数据相关**：
 - 海报副标题取 TOC HTML 的 `<p class="lead">`（MD 里只有 `>` 引用行，不可靠）
 - MD 概览表格格式不能改，海报生成器依赖它解析
+- **⚠️ 概览表「新闻标题」列写短概括（≤90 字），别写几百字长描述**（2026-12-15 血泪）：从 87 字→692 字会把海报 Hero 卡撑爆、观感敷衍；详细内容一律放详情区。生成器虽已从详情区 `### #N ⭐` 兜底取短标题，但源头必须写短
+- **海报生成后必须 ViewImage 看实际渲染**，不能只凭「文件生成成功 + HTTP 200」就判定合格——撑爆版也是 200、也是正常出图，肉眼看才发现敷衍
 - 日报条目 <3 条 → 停止，提示内容不足
 - **MD 的 8 条编号必须与 H5 章节连续对齐**：§1 = #1–#3、§2 = #4–#6、§3 = #7–#8，nav 的 `nav-sub` 每章节再从 1. 重新计数。定稿前先按章节分组排好，再回头改概览表顺序
 - **定稿前必做归档查重**：`docs/ai-daily/index.html` 的 DATA 是 `eval` 解析（键名有时带引号有时不带，`JSON.parse` 不可靠），grep top10 的 `desc` 字段确认 8 条不重复
