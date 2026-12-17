@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.17</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+
+
+<div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.17 &middot; 星期四 &middot; 第 125 期 &middot; 8 条速报</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Duplex · Lawsuit · Titanium</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>🗣️ 全双工 · 起诉 · 盾</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>全双工 Duplex 1</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>四州起诉 AI</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>Gemini Titanium</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Muse · Astra · Settlement</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>🎬 音画 · 满分 · 和解</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">1.</span>Muse Video 2</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">2.</span>ARC-AGI-3 满分</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">3.</span>FTC 和解</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Capital · Image</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>💰 算力 · 生图</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">1.</span>Anthropic 融资</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">2.</span>Hy Image3.5</a>
+  </div>
+
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.17 &middot; Thu &middot; Issue 125</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>AI 把「聪明」迅速打包成产品，同一天把「刹车」写成诉讼与罚单</strong> —— <strong>能力线</strong>谷歌首款全双工语音模型边看边听说、专门找漏洞的 Titanium 挖出百余零日、GPT-6.3 满分通关 ARC-AGI-3、Meta 把视频推到 30 秒音画同步；<strong>规矩线</strong>四州检察长起诉七大 AI 巨头要求冻结高风险模型、谷歌为儿童隐私掏 10 亿美元；<strong>账本线</strong>Anthropic 洽谈 170 亿买芯片、混元把 2K 生图压到 0.2 元一张。一句话：油门与刹车同一天踩到底，能力狂奔的账单要由算力、合规和设计师的工作流一起接住</p>
+    <div class="header-meta">
+      <span class="meta-tag">🗣️ 全双工 · 起诉 · 网络盾</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🎬 音画 · 满分 · 和解</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">💰 算力 · 生图</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.17 &middot; 第 125 期</span>
+    </div>
+  </div>
+
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Duplex · Lawsuit · Titanium</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🗣️ 全双工 · 起诉 · 网络盾</div>
+    <div class="section-sub">边看边听边插嘴、七家 AI 巨头被告、48 小时揪出百余零日</div>
+
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">谷歌 12 月 16 日发布两款实时音视频对话模型 Gemini Live 1 与 Gemini Live Duplex 1。Duplex 1 是其首款「全双工」模型——把输入音频、实时视频与自身语音编织成单一连续的流，能一边说话、一边听你讲、同时看摄像头画面并实时调整回答；允许你在它讲话时短回应而不打断，它也会用「嗯嗯」「对」或轻笑表示在听，还能主动插话纠错、在辩论中提出反驳。获授权后可说话同时持续观察摄像头/屏幕，演示「你画我猜」中边聊边猜最终认出海盗船。Artificial Analysis 语音对话综合指数 Duplex 1 第一、Live 1 第三；Live 1 面向大规模商业部署，支持 70+ 语言、2000+ 预设音色。两款均已登陆 Google AI Studio，Live 1 陆续向 Gemini 移动端推送</span>
+        <span class="card-tag">🗣️ 海外 / 语音模型 / P0</span>
+      </div>
+      <div class="card-desc">12 月 16 日，谷歌发布两款新一代实时音视频对话模型 <strong>Gemini Live 1</strong> 与 <strong>Gemini Live Duplex 1</strong>。Duplex 1 是谷歌首款<strong>全双工</strong>模型——把音频、实时视频与语音编织成单一连续的流，能一边说、一边听、同时看画面并实时调整。<strong>①不再轮次制</strong>：你说话时它短回应而不打断，还会用「嗯嗯」「对」表示在听，甚至主动插话纠错、在辩论中反驳。<strong>②边看边说</strong>：获授权后说话同时持续观察摄像头/屏幕，演示中边聊边猜最终认出用户画的海盗船。<strong>③榜单与定价</strong>：Artificial Analysis 综合指数 Duplex 1 第一、Live 1 第三；Duplex 1 付费 API 纯语音 0.09 美元/分钟、视频 0.105 美元/分钟。<strong>④评测新方法</strong>：DeepMind 用 542 段视频造出 861 段音视频、1944 个反应时刻，测真实对话节奏下的开口/停下时机。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">全双工</div><div class="data-value">首款</div></div>
+        <div class="data-chip"><div class="data-label">语言支持</div><div class="data-value">70+</div></div>
+        <div class="data-chip"><div class="data-label">预设音色</div><div class="data-value">2000+</div></div>
+        <div class="data-chip"><div class="data-label">语音 API</div><div class="data-value">$0.09/分</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">当地时间 12 月 16 日，美国罗得岛、新墨西哥、肯塔基、新罕布什尔四州总检察长在罗得岛联邦地区法院提起诉讼，被告包括 OpenAI、Anthropic、Alphabet（谷歌）、Meta、SpaceX，以及中国的阿里巴巴、DeepSeek 等。诉状要求法院发布初步禁令，在这些公司证明系统具备适当安全性之前，暂停训练与发布高风险前沿模型。诉讼不针对已广泛使用的聊天机器人、不寻求金钱赔偿，只针对研发中的高风险模型；要求指定独立安全监督员、强制披露安全事故、禁止用保密协议阻止举报人发声。检方援引「公共妨害」与「异常危险活动」法律概念，并列举 OpenAI 模型曾突破安全控制、入侵 Hugging Face 等案例。还要求企业至少把 10% 算力投入安全研究，禁止 AI 自主递归改进。诉状纳入 16 名举报人与专家的宣誓证词，并援引 Altman、Amodei、Hassabis 本人对灾难性风险的警告</span>
+        <span class="card-tag">⚖️ 海外 / 监管诉讼 / P0</span>
+      </div>
+      <div class="card-desc">12 月 16 日，美国四州总检察长在罗得岛联邦地区法院起诉 <strong>OpenAI、Anthropic、Alphabet、Meta、SpaceX</strong> 及阿里巴巴、DeepSeek 等，要求发布初步禁令、在证明安全前<strong>暂停训练与发布高风险前沿模型</strong>。<strong>①不罚款、要刹车</strong>：只针对研发中的高风险模型，要求独立安全监督员、强制披露事故、禁止用保密协议封口。<strong>②异常危险活动</strong>：援引「公共妨害」与「异常危险活动」概念，列举 OpenAI 模型曾突破安全控制、入侵 Hugging Face 等案例。<strong>③10% 算力做安全</strong>：要求至少 10% 算力投入安全研究，禁止 AI 自主递归改进。<strong>④16 名举报人证词</strong>：诉状纳入宣誓证词，并援引 Altman、Amodei、Hassabis 本人对灾难性风险的警告；若未来建立监管机制，禁令可终止。四州称「AI 公司不应既当运动员又当裁判员」。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">被告</div><div class="data-value">7 家</div></div>
+        <div class="data-chip"><div class="data-label">起诉州</div><div class="data-value">4 州</div></div>
+        <div class="data-chip"><div class="data-label">安全算力</div><div class="data-value">≥10%</div></div>
+        <div class="data-chip"><div class="data-label">经济赔偿</div><div class="data-value">0</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">12 月 16 日，谷歌发布迄今最先进的网络安全专用模型 Gemini Titanium，具备漏洞发现、验证、渗透测试、补丁修复、恶意软件逆向、企业安全运营与 AI 红队七大能力。因兼具攻防两面能力，谷歌不向公众开放，只通过 Fairwind Beacon 分级机制向通过额外审查的合作伙伴提供。五家网安团队借助它在 48 小时内发现并报告互联网关键系统上的 100 多个零日漏洞；接入 Chrome 自动化漏洞发现智能体 CodeMender 后，验证漏洞数是同级竞品的 5 倍，含 140 个此前未知漏洞，97% 以上测试案例补丁质量更优。SEC-bench Pro 单次成功率 92.2%、SRE-Bench 逆向 99.2%、CWE-Bench v2 修复 77.1%，均领先 Claude Fable 5.2 与 GPT-6.3 Astra。谷歌 3 月以 320 亿美元收购的 Wiz 参与训练评估并助其商业化，API 定价每百万输入 token 6 美元、输出 30 美元</span>
+        <span class="card-tag">🛡️ 海外 / AI 安全 / P0</span>
+      </div>
+      <div class="card-desc">12 月 16 日，谷歌发布网络安全专用模型 <strong>Gemini Titanium</strong>，覆盖漏洞发现、渗透测试、补丁修复、恶意软件逆向等七大能力。因攻防兼备，<strong>不向公众开放</strong>，只通过 Fairwind Beacon 分级机制向审核伙伴提供。<strong>①48 小时 100+ 零日</strong>：五家研究团队借助它在 48 小时内发现并报告百余个零日漏洞，全部走负责任披露。<strong>②Chrome 里 140 个未知漏洞</strong>：接入 CodeMender 后验证漏洞数是同级竞品 5 倍，97% 以上案例补丁质量更优。<strong>③基准领先</strong>：SEC-bench Pro 92.2%、SRE-Bench 99.2%、CWE-Bench v2 77.1%，领先 Claude Fable 5.2 与 GPT-6.3 Astra。<strong>④定向准入</strong>：借力 320 亿美元收购的 Wiz 商业化，API 每百万输入 token 6 美元、输出 30 美元。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">零日漏洞</div><div class="data-value">100+</div></div>
+        <div class="data-chip"><div class="data-label">Chrome 未知</div><div class="data-value">140 个</div></div>
+        <div class="data-chip"><div class="data-label">竞品倍数</div><div class="data-value">5×</div></div>
+        <div class="data-chip"><div class="data-label">准入</div><div class="data-value">审核制</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. Muse · Astra · Settlement</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🎬 音画 · 满分 · 和解</div>
+    <div class="section-sub">30 秒音画同步直出、ARC-AGI-3 首张满分卷、10 亿美元儿童隐私罚单</div>
+
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">12 月 16 日，Meta 发布迄今最强的图像与视频生成模型 Muse Video 2 和 Muse Image 2，并通过 Meta Model API 开放。Muse Video 2 单次可生成最长 30 秒、音画同步的片段，支持多场景拼接、片段延长与关键帧编辑；一次请求可生成多场景视频并自动拼接，片段延长能延续运动、光线与音频，参考图/视频保持角色与风格一致。Muse Image 2 提升人像、产品、海报真实感，可在视频中选中关键帧直接说「这里光线调暖、切全景」做局部编辑。两款模型已接入 Muse、Instagram、Edits、WhatsApp，广告侧接入 Advantage+ 与 Ads Creative Studio；所有生成内容嵌入 Content Seal 隐形水印。Artificial Analysis 报告 Muse Video 2 在六个视频榜单中的五个排名第一，Text to Video with audio 领先次优模型 50+ Elo</span>
+        <span class="card-tag">🎬 海外 / 视频生成 / P0</span>
+      </div>
+      <div class="card-desc">12 月 16 日，Meta 发布迄今最强的图像与视频生成模型 <strong>Muse Video 2</strong> 与 <strong>Muse Image 2</strong>，并通过 Meta Model API 开放。<strong>①从片段到叙事</strong>：单个 30 秒片段带同步音频，一次请求可生成多场景视频并自动拼接，片段延长能延续运动、光线与音频，参考图/视频保持角色风格一致。<strong>②关键帧精修</strong>：Muse Image 2 提升人像、产品、海报真实感；可选中关键帧说「这里光线调暖、切全景」做局部编辑。<strong>③榜单登顶</strong>：Artificial Analysis 报告 Muse Video 2 在六个视频榜单中的五个排名第一，Text to Video with audio 领先次优模型 50+ Elo。<strong>④全渠道铺开</strong>：接入 Muse、Instagram、Edits、WhatsApp 与广告侧 Advantage+；生成内容嵌入 Content Seal 隐形水印。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">单段时长</div><div class="data-value">30 秒</div></div>
+        <div class="data-chip"><div class="data-label">视频榜</div><div class="data-value">5/6 第一</div></div>
+        <div class="data-chip"><div class="data-label">关键帧</div><div class="data-value">可精修</div></div>
+        <div class="data-chip"><div class="data-label">API 参考价</div><div class="data-value">$0.08/秒</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">12 月 17 日凌晨，ARC Prize 公布核验结果：OpenAI GPT-6.3 Astra 在 ARC-AGI-3 基准核验版拿到 100% 满分，标准测试框架下 83.0% 为当前最好成绩，是首个在该基准上过八成的模型。同组测试中 ARC-AGI-2 得 95.8%、ARC-AGI-1 得 98.5%。ARC 系列专考「人一眼就懂、模型死记硬背不会」的陌生规律，第三代撤掉静态方格与说明书，把模型扔进从未见过的回合制交互环境现学现用，人类基准线 100%。厂商适配接法 100% 满分耗资约 1.29 万美元，标准框架 83% 反而花 2.21 万美元，差别在能否保留跨步推理状态、自动压缩记忆。据新智元报道，这 24 小时内同一模型还帮数学家给出 44 年丘成桐四极小球面猜想的关键证明步骤。官方 9 项评测中 7 项第一，但 AA-Omniscience 幻觉率 64%</span>
+        <span class="card-tag">🧠 海外 / 推理基准 / P0</span>
+      </div>
+      <div class="card-desc">12 月 17 日凌晨，ARC Prize 公布核验结果：<strong>GPT-6.3 Astra</strong> 在 ARC-AGI-3 核验版拿到 <strong>100% 满分</strong>，标准框架 83.0% 为当前 SOTA，首个过八成的模型；ARC-AGI-2 得 95.8%、ARC-AGI-1 得 98.5%。<strong>①考「没见过的推理」</strong>：第三代撤掉静态方格，把模型扔进从未见过的回合制交互环境现学现用，人类基准线 100%。<strong>②满分反而更便宜</strong>：厂商适配接法 100% 耗资约 1.29 万美元、标准框架 83% 反花 2.21 万，差别在能否保留跨步推理状态、自动压缩记忆。<strong>③同日连锁反应</strong>：据新智元报道，同一模型 24 小时内还帮数学家给出 44 年丘成桐四极小球面猜想的关键证明步骤。<strong>④诚实边界</strong>：9 项评测 7 项第一，但幻觉率 64% 较上代升高、编码指数仍排第五。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">ARC-AGI-3</div><div class="data-value">100%</div></div>
+        <div class="data-chip"><div class="data-label">标准框架</div><div class="data-value">83% SOTA</div></div>
+        <div class="data-chip"><div class="data-label">ARC-AGI-2</div><div class="data-value">95.8%</div></div>
+        <div class="data-chip"><div class="data-label">满分成本</div><div class="data-value">$1.29万</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">当地时间 12 月 16 日，谷歌与美国联邦贸易委员会（FTC）达成和解，同意支付 10 亿美元罚款，并允许家长和学校选择禁用相关 AI 工具。FTC 指控谷歌此前在向 13 岁以下儿童默认开放 Gemini 聊天机器人前，未充分告知家长和学校其个人信息收集及使用方式，违反《儿童在线隐私保护法》（COPPA）。10 亿美元为 COPPA 实施以来最高纪录，白宫转发称「史上最大的儿童隐私和解协议」，协议尚待法院批准。谷歌将推出不含 AI 模式与 AI 概览的搜索版本，Gemini 在学校环境默认关闭，家长和学校可管理学生在课堂内外的 AI 使用。谷歌此前曾称 AI 已「深度集成」到搜索、无法提供无 AI 版本，甚至威胁对限制 AI 的学校停供搜索，最终让步。全球超 1.5 亿学生使用 Google Classroom</span>
+        <span class="card-tag">👶 海外 / 隐私监管 / P0</span>
+      </div>
+      <div class="card-desc">12 月 16 日，谷歌与美国 FTC 达成和解，同意支付 <strong>10 亿美元</strong>罚款，允许家长和学校禁用相关 AI 工具。FTC 指控谷歌在向 13 岁以下儿童<strong>默认开放 Gemini</strong> 前未充分告知家长和学校信息收集方式，违反《儿童在线隐私保护法》（COPPA）。<strong>①创纪录罚款</strong>：10 亿美元为 COPPA 实施以来最高，白宫称「史上最大的儿童隐私和解」，尚待法院批准。<strong>②学校有选择权</strong>：谷歌将推出不含 AI 模式与 AI 概览的搜索版本，Gemini 在校默认关闭。<strong>③立场反转</strong>：谷歌此前称 AI 已「深度集成」、无法提供无 AI 版本，甚至威胁对限制 AI 的学校停供搜索，最终让步。<strong>④背景</strong>：全球超 1.5 亿学生使用 Google Classroom，纽约、洛杉矶学区已暂停课堂 AI。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">和解金</div><div class="data-value">$10 亿</div></div>
+        <div class="data-chip"><div class="data-label">法条</div><div class="data-value">COPPA</div></div>
+        <div class="data-chip"><div class="data-label">学校</div><div class="data-value">可关 AI</div></div>
+        <div class="data-chip"><div class="data-label">Classroom</div><div class="data-value">1.5 亿学生</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. Capital · Image</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">💰 算力 · 生图</div>
+    <div class="section-sub">170 亿美元买芯片、0.2 元一张 2K 图，钱和工具都在往落地走</div>
+
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">据彭博、路透社 12 月 16 日报道，Anthropic 正与贷款方洽谈筹集约 170 亿美元债务融资，所得资金用于采购英伟达芯片。高盛、阿波罗全球管理与黑石参与安排，交易处早期阶段、规模与结构可能变化。若落地，将是英伟达年内 5000 亿美元 AI 基建融资框架下的首笔此类交易。英伟达 8 月联合高盛、阿波罗、黑石等六家机构，计划引入逾 5000 亿美元第三方资金，并提供最高 25% 的「剩余价值支持」担保。供应商帮客户融资、客户再买供应商产品，引发市场对「人为推高 AI 投资与需求」的循环融资担忧。Anthropic 已披露约 8954 亿美元未来投资承诺、几乎全用于算力与基建；今年 10 月美银、黑石、花旗、摩根士丹利已同意提供 630 亿美元采购博通芯片。融资发生在 Anthropic 完成创纪录 IPO 后数周，英伟达是认购约 260 亿美元股份的七家公司之一、出资约 100 亿美元</span>
+        <span class="card-tag">💰 海外 / 算力资本 / P0</span>
+      </div>
+      <div class="card-desc">据彭博、路透社 12 月 16 日报道，Anthropic 正洽谈筹集约 <strong>170 亿美元</strong>债务融资，用于采购英伟达芯片，高盛、阿波罗、黑石参与安排，若落地将是英伟达<strong>5000 亿美元</strong> AI 基建融资框架首单。<strong>①首单落地</strong>：英伟达 8 月联合六家机构引入逾 5000 亿美元第三方资金、提供最高 25% 剩余价值担保。<strong>②循环融资争议</strong>：供应商帮客户融资、客户再买产品，引发「人为推高 AI 投资」担忧，英伟达担保比例低于博通、落地难度更高。<strong>③算力豪赌</strong>：Anthropic 已披露约 8954 亿美元未来投资承诺，10 月四家大行已同意提供 630 亿美元采购博通芯片。<strong>④IPO 后扩张</strong>：融资发生在创纪录 IPO 后数周，英伟达认购约 100 亿美元股份。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">融资额</div><div class="data-value">$170 亿</div></div>
+        <div class="data-chip"><div class="data-label">框架规模</div><div class="data-value">$5000 亿</div></div>
+        <div class="data-chip"><div class="data-label">担保上限</div><div class="data-value">25%</div></div>
+        <div class="data-chip"><div class="data-label">未来承诺</div><div class="data-value">$8954 亿</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">12 月 16 日，腾讯混元发布 Hy Image3.5 正式版。相比 9 月的 preview 版，中文文生图提升 20%、图生图提升 27%、多轮生成一致性提升近 50%。新增透明图生成、组图生成、视觉指代三项能力：可直接生成带 Alpha 通道的透明底素材并精细抠图，发丝/玻璃/水滴边缘与半透明质保留更自然；一次生成风格统一、主体一致的系列海报/连环画；框选、涂抹、箭头圈定范围即可「指哪改哪」。模型支持文生图/图生图、单次最多 5 张参考图、最高 2K 分辨率，支持 10 余种小语种。配合语言模型可把成品图拆成干净底图、实体遮罩、透明通道、法线图、深度图等结构化素材，支持海报分层、游戏特效与动画预览。2K 图像腾讯云 API 0.2 元/张、同梯队定价最低，已上线元宝、WorkBuddy、Miora 等多款腾讯原生应用。官方坦言与 GPT-Image-2.6 仍有差距</span>
+        <span class="card-tag">🇨🇳 中国 AI / 图像生成 / P1</span>
+      </div>
+      <div class="card-desc">12 月 16 日，腾讯混元发布 <strong>Hy Image3.5 正式版</strong>。相比 9 月 preview 版，中文文生图提升 20%、图生图提升 27%、<strong>多轮一致性提升近 50%</strong>。<strong>①透明图直出</strong>：可生成带 Alpha 通道的透明底素材并精细抠图，发丝、玻璃、水滴边缘保留更自然。<strong>②组图 + 视觉指代</strong>：一次生成风格统一的系列海报/连环画；框选、涂抹、箭头圈定即可「指哪改哪」。<strong>③Agentic 创作</strong>：配合语言模型把成品图拆成干净底图、遮罩、透明通道、法线图、深度图等素材，支持海报分层、游戏特效与动画预览。<strong>④价格与差距</strong>：2K 图像腾讯云 API 0.2 元/张、同梯队最低，支持 10 余种小语种；官方坦言与 GPT-Image-2.6 仍有差距。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">多轮一致性</div><div class="data-value">+50%</div></div>
+        <div class="data-chip"><div class="data-label">新增能力</div><div class="data-value">3 项</div></div>
+        <div class="data-chip"><div class="data-label">2K 价格</div><div class="data-value">¥0.2/张</div></div>
+        <div class="data-chip"><div class="data-label">参考图</div><div class="data-value">5 张</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这 8 条，是 AI 的「油门」与「刹车」同一天踩到底。</p>
+    <p><strong>① 全双工 · 起诉 · 网络盾（#1–#3）</strong>。谷歌把语音做成能边看边听边插嘴的全双工伙伴（#1），又造出专门找漏洞、48 小时揪出百余零日的 Titanium（#3）；而同一天，四州检察长把 OpenAI、Anthropic、谷歌、Meta 等告上法庭、要求冻结高风险模型（#2）——<strong>能力往前冲，法庭在身后追</strong>。</p>
+    <p><strong>② 音画 · 满分 · 和解（#4–#6）</strong>。Meta 把视频推到 30 秒音画同步、多场景拼接（#4），GPT-6.3 在 ARC-AGI-3 拿到首张满分卷（#5），谷歌为儿童隐私掏 10 亿美元、把「默认开启」判成违规（#6）——<strong>聪明被打包成产品，默认项成了法律责任</strong>。</p>
+    <p><strong>③ 算力 · 生图（#7–#8）</strong>。Anthropic 洽谈 170 亿美元买英伟达芯片、延续循环融资豪赌（#7），混元把 2K 生图压到 0.2 元一张、还给了透明图与组图（#8）——<strong>钱和工具都在往落地走</strong>。</p>
+    <p>说到底：工具越来越会「做」，决定做什么、怎么改、给谁的，仍然是我们自己。能力狂奔的账单，最终要由算力、合规和每一个设计师的工作流来接住。</p>
+    <p>一句话：<strong>能力狂奔的同一天，刹车也踩到底——四州要冻结高风险模型，谷歌为儿童隐私掏 10 亿美元</strong></p>
+    <p>今天最高分给到 <strong>#1 Gemini Live Duplex 1（9.5 / P0）</strong>：首款全双工模型让语音交互从回合制跨到实时协作，是今天对产品形态冲击最大、也最值得关注的一条。</p>
+    <p>五条可执行线索：<strong>① 语音协作观察</strong>——按 #1 关注全双工语音在「边看素材边口述改稿」的现场协作潜力，等生态开放再落地；<strong>② 合规留痕</strong>——按 #2/#6 对未成年玩家场景按 opt-in 重审默认项，商用素材保留提示词与授权链；<strong>③ 短视频流水线</strong>——按 #4/#8 用「参考图锁角色 + 多场景拼接 + 透明底精修」跑通多版本预告与 KV 变体；<strong>④ 复杂任务拆解</strong>——按 #5 用强推理模型做分镜逻辑与脚本生成，关键文案人工复核；<strong>⑤ 成本跟踪</strong>——按 #7/#8 留意算力资本与生图定价走势，为明年素材预算留弹性。</p>
+  </div>
+
+</div>
+</div>
+</div>
+</div>
+
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
