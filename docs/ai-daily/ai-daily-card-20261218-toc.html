@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+
+<div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.18 &middot; 星期五 &middot; 第 126 期 &middot; 8 条速报</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Inkling · Conjectures · Mistral</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>🗣️ 交互 · 猜想 · 开源</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>Inkling Interaction</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>Claude 生物猜想</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>Mistral 5</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Smuggling · Neutrality · Cline</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>⚖️ 走私 · 中立 · 收购</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">1.</span>芯片走私听证</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">2.</span>英伟达中立性</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">3.</span>Replit 收购 Cline</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Kimi · Realtime Voice</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🔄 退场 · 语音</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">1.</span>K3 下架</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">2.</span>Muse 实时语音</a>
+  </div>
+
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.18 &middot; Fri &middot; Issue 126</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>AI 从「回答问题」跨到「一起干活、一起做科学」</strong> —— <strong>协作线</strong>Thinking Machines 的 Inkling Interaction 边看边听边把任务分给后台、Anthropic 甩出数百条 Claude 生物猜想还掏 1 亿美元请全球科学家验证、Meta 把实时语音压到每分钟 2 美分；<strong>开源线</strong>Mistral 5 把 95B 模型塞进单张 H100；<strong>账本线</strong>12 亿美元芯片走私烧到黄仁勋、英伟达为 130 亿收购 Hugging Face 辩护还要搞算力分成、Replit 花 1.1 亿拿下 Cline、Kimi 旗舰 K3 上线五个月退场。一句话：能力往「实时协作」跑，代价往算力、合规和路线选择上落</p>
+    <div class="header-meta">
+      <span class="meta-tag">🗣️ 交互 · 猜想 · 开源</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">⚖️ 走私 · 中立 · 收购</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🔄 退场 · 语音</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.18 &middot; 第 126 期</span>
+    </div>
+  </div>
+
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Inkling · Conjectures · Mistral 5</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🗣️ 交互 · 猜想 · 开源</div>
+    <div class="section-sub">边看边听边分活、1 亿美元验证 AI 猜想、95B 塞进单卡 H100</div>
+
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">12 月 17 日，Mira Murati 创办的 Thinking Machines Lab 发布实时交互模型 Inkling Interaction，把交互做进模型、而非外挂脚手架。它面向任意模态与实时协作：持续感知用户所说、所见、所做，知道何时插话、何时保持安静，还能一边说话一边把耗时任务分叉到独立数据流、再把结果合并回对话。模型可边说边想、随时被引导改变行为，还会自行通过 MCP 快速调用工具，演示中控制一个小机器人对正在交谈和玩耍的两人做出反应。在 Interactive Visual Gym 里，它看着模拟用户做菜、改手机设置逐步指导、出错时提醒。美国 18 岁以上用户可在 Playground 免费试用，摄像头默认关闭，开发者可加入 Interaction API 候补名单</span>
+        <span class="card-tag">🗣️ 海外 / 交互模型 / P0</span>
+      </div>
+      <div class="card-desc">12 月 17 日，Mira Murati 的 <strong>Thinking Machines Lab</strong> 发布 <strong>Inkling Interaction</strong>，把交互能力做进模型而非外挂脚手架。<strong>①全双工 + 实时工具</strong>：持续感知所说所见所做，知道何时插话何时安静，还会自行通过 MCP 快速调用工具，演示中控制小机器人对两人做出反应。<strong>②边干活边分叉</strong>：一边说话一边把耗时任务分到独立数据流、再把结果合并回对话，任务在后台处理时用户仍可继续对话、补充修改要求。<strong>③真实场景引导</strong>：在 Interactive Visual Gym 里看着模拟用户做菜、改手机设置逐步指导、出错提醒。<strong>④开放节奏</strong>：美国 18+ 用户 Playground 免费试用（摄像头默认关闭），API 仅对设计伙伴开放、其余候补</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">交互形态</div><div class="data-value">全双工</div></div>
+        <div class="data-chip"><div class="data-label">试用</div><div class="data-value">Playground</div></div>
+        <div class="data-chip"><div class="data-label">工具调用</div><div class="data-value">MCP 实时</div></div>
+        <div class="data-chip"><div class="data-label">API</div><div class="data-value">候补制</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">12 月 17 日，Anthropic 发布 Claude Conjectures——由 Claude 智能体在两个月内提出的数百条（据量子位报道达数万项潜在发现）生物学猜想目录，并设立最高 1 亿美元资助基金，面向全球高校与非营利机构科学家开放申请验证。Dario Amodei 在 X 发长推称项目本身就是一次实验、信用归于证明它的科学家。约翰霍普金斯大学、芝加哥大学、印第安纳大学伯明翰分校、西班牙进化生物学研究所等已开始跟进。核心方法包括凝视基因组（把最多 6.4 万个字母的原始 DNA 序列直接喂给 Claude 推断蛋白结构与功能）和结构比对（开源 VIA-align 算法）。团队按 AI 算出的坐标测 24 个同源蛋白，首次上机就有 4 个切断预测靶点，全程两周</span>
+        <span class="card-tag">🧬 海外 / AI 科学 / P0</span>
+      </div>
+      <div class="card-desc">12 月 17 日，Anthropic 发布 <strong>Claude Conjectures</strong>——Claude 智能体两个月提出的数百条生物猜想目录，并设<strong>最高 1 亿美元</strong>基金请全球科学家验证，多所名校已跟进。<strong>①两套方法</strong>：凝视基因组把最多 6.4 万字母的原始 DNA 直接喂给 Claude 推断蛋白结构功能、开源 mgdb 连接器；结构比对开源 VIA-align 算法。<strong>②智能体自审 + 人类把关</strong>：一个提线索、其他查文献复现评估，通过后才推给人类科学家，每条至少获一位科学家认可。<strong>③湿实验跑通</strong>：按 AI 坐标测 24 个同源蛋白，首次上机 4 个切断预测靶点、全程两周，还解开困扰学界五十多年的 Ebg 酶谜题。<strong>④钱怎么花</strong>：每项目 12 万美元现金 + 10 万算力额度、数据归科学家，6 个月内须公开进展（阴性结果也发）；有趣的细节：初步验证的 4 项里 3 项出自旧模型</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">猜想规模</div><div class="data-value">数百条</div></div>
+        <div class="data-chip"><div class="data-label">验证基金</div><div class="data-value">$1 亿</div></div>
+        <div class="data-chip"><div class="data-label">湿实验</div><div class="data-value">24 测 4 切</div></div>
+        <div class="data-chip"><div class="data-label">科学信用</div><div class="data-value">归研究者</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">12 月 17 日，Mistral 发布 Mistral 5 系列首批两款模型 Mistral 5 Nano 与 Flash（昵称 NemoChonks），均为混合专家模型、支持文本与图像输入、上下文窗口 100 万 token，权重已在 Hugging Face 开放。两款由 Mistral 与英伟达预训练团队联合预训练、Mistral 完成后训练，目前均为预览版。Nano 总参 952 亿、激活 67 亿，量化后可在单张 H100/H200 上运行；Flash 总参 4221 亿、激活 241 亿，Artificial Analysis 智能指数 40.4 分，性能对标 DeepSeek、GLM、Qwen 最新模型但参数量小得多。用自家 200 个未进训练数据的代码 PR 测试，Flash 解决 77%（Large 4 为 60%）。定价 Flash 输入 0.21/输出 0.60 美元每百万 token、Nano 0.105/0.30 美元</span>
+        <span class="card-tag">⚙️ 海外 / 开源模型 / P0</span>
+      </div>
+      <div class="card-desc">12 月 17 日，Mistral 发布 <strong>Mistral 5 Nano / Flash</strong>（昵称 NemoChonks），MoE 架构、支持图文输入、100 万 token 上下文，权重已在 Hugging Face 开放，与英伟达联合预训练。<strong>①参数与性能</strong>：Nano 总参 95B、激活 6.7B，量化后单张 H100/H200 可跑；Flash 422B、激活 24B，AA 智能指数 40.4，对标 DeepSeek/GLM/Qwen 最新模型但参数小得多。<strong>②内部编程评测</strong>：用 200 个未进训练数据的代码 PR 测试，Flash 解决 77%（Large 4 为 60%、一年前 Devstral 2 仅 6%），成绩来自 Mistral 自评、待独立复现。<strong>③定价与许可</strong>：Flash 输入 $0.21/输出 $0.60、Nano $0.105/$0.30（每百万 token），修改版 MIT 许可，MaaS 与年收入超 10 亿美元机构须另签。<strong>④安全取向</strong>：拒绝恶意网络请求比例高于其他开放权重模型</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">Nano 参数</div><div class="data-value">95B</div></div>
+        <div class="data-chip"><div class="data-label">单卡部署</div><div class="data-value">H100</div></div>
+        <div class="data-chip"><div class="data-label">Flash 指数</div><div class="data-value">40.4</div></div>
+        <div class="data-chip"><div class="data-label">Nano 输入价</div><div class="data-value">$0.105/M</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. Smuggling · Neutrality · Cline</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">⚖️ 走私 · 中立 · 收购</div>
+    <div class="section-sub">12 亿芯片走私烧到黄仁勋、130 亿收购要保中立还搞分成、Replit 拿下 Cline</div>
+
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">12 月 17 日，美国商务部长卢特尼克出席参议院银行委员会听证会，就英伟达芯片出口与走私问题作证，听证持续三个多小时。民主党参议员华伦援引 CBS 披露的美国驻台协会（AIT）6 页外交电报，指过去 18 个月至少 12 亿美元芯片及硬件经台湾及周边走私网络流入大陆，包括从未获准出口的高阶 Blackwell Ultra 芯片。电报由国务院驻台官员今年 6 月发出，直指台湾已形成系统性非法转运网络，走私集团用空壳公司、中间商、伪造文件规避管制。国务院原列数十家可疑企业、缩减至 12 家建议列管，但 4 名前商务部官员称前线报告长期未获处理。共和党参议员追问黄仁勋与 Megaspeed 前高管婚外情是否涉走私，卢特尼克回答当然、有怀疑就应调查</span>
+        <span class="card-tag">🔒 海外 / 出口管制 / P0</span>
+      </div>
+      <div class="card-desc">12 月 17 日，美商务部长卢特尼克出席参议院银行委员会听证三小时，就英伟达芯片走私作证。华伦援引 CBS 披露的 AIT 6 页外交电报，指过去 18 个月至少 <strong>12 亿美元</strong>芯片经台湾流入大陆、含从未获准出口的 <strong>Blackwell Ultra</strong>。<strong>①半年前就警告</strong>：电报今年 6 月发出，直指台湾已形成系统性非法转运网络，走私用空壳公司、中间商、伪造文件，甚至谎称运往不存在的数据中心。<strong>②执法缺位争议</strong>：国务院列 12 家可疑企业建议列管却未获处理，商务部曾连续 13 个多月未新增实体清单、创 2008 年来最长空窗。<strong>③烧到黄仁勋</strong>：参议员追问其与涉走私高管婚外情是否该查，卢特尼克答当然、有怀疑就应调查。<strong>④双方各执一词</strong>：卢特尼克批报道是假新闻、称 2025 年罚款增 20 倍，同时坦言芯片都在台湾制造</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">走私规模</div><div class="data-value">$12 亿</div></div>
+        <div class="data-chip"><div class="data-label">敏感芯片</div><div class="data-value">Blackwell Ultra</div></div>
+        <div class="data-chip"><div class="data-label">听证时长</div><div class="data-value">3 小时</div></div>
+        <div class="data-chip"><div class="data-label">涉调查</div><div class="data-value">黄仁勋</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">北京时间 12 月 18 日，据彭博社报道，英伟达正努力消除外界对其以近 130 亿美元收购 Hugging Face 的疑虑，承诺维持平台中立性。企业 AI 产品副总裁 Justin Boitano 表示绝不会做任何损害 1800 万用户信任的事，称破坏中立性会损害收购标的本身价值，Hugging Face 将保持完全开放、多云多芯片互操作。美国司法部反垄断部门正评估交易是否让英伟达掌控 AI 模型分发关键渠道，欧洲 10 家组织联名要求深入调查。同日另有报道披露英伟达酝酿重大算力商业模式变革——对 Vera Rubin 芯片保留服务器所有权，每小时 GPU 租赁收入前约 5 美元归英伟达、5–8 美元归云厂商、超 8 美元分成，从一次性卖芯片转向持续性收入</span>
+        <span class="card-tag">💰 海外 / 算力资本 / P0</span>
+      </div>
+      <div class="card-desc">北京时间 12 月 18 日，据彭博社报道，英伟达为近 <strong>130 亿美元</strong>收购 Hugging Face 承诺中立，同日被曝酝酿算力分成新模式。<strong>①中立性辩护</strong>：副总裁 Boitano 称绝不做损害 1800 万用户信任的事，破坏中立会损害标的价值，平台保持开放、多云多芯片互操作。<strong>②监管压力</strong>：美司法部评估交易是否让英伟达掌控 AI 模型分发关键渠道，欧洲 10 家组织联名要求调查；HF 坐拥 300 万+模型、50 万数据集。<strong>③算力分成新模式</strong>：拟对 Vera Rubin 保留服务器所有权，每小时租赁收入前约 5 美元归英伟达、5–8 美元归云厂商、超 8 美元分成，从卖芯片转向持续收入。<strong>④时间线反差</strong>：2025 年按 70 亿估值投 5 亿被拒（要保独立），2026 年主动整体出售</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">收购额</div><div class="data-value">$130 亿</div></div>
+        <div class="data-chip"><div class="data-label">HF 用户</div><div class="data-value">1800 万</div></div>
+        <div class="data-chip"><div class="data-label">分成门槛</div><div class="data-value">$5/小时</div></div>
+        <div class="data-chip"><div class="data-label">开源模型</div><div class="data-value">300 万+</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">12 月 16 日，AI 编程独角兽 Replit 宣布收购开源 AI 编程智能体 Cline 背后公司，这是其迄今第四笔、规模最大的一笔收购。The Information 报道交易价值接近 Cline 最近一轮 1.1 亿美元估值，17 人工程师与研究团队人均对价约 650 万美元股票，Replit 总裁 Michele Catasta 已确认。Cline 下载量超 1500 万次、日活超 10 万，被三星、SAP、Oracle 工程团队使用，创始团队含来自 Amazon、HashiCorp、Salesforce、Snowflake 的资深人士。Cline 继续以 Apache 2.0 开源，模型/工具/平台无关，支持命令行、VS Code、JetBrains 与桌面应用；内部 Terminal-Bench 2.1 评测中仅改进 harness 就把开放权重模型分数从 77.5% 拉到 88.8%。此前 Replit 已收购 Chroma、Resonate、Atta</span>
+        <span class="card-tag">🤝 海外 / 并购 / P0</span>
+      </div>
+      <div class="card-desc">12 月 16 日，AI 编程独角兽 <strong>Replit</strong> 宣布收购开源编程智能体 <strong>Cline</strong>，其第四笔、也是最大一笔收购。The Information 称交易接近 Cline 最近一轮 <strong>1.1 亿美元</strong>估值，17 人团队人均约 650 万美元股票。<strong>①用户与团队</strong>：Cline 下载超 1500 万次、日活超 10 万，三星/SAP/Oracle 在用，团队来自 Amazon、HashiCorp、Salesforce、Snowflake，全部并入。<strong>②保持开源</strong>：继续 Apache 2.0、模型/工具/平台无关，支持命令行、VS Code、JetBrains 与桌面应用，ClinePass 订阅 2027-01-15 到期。<strong>③harness 价值</strong>：内部 Terminal-Bench 2.1 中仅改 agent harness 就把开放权重模型从 77.5% 拉到 88.8%，其本地模型支持补上 Replit 私有化短板。<strong>④拼图式扩张</strong>：此前已收 Chroma、Resonate、Atta</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">收购价</div><div class="data-value">$1.1 亿</div></div>
+        <div class="data-chip"><div class="data-label">并入团队</div><div class="data-value">17 人</div></div>
+        <div class="data-chip"><div class="data-label">下载量</div><div class="data-value">1500 万+</div></div>
+        <div class="data-chip"><div class="data-label">许可证</div><div class="data-value">Apache 2.0</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. Kimi · Realtime Voice</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">🔄 退场 · 语音</div>
+    <div class="section-sub">旗舰 K3 上线五个月退场、Muse 实时语音每分钟两美分开放</div>
+
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">12 月 18 日 20:00，月之暗面（Kimi）正式从 Kimi App 与 Kimi Code 下架 2.8 万亿参数的旗舰模型 K3 及其 256K 版本，官方建议切换至 K3.1 Pro。消息在 AI 圈引发震动——K3 于今年 7 月 16 日发布，上线仅五个月。K3 是杨植麟进一步 Scaling、把等效 FLOPs 再提一个数量级、预训练追平前沿的激进路线的代表作，下架或与高推理成本、算力集群承载压力有关，此前 Kimi 曾一度暂停新用户付费订阅。与此同时 K3.1 Pro 已正式进入 GitHub Copilot，首款 Flash 模型被曝已有体验版、有望支持国产芯片推理。有付费用户抱怨提前不到十天通知太仓促，称 K3 在文字创作与审美表达上更有温度。OpenRouter 统计过去 30 天 Token 消耗前八模型中五款为 Flash</span>
+        <span class="card-tag">🇨🇳 中国 AI / 模型路线 / P0</span>
+      </div>
+      <div class="card-desc">12 月 18 日 20:00，月之暗面从 Kimi App/Code <strong>下架 2.8 万亿参数旗舰 K3</strong>及 256K 版，建议切至 K3.1 Pro——K3 今年 7 月 16 日发布，<strong>上线仅五个月</strong>。<strong>①旗舰路线代价</strong>：K3 是杨植麟 Scaling 提一个数量级、预训练追平前沿激进路线代表作，下架或与高推理成本、算力承载有关，此前曾暂停新用户付费。<strong>②路线转向</strong>：从 K3.1 起优化推理效率、降成本，首款 Flash 已有体验版、有望支持国产芯片，意味着从冲上限转向拼单位成本。<strong>③用户不满</strong>：付费用户抱怨提前不到十天通知太仓促，称 K3 文字与审美更有温度，K3.1 Pro 暂替代不了；API 暂未公告下线。<strong>④行业数据</strong>：OpenRouter 近 30 天 Token 前八中五款为 Flash，居首的 DeepSeek V4.1 Flash 消耗约为 K3.1 Pro 的 17 倍</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">K3 参数</div><div class="data-value">2.8 万亿</div></div>
+        <div class="data-chip"><div class="data-label">上线时长</div><div class="data-value">5 个月</div></div>
+        <div class="data-chip"><div class="data-label">下线时间</div><div class="data-value">12-18 20:00</div></div>
+        <div class="data-chip"><div class="data-label">接棒</div><div class="data-value">K3.1 Pro</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">12 月 17 日，Meta 首席 AI 官 Alexandr Wang 宣布，通过 Meta Model API 向开发者开放 Muse Realtime Voice——一款为 AI 智能体对话设计的语音到语音模型。模型可边说边想：需要工具或更深推理时委派给 Muse 文本模型或开发者自己的智能体，对话不中断、结果在轮次之间返回；用户能在模型说话时插话、被打断后从实际听到的内容继续。每次会话最长 60 分钟，按会话时长逐秒计费，每分钟 0.02 美元；若另接推理模型费用另计。Meta 列出 11 种已验证语言（含普通话），提供 200 多种可选声音，拥有更广泛的 70+ 语言语音支持。Artificial Analysis 语音榜中 Muse Realtime Voice 排第 5–8 位区间，同日 Meta 还发布 Muse Video 2 / Image 2</span>
+        <span class="card-tag">🎙️ 海外 / 语音模型 / P1</span>
+      </div>
+      <div class="card-desc">12 月 17 日，Meta 首席 AI 官 Alexandr Wang 宣布通过 Meta Model API 开放 <strong>Muse Realtime Voice</strong>——为 AI 智能体对话设计的语音到语音模型。<strong>①边说边想</strong>：需要工具或深推理时委派给 Muse 文本模型或开发者自有 agent，对话不中断、结果在轮次间返回；用户可随时插话，被打断后从实际听到的内容继续。<strong>②定价</strong>：会话最长 60 分钟、按秒计费每分钟 <strong>$0.02</strong>，另接推理模型费用另计。<strong>③语言音色</strong>：11 种已验证语言（含普通话）、200+ 可选声音、更广泛 70+ 语言支持。<strong>④协作式架构</strong>：语音前台 + 后台推理，与今日 #1 Inkling 思路呼应；AA 语音榜排第 5–8 位区间</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">语音价格</div><div class="data-value">$0.02/分</div></div>
+        <div class="data-chip"><div class="data-label">已验证语言</div><div class="data-value">11 种</div></div>
+        <div class="data-chip"><div class="data-label">可选音色</div><div class="data-value">200+</div></div>
+        <div class="data-chip"><div class="data-label">单会话</div><div class="data-value">60 分钟</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这 8 条，是 AI 的「手」和「账」同一天摊开。</p>
+    <p><strong>① 交互 · 猜想 · 开源（#1–#3）</strong>。Inkling Interaction 边看边听边把活分给后台（#1）、Claude 直接产出数百条生物猜想还掏 1 亿美元请人验证（#2）、Mistral 5 把 95B 塞进单卡 H100（#3）——<strong>AI 从「回答你」变成「跟你一起干、甚至替你先想一步」</strong>。</p>
+    <p><strong>② 走私 · 中立 · 收购（#4–#6）</strong>。12 亿美元芯片走私烧到黄仁勋（#4）、英伟达为 130 亿收购 Hugging Face 辩护还要改算力商业模式（#5）、Replit 花 1.1 亿买下 Cline（#6）——<strong>算力的权力与账本，正以合规、并购和商业模式的形式一笔笔摊开</strong>。</p>
+    <p><strong>③ 退场 · 语音（#7–#8）</strong>。Kimi 旗舰 K3 上线五个月就退场、Flash 接棒（#7），Meta 把实时语音压到每分钟两美分（#8）——<strong>路线在换挡，价格在下探，工具越来越会「做」</strong>。</p>
+    <p>对做内容的人而言，最该记住两条：一是「AI 海量出方向、人来筛选把关」已被 Anthropic 用 1 亿美元验证成方法论；二是别把工作流锁死在单一模型或单一平台上——它们下架、涨价、被收购的速度，比我们想象的快得多。</p>
+    <p>一句话：<strong>AI 学会了「边干边想」，而它干得越快，算力、合规和路线的账单就摊得越开</strong></p>
+    <p>今天最高分给到 <strong>#1 Inkling Interaction（9.5 / P0）</strong>：全双工实时交互 + 实时工具调用 + 任务分叉后台，是今天对「人机怎么一起干活」这一产品形态冲击最大的一条。</p>
+    <p>五条可执行线索：<strong>① 协作范式观察</strong>——按 #1/#8 关注「边看素材边口述改稿、语音前台+后台工具」的现场协作，等 API 开放再落地；<strong>② AI 出方向人把关</strong>——按 #2 用 AI 批量出选题/脚本方向、人工筛选验证，而非让 AI 单打独斗；<strong>③ 本地化管线</strong>——按 #3 关注单卡可跑的开放模型，敏感物料不出内网、按活动风格微调；<strong>④ 多模型可迁移</strong>——按 #6/#7 给素材管线设计多模型切换抽象层，避免订阅随下架/收购变动；<strong>⑤ 语音玩法试水</strong>——按 #8 用低成本普通话实时语音做玩家客服、活动互动、多语种配音原型。</p>
+  </div>
+
+</div>
+</div>
+</div>
+</div>
+
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
