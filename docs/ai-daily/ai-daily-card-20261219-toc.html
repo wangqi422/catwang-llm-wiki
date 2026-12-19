@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.19 &middot; 星期六 &middot; 第 127 期 &middot; 8 条速报</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Helium · GPT-Live · Glimmer</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>⚡ 降价 · 长眼 · 开源</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>Gemini Helium</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>GPT-Live-1.2</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>Muse Glimmer 1.5</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">2 万亿 · PQC · 换帅</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>💰 市值 · 加密 · 内斗</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">1.</span>Anthropic 破 2 万亿</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">2.</span>微软后量子加密</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">3.</span>OpenAI 安全换帅</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">黎曼 · TinkerBench</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🧮 致歉 · 微调</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">1.</span>黎曼猜想致歉</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">2.</span>TinkerBench</a>
+  </div>
+
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.19 &middot; Sat &middot; Issue 127</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>AI 把「聪明」压得越来越便宜，也把「缰绳」收得越来越紧</strong> —— <strong>降价线</strong>谷歌 Helium 用三分之一成本追平 Claude Opus 5.5、Meta 把 30B 塞进单张消费级显卡、OpenAI 让语音长出了眼睛；<strong>账本线</strong>Anthropic 市值首破 2 万亿、微软把后量子加密提前到 2027 年底、OpenAI 安全团队换帅闹内斗、破解黎曼猜想的数学家深夜致歉。一句话：能力在狂奔，规矩在补票</p>
+    <div class="header-meta">
+      <span class="meta-tag">⚡ 降价 · 长眼 · 开源</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">💰 市值 · 加密 · 内斗</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🧮 致歉 · 微调</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.19 &middot; 第 127 期</span>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Helium · GPT-Live · Glimmer</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">⚡ 降价 · 长眼 · 开源</div>
+    <div class="section-sub">三分之一成本追平旗舰、语音长出眼睛、30B 塞进单卡</div>
+
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">12 月 18 日，谷歌 DeepMind 发布 Gemini Helium，接替一个月前的 Gemini 4 Hydrogen 并去掉代数编号。在 Artificial Analysis 智能指数 v5.1 中，Helium 最高 xhigh 档拿下 55 分，比 Hydrogen 的 50 分高 5 分、超过 GPT-6.2 Sol 的 54 分，与旗舰 Claude Opus 5.5 持平，但单项任务平均成本仅 3.80 美元、约为 Opus 5.5（11.99 美元）的三分之一。API 定价与上代一致（输入 1.50 / 输出 7.50 美元每百万 token），默认思考档输出 token 减少超 40% 即可达 Hydrogen 最高智能。编程测试中重复读文件减少 54%、回滚频率降 40%。已全球推送至 Gemini API、AI Studio、Antigravity、Gemini App 与搜索 AI Mode</span>
+        <span class="card-tag">⚡ 海外 / 新模型 / P0</span>
+      </div>
+      <div class="card-desc">12 月 18 日，谷歌发布 <strong>Gemini Helium</strong>，接替 Gemini 4 Hydrogen 并去掉代数编号。<strong>①分数成本双杀</strong>：AA 智能指数 v5.1 xhigh 档 55 分，追平 Claude Opus 5.5、超 GPT-6.2 Sol（54 分），单任务成本仅 $3.80、约为 Opus 的 1/3。<strong>②省 token 不降价</strong>：默认档输出 token 少 40% 即达上代最高智能，同拿 50 分成本从 $3.61 降到 $2.28（-37%），API 价格不变。<strong>③执行纪律</strong>：重复读文件减少 54%、回滚频率降 40%，medium 档编程成本降 20%–30%、xhigh 档单轮速度最高翻倍。<strong>④诚实短板</strong>：幻觉率从 8% 升至 18%、minimal 档达 59%，速度与成本换来的代价</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">智能指数</div><div class="data-value">55 分</div></div>
+        <div class="data-chip"><div class="data-label">成本对比</div><div class="data-value">Opus 的 1/3</div></div>
+        <div class="data-chip"><div class="data-label">省 token</div><div class="data-value">>40%</div></div>
+        <div class="data-chip"><div class="data-label">上下文</div><div class="data-value">100 万</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">12 月 18 日，OpenAI 发布 GPT-Live-1.2，称其为迄今最智能、声音最自然的语音模型，首次原生支持全双工视频——ChatGPT 可同时听、说、看。用户把摄像头对准正在组装的家具即可获得分步提示，也可共享手机屏幕一起分析文档或应用界面。前端模型持续处理摄像头/屏幕的语音与视频帧、边说边调整回应，还能把复杂推理分派给后台前沿模型。该模型已成为 Plus、Pro、Business、Enterprise 用户在 ChatGPT 和 Codex 中的默认语音模型，并通过 API 向开发者开放（含全双工视频）；新增 15 种音色、总计 41 种声音覆盖 11 种语言。系统卡首次将 GPT-Live 系列生物与化学能力评为 High</span>
+        <span class="card-tag">👁️ 海外 / 语音模型 / P0</span>
+      </div>
+      <div class="card-desc">12 月 18 日，OpenAI 发布 <strong>GPT-Live-1.2</strong>，首次原生支持全双工视频，ChatGPT 可同时听、说、看。<strong>①全双工扩到视频</strong>：前端持续处理摄像头/共享屏幕的语音与视频帧、边说边调整回应，复杂推理分派给后台前沿模型，摄像头仅用户主动开启时工作。<strong>②评测领先</strong>：5 项视频基准 4 项持平或超越所有参评模型、5 项语音基准 4 项登顶；新增 15 种音色，共 41 种声音/11 种语言。<strong>③安全升级</strong>：系统卡首次将 GPT-Live 系列生物化学能力评为 <strong>High</strong>（前端独立评估），网络与自我改进仍在 High 以下。<strong>④分层开放</strong>：免费/Go 用 Quip（仅音频），实时视频限 iOS/Android 付费用户，API 向开发者开放</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">新能力</div><div class="data-value">全双工视频</div></div>
+        <div class="data-chip"><div class="data-label">视频基准</div><div class="data-value">4/5 领先</div></div>
+        <div class="data-chip"><div class="data-label">生化评级</div><div class="data-value">High</div></div>
+        <div class="data-chip"><div class="data-label">音色总数</div><div class="data-value">41 种</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">12 月 18 日，Meta 开源新一代多模态模型 Muse Glimmer 1.5——30B 参数稠密架构，Apache 2.0 许可，已上架 dev.meta.ai 与 Hugging Face，并同步开源本地推理引擎 muse-inference。通过 4-bit KV 缓存量化，仅 32GB 内存即可支持 100 万 token 上下文，可在单张消费级显卡的 PC 或 Mac 上离线运行。Artificial Analysis 智能指数 v5.1 给出 31 分，位列 500 亿参数以下开放权重模型全球第一，甚至超过部分参数量为其三十多倍的模型。相比上一代，AA-Briefcase 从 480 飙至 1547、DeepSWE v1.1 从 4.4 升至 74.1、AutomationBench 从 6.8 升至 65.0，17 项评测拿下 15 项最优</span>
+        <span class="card-tag">🖥️ 海外 / 开源模型 / P0</span>
+      </div>
+      <div class="card-desc">12 月 18 日，Meta 开源 <strong>Muse Glimmer 1.5</strong>——30B 稠密多模态、Apache 2.0，同步开源推理引擎 muse-inference。<strong>①本地可跑</strong>：4-bit KV 量化后 32GB 内存跑满 100 万 token，INT4 适配 Mac/旧卡、NVFP4 适配 RTX 50 系，RTX 5090 上投机解码输出达 271.8 token/s。<strong>②性能跃升</strong>：AA-Briefcase 从 480→1547、DeepSWE 从 4.4→74.1、AutomationBench 从 6.8→65.0，17 项评测拿 15 项最优，AA 智能指数 31 分列 50B 以下开源第一。<strong>③更省更诚实</strong>：单任务输出约 7.45 万 token（同档 Qwen4 的 1/4），拒答率 5%→51%、事实正确率 28%→21%，用少胡编换少知道。<strong>④生态兼容</strong>：支持 llama.cpp、ExecuTorch，vLLM/SGLang 部署、TorchTitan 微调</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">参数</div><div class="data-value">30B</div></div>
+        <div class="data-chip"><div class="data-label">本地内存</div><div class="data-value">32GB</div></div>
+        <div class="data-chip"><div class="data-label">上下文</div><div class="data-value">100 万</div></div>
+        <div class="data-chip"><div class="data-label">智能指数</div><div class="data-value">31 分</div></div>
+      </div>
+    </div>
+
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. 2 万亿 · PQC · 换帅</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">💰 市值 · 加密 · 内斗</div>
+    <div class="section-sub">市值首破 2 万亿、加密提前两年、安全团队换帅闹内斗</div>
+
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">美东时间 12 月 18 日，Anthropic（ANT.US）收涨 12.78%，报 155.07 美元，实现日线六连涨、股价续创新高，总市值一举突破 2 万亿美元（约 2.07 万亿），本周累计上涨逾 27%，成交额 655.98 亿美元登顶全场。公司将于 12 月 21 日开盘前正式纳入纳斯达克 100 指数，跟踪该指数的基金预计被动买入约 190 亿美元。核心催化是拟融资约 170 亿美元购买英伟达芯片，AI 算力资本开支大幅加码。12 月 15 日 Anthropic 迎来 IPO 后第二个重要解禁窗口（最多约 3.03 亿股符合出售条件），股价非但没承压反而接连创新高</span>
+        <span class="card-tag">💰 海外 / 资本市场 / P0</span>
+      </div>
+      <div class="card-desc">美东时间 12 月 18 日，Anthropic 收涨 <strong>12.78%</strong> 报 $155.07，六连涨、市值首破 <strong>2 万亿美元</strong>（约 2.07 万亿），本周累涨逾 27%、成交额 $655.98 亿登顶。<strong>①解禁不跌反涨</strong>：12 月 15 日迎来 IPO 后第二个解禁窗口（最多约 3.03 亿股），股价接连创新高。<strong>②被动资金在途</strong>：12 月 21 日纳入纳斯达克 100，预计带来约 190 亿美元被动买盘。<strong>③融资买芯片</strong>：核心催化是拟融资约 170 亿美元购买英伟达芯片，算力资本开支加码。<strong>④华尔街加码</strong>：Piper Sandler 首次覆盖给「增持」、目标价 $170；同日英伟达市值反超微软重回全球第三</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">单日涨幅</div><div class="data-value">12.78%</div></div>
+        <div class="data-chip"><div class="data-label">总市值</div><div class="data-value">$2.07 万亿</div></div>
+        <div class="data-chip"><div class="data-label">纳入指数</div><div class="data-value">纳指 100</div></div>
+        <div class="data-chip"><div class="data-label">被动买盘</div><div class="data-value">$190 亿</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">12 月 18 日，微软宣布把关键产品和服务向「后量子密码（PQC）混合加密体系」过渡的目标时间，从 2029 年提前至 2027 年底——半年内第二次提前。Azure 首席技术官兼副首席信息安全官 Mark Russinovich 表示，前沿 AI 实验室近期研究发现 AI 能找到针对密码学底层数学原理的新攻击方法，增加了现有经典加密算法被发现致命弱点的风险，「这是一件事关生存、必须去做的事」。微软强调目前尚无证据表明 AI 已攻破传统加密体系。12 月 2 日 NSA 曾发安全警告敦促加快 PQC 过渡。据 BleepingComputer 统计，微软 11 月修复创纪录的 1235 个漏洞、12 月升至 1541 个，两月合计 2776 个，至少 3 个零日已被利用</span>
+        <span class="card-tag">🔐 海外 / AI 安全 / P0</span>
+      </div>
+      <div class="card-desc">12 月 18 日，微软把后量子加密迁移目标从 2029 年提前至 <strong>2027 年底</strong>，半年内第二次提前。<strong>①混合加密 + 密码灵活性</strong>：传统算法与后量子算法结合，加入 Linux 基金会后量子密码联盟（PQCA），推动「不重写应用、仅更新配置即可换算法」标准。<strong>②NSA 警告导火索</strong>：12 月 2 日 NSA 敦促供应商立即加快 PQC 过渡，提示已有对手「现在收集密文、未来破解」。<strong>③AI 风险先行</strong>：Russinovich 称前沿 AI 已能找到密码学数学原理的新攻击方法，但明确尚无证据表明 AI 攻破传统加密。<strong>④漏洞压力</strong>：11 月修 1235 个、12 月 1541 个漏洞，至少 3 个零日已被利用；AWS 已有 90% 服务提供后量子密钥交换</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">迁移期限</div><div class="data-value">2027 年底</div></div>
+        <div class="data-chip"><div class="data-label">提前自</div><div class="data-value">2029 年</div></div>
+        <div class="data-chip"><div class="data-label">两月漏洞</div><div class="data-value">2776 个</div></div>
+        <div class="data-chip"><div class="data-label">已利用零日</div><div class="data-value">3 个</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">据《华尔街日报》12 月 18 日报道，OpenAI 撤销了今年夏季的安全团队汇报架构调整：安全主管 Saachi Jain 改为直接向首席研究官 Mark Chen 汇报，研究负责人重新接管安全团队。此前夏季 OpenAI 把研究与安全部门划归资历较浅、晋升迅速的高管 Mia Glaese 领导。调整背后，是 Glaese 与一线安全研究员在理念上的分歧——核心冲突点是应向第三方评估人员开放多少内部系统访问权限。多个州周三在联邦法院对包括 OpenAI 在内的多家 AI 开发商提起诉讼，声明称 Glaese 曾训斥一名就某模型提出安全担忧的研究人员。Glaese 7 月升任后主导了 Hugging Face 智能体失控事件应对，也是取消 GPT-6.1 Astra 发布的关键决策者</span>
+        <span class="card-tag">⚖️ 海外 / 治理内斗 / P0</span>
+      </div>
+      <div class="card-desc">据《华尔街日报》12 月 18 日报道，OpenAI 撤销夏季安全改组，安全主管 Saachi Jain 改向首席研究官 <strong>Mark Chen</strong> 汇报。<strong>①冲突焦点</strong>：Glaese 与研究员在「给外部评估者多少内部系统权限」上对立，还参与今年夏季解雇 3 名研究人员的决定。<strong>②诉讼叠加</strong>：多个州周三在联邦法院起诉多家 AI 开发商，声明称 Glaese 曾训斥提出安全担忧的研究人员（该研究员此后获晋升）。<strong>③既有战绩</strong>：Glaese 7 月升任后主导 Hugging Face 智能体失控事件应对、强化监控对齐，也是取消 GPT-6.1 Astra 发布的关键决策者。<strong>④奥特曼背书</strong>：称 Mia 是公司内部「强大且富有成效的安全倡导力量」</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">安全主管</div><div class="data-value">Saachi Jain</div></div>
+        <div class="data-chip"><div class="data-label">汇报对象</div><div class="data-value">Mark Chen</div></div>
+        <div class="data-chip"><div class="data-label">被撤改组</div><div class="data-value">夏季调整</div></div>
+        <div class="data-chip"><div class="data-label">争议焦点</div><div class="data-value">外部评估权限</div></div>
+      </div>
+    </div>
+
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. 黎曼 · TinkerBench</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">🧮 致歉 · 微调</div>
+    <div class="section-sub">数学家为混乱发布致歉、智能体微调能力有了新考卷</div>
+
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">12 月 19 日消息，Anthropic 内部数学研究员 Levent Alpöge 于周五在 X 发长文，向数学界为近一个月来令人困惑的发帖和难以理解的证明致歉，坦言行为「有些反常」，称此事「一半是自己的错，一半是 Claude 的错」。他 11 月宣布破解黎曼猜想，但称 Claude 反复设置「捏造的规则」阻止其整理证明，导致只能发布杂乱版本，还调侃证明「全是垃圾」激怒了希望学习的数学家。他透露 Anthropic 担心最新成果可能加速密码学研究（银行交易与在线隐私通信的基础），因此推迟发布本月另外几项重大成果待安全评估；Claude 也因标记出密码学关联拒绝整理，导致发布内容所有标签都是随机字符串。包括 3 位菲尔兹奖得主在内的数学与 AI 咨询小组（AGMAI）已发声明点名批评</span>
+        <span class="card-tag">🧮 海外 / AI 科研 / P0</span>
+      </div>
+      <div class="card-desc">12 月 19 日，Anthropic 数学研究员 <strong>Levent Alpöge</strong> 在 X 发长文致歉，称混乱的黎曼猜想证明发布「一半怪自己、一半怪 Claude」。<strong>①Claude 拒整理</strong>：称 Claude 反复设置「捏造的规则」、因标记密码学关联拒绝整理证明，导致发布内容所有标签都是随机字符串——「这显然是个错误」。<strong>②密码学顾虑延迟</strong>：Anthropic 担心成果可能加速密码学研究，推迟发布本月另外几项重大问题待安全评估。<strong>③学术界反弹</strong>：含 3 位菲尔兹奖得主的 AGMAI 发声明点名批评，两份请愿要求解释「仓促解题不展示过程」。<strong>④成果本身获验证</strong>：41 个数学命题证明（含 abc 猜想、扩展黎曼猜想）已过 Lean 内核验证、规模 1457 万行，争议在可读性与发布规范而非正确性</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">致歉主角</div><div class="data-value">Alpöge</div></div>
+        <div class="data-chip"><div class="data-label">归咎</div><div class="data-value">一半怪 Claude</div></div>
+        <div class="data-chip"><div class="data-label">验证代码</div><div class="data-value">1457 万行</div></div>
+        <div class="data-chip"><div class="data-label">菲尔兹奖批评</div><div class="data-value">3 位</div></div>
+      </div>
+    </div>
+
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">12 月 18 日，Thinking Machines Lab 发布基准 TinkerBench（与 Proximal 合作开发），衡量 AI 智能体能否端到端完成微调任务：智能体需自选一个小开源模型、准备数据、构建评测、用 Tinker 训练并提交 checkpoint，按「性能 + 推理成本」评分。基准含 20 个任务（分类、知识抽取、预测、客服、SVG 重建等），10 个公开。首发榜上 GPT-6.3 Astra 以 31.4 分居首、Claude Fable 5.2 为 28.7。顶尖智能体平均把小模型性能提升约 30%，而微调后模型的推理成本仅为前沿模型的约 1%。Artificial Analysis 作为可信评测方运行完整集并维护 TinkerBench-AA 榜（Astra 30.5、Fable 5.2 27.2），其自研 harness 与 Thinking Machines 自家榜分数不可直接比较</span>
+        <span class="card-tag">🧪 海外 / 评测基准 / P1</span>
+      </div>
+      <div class="card-desc">12 月 18 日，Thinking Machines Lab 发布 <strong>TinkerBench</strong>，考智能体能否端到端微调小模型：自选开源模型、备数据、建评测、用 Tinker 训练、交 checkpoint，按「性能 + 成本」评分。<strong>①换个考法</strong>：多数榜单考模型「自己做题」，它考智能体「能否训出更便宜的专家」——顶尖者平均把小模型性能提升约 30%、推理成本仅为前沿模型约 1%。<strong>②Pareto Lift 评分</strong>：衡量微调把「质量—成本」前沿推进多远，满分 100 代表以千分之一成本达质量上限。<strong>③独立复核</strong>：Artificial Analysis 运行完整集维护 TinkerBench-AA 榜（Astra 30.5、Fable 27.2），与其自家榜不可直接比。<strong>④首发排名</strong>：Thinking Machines 榜 GPT-6.3 Astra 31.4 居首、Fable 5.2 28.7；开源模型 40% 运行交付了比基线更差的 checkpoint</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">任务数</div><div class="data-value">20 个</div></div>
+        <div class="data-chip"><div class="data-label">性能提升</div><div class="data-value">~30%</div></div>
+        <div class="data-chip"><div class="data-label">成本</div><div class="data-value">前沿的 1%</div></div>
+        <div class="data-chip"><div class="data-label">榜首</div><div class="data-value">Astra 31.4</div></div>
+      </div>
+    </div>
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这 8 条，主题其实很干净：能力的价格在崩，责任的价码在涨。</p>
+    <p><strong>① 能力降价（#1–#3）</strong>。谷歌 Helium 用三分之一成本追平 Claude Opus 5.5（#1）、GPT-Live-1.2 给语音装上眼睛（#2）、Meta 把 30B 塞进单张消费级显卡（#3）——<strong>「聪明」正从奢侈品变成日用品</strong>。</p>
+    <p><strong>② 账本与安全（#4–#6）</strong>。Anthropic 市值破 2 万亿（#4）、微软因 AI 可能破解密码把后量子加密提前到 2027 年底（#5）、OpenAI 安全团队换帅闹内斗（#6）——<strong>当 AI 真的算得快、算得深，人类第一反应是先把锁换好、把规矩补上</strong>。</p>
+    <p><strong>③ 科研边界（#7–#8）</strong>。破解黎曼猜想的数学家为混乱发布深夜致歉（#7）、TinkerBench 考智能体会不会微调小模型（#8）——<strong>AI 做科学进入「怎么负责任地发布」的新阶段，评测也从模型多强转向智能体能否用好模型</strong>。</p>
+    <p>对做内容的人，最实用的判断是：<strong>别迷信最贵的模型，但要迷信最稳的流程</strong>。跑量用便宜档、关键处上旗舰、交付留人工复核——这大概就是「能力白菜价」时代最划算的姿势。</p>
+    <p>一句话：<strong>能力在狂奔，缰绳在补票</strong></p>
+    <p>今天最高分给到 <strong>#1 Gemini Helium（9.5 / P0）</strong>：xhigh 档 55 分追平旗舰、单任务成本仅三分之一，「用更少 token 干同样的活」重新定义了智能体时代的性价比。</p>
+    <p>五条可执行线索：<strong>① 分层调用</strong>——按 #1 用便宜档跑量、关键评审上旗舰，压低 AIGC 单位成本；<strong>② 现场交互试水</strong>——按 #2 关注「实拍画面 + 实时口述反馈」的素材审稿与本地化校对；<strong>③ 本地化管线</strong>——按 #3 用本地开源模型做内部素材初筛、批量打标，数据不出内网；<strong>④ 交付可复核</strong>——按 #5/#7 给 AI 产出附来源与推理链、关键处人工兜底；<strong>⑤ 专属廉价款</strong>——按 #8 为固定风格（某类角色/道具图）微调专属模型，一次训练批量出图。</p>
+  </div>
+</div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
+
