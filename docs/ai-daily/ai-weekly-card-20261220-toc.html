@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 干货周报 · Issue #17 · 2026.12.14–12.20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF;
+  --paper-2: #ECE6D2;
+  --paper-3: #E8E2D0;
+  --ink: #2A241B;
+  --ink-soft: #5C5345;
+  --ink-faint: rgba(42, 36, 27, 0.35);
+  --pink: #E1A4C2;
+  --lemon: #D6DD63;
+  --blush: #E8C9B6;
+  --sage: #B7C7A8;
+  --lilac: #C9BEDC;
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --border: rgba(42, 36, 27, 0.14);
+  --border-strong: rgba(42, 36, 27, 0.3);
+  --sidebar-w: 260px;
+  --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242, 238, 223, 0.6);
+  --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #E1A4C2;
+  --sidebar-active-bg: rgba(225, 164, 194, 0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Work Sans", "Noto Sans SC", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════ Back to Archive Button ═══════ */
+.back-archive-btn {
+  position: fixed; top: 20px; right: 24px; z-index: 200;
+  padding: 9px 18px; border-radius: 10px;
+  background: rgba(42,36,27,0.08); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); color: var(--ink-soft);
+  font-family: "Noto Sans SC", sans-serif; font-size: 13px; font-weight: 400;
+  text-decoration: none; transition: all 0.2s;
+}
+.back-archive-btn:hover { background: rgba(214,221,99,0.2); border-color: var(--lemon); color: var(--ink); }
+
+/* ═══════ Sidebar ═══════ */
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar-w); height: 100vh;
+  background: var(--sidebar-bg);
+  overflow-y: auto; z-index: 100;
+  padding: 32px 0 40px;
+  transition: transform 0.3s ease;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(242,238,223,0.2); border-radius: 3px; }
+
+.sidebar-header {
+  padding: 0 24px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 16px;
+}
+.sidebar-brand {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 12px;
+  letter-spacing: 2px; color: var(--sidebar-accent);
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.sidebar-header h1 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  font-weight: 500; font-size: 22px;
+  color: var(--sidebar-text-hover); line-height: 1.2;
+}
+.sidebar-header h1 em { font-style: italic; font-weight: 400; }
+.sidebar-meta {
+  margin-top: 8px;
+  font-family: "Work Sans", sans-serif;
+  font-size: 11px; color: rgba(242,238,223,0.35);
+}
+
+.nav-section { padding: 8px 16px; }
+.nav-section-title {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 11px;
+  letter-spacing: 1.5px; color: rgba(242,238,223,0.3);
+  text-transform: uppercase; padding: 12px 8px 6px;
+}
+.nav-link {
+  display: block; padding: 8px 12px;
+  color: var(--sidebar-text); text-decoration: none;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 13px; font-weight: 400;
+  border-radius: 6px; transition: all 0.2s; margin-bottom: 2px;
+}
+.nav-link:hover { color: var(--sidebar-text-hover); background: rgba(255,255,255,0.04); }
+.nav-link.active { color: var(--sidebar-accent); background: var(--sidebar-active-bg); font-weight: 500; }
+.nav-link .nav-num {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 14px; margin-right: 6px; opacity: 0.6;
+}
+.nav-link.active .nav-num { opacity: 1; }
+.nav-sub { padding-left: 28px; font-size: 12px !important; }
+
+.sidebar-dots {
+  display: flex; gap: 8px; padding: 20px 24px 0;
+  border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px;
+}
+.sidebar-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+
+/* ═══════ Main ═══════ */
+.main { margin-left: var(--sidebar-w); min-height: 100vh; }
+.page { max-width: 860px; margin: 0 auto; padding: 56px 56px 60px; }
+
+/* ═══════ Typography ═══════ */
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  font-weight: 500; color: var(--ink); line-height: 1.1; letter-spacing: -0.01em;
+}
+h1 em, h2 em, h3 em { font-style: italic; font-weight: 400; }
+
+/* ═══════ Header ═══════ */
+.header { margin-bottom: 56px; position: relative; scroll-margin-top: 32px; }
+.header-kicker {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 18px; color: var(--ink-soft); margin-bottom: 16px;
+}
+.header h1 { font-size: 64px; line-height: 0.95; letter-spacing: -0.015em; margin-bottom: 16px; }
+.header .lead {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 17px; font-weight: 400; color: var(--ink-soft);
+  max-width: 560px; line-height: 1.7;
+}
+.header .swatches { position: absolute; right: 0; top: 8px; display: flex; gap: 12px; }
+.header .swatches i { width: 32px; height: 32px; border-radius: 50%; display: block; }
+.header-meta {
+  margin-top: 20px; display: flex; gap: 16px; flex-wrap: wrap;
+  padding-top: 20px; border-top: 1px solid var(--border);
+}
+.meta-tag {
+  font-family: "Work Sans", sans-serif;
+  font-size: 12px; font-weight: 400; color: var(--ink-soft); letter-spacing: 0.04em;
+}
+
+/* ═══════ Thesis ═══════ */
+.thesis { margin-bottom: 56px; scroll-margin-top: 32px; }
+.thesis-opener {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-style: italic; font-size: 26px; line-height: 1.35;
+  color: var(--ink); margin-bottom: 28px; max-width: 660px;
+}
+.thesis-opener::first-letter {
+  font-size: 68px; float: left; line-height: 0.85;
+  padding: 4px 10px 0 0; font-style: normal; font-weight: 500;
+}
+.thesis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.thesis-card { border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+.thesis-card:nth-child(1) { background: var(--pink); }
+.thesis-card:nth-child(2) { background: var(--lemon); }
+.thesis-card:nth-child(3) { background: var(--blush); }
+.thesis-card:nth-child(4) { background: var(--sage); }
+.thesis-card-label {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 14px; color: var(--ink); opacity: 0.7;
+}
+.thesis-card-body {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 13px; font-weight: 400; line-height: 1.7; color: var(--ink);
+}
+.thesis-card-body b { font-weight: 600; }
+.thesis-tagline {
+  background: var(--card-bg); border-radius: 16px; padding: 18px 24px;
+  border-left: 4px solid var(--pink);
+}
+.thesis-tagline p {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.7;
+}
+
+/* ═══════ Sections ═══════ */
+.section { margin-bottom: 52px; scroll-margin-top: 32px; }
+.section-chrome { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.section-kicker { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 16px; color: var(--ink-soft); }
+.section-count { font-family: "Work Sans", sans-serif; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); text-transform: uppercase; }
+.section-title { font-family: "Noto Sans SC", sans-serif; font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.section-sub {
+  font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px;
+  color: var(--ink-soft); margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+
+/* ═══════ Cards ═══════ */
+.card {
+  background: var(--card-bg); border-radius: 28px; padding: 28px 32px;
+  margin-bottom: 18px; scroll-margin-top: 32px;
+}
+.card-chrome { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.card-num { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 36px; line-height: 1; color: var(--ink); }
+.card-title { font-family: "Noto Sans SC", sans-serif; font-size: 16px; font-weight: 600; color: var(--ink); flex: 1; }
+.card-tag {
+  font-family: "Work Sans", sans-serif; font-size: 11px; font-weight: 400;
+  letter-spacing: 0.06em; color: var(--ink-soft); padding: 4px 12px;
+  border-radius: 999px; background: var(--paper-2);
+}
+.card-desc {
+  font-family: "Noto Sans SC", "Work Sans", sans-serif; font-size: 14px;
+  font-weight: 300; line-height: 1.85; color: var(--ink-soft); margin-bottom: 14px;
+}
+.card-desc strong { font-weight: 500; color: var(--ink); }
+
+.sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.sub-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; }
+.sub-card { border-radius: 16px; padding: 14px 16px; }
+.sub-card:nth-child(4n+1) { background: var(--pink); }
+.sub-card:nth-child(4n+2) { background: var(--lemon); }
+.sub-card:nth-child(4n+3) { background: var(--blush); }
+.sub-card:nth-child(4n) { background: var(--sage); }
+.sub-card-title {
+  font-family: "Cormorant Garamond", serif; font-style: italic;
+  font-size: 12px; color: var(--ink); opacity: 0.65; margin-bottom: 4px;
+}
+.sub-card-body { font-family: "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 400; line-height: 1.6; color: var(--ink); }
+
+.code-block {
+  background: var(--ink); border-radius: 18px; padding: 20px 24px; margin-top: 14px;
+  font-family: "JetBrains Mono", "Work Sans", monospace;
+  font-size: 12px; font-weight: 300; color: var(--paper); line-height: 1.85; white-space: pre-wrap;
+}
+.code-block .cmt { color: rgba(242, 238, 223, 0.4); }
+.code-block .key { color: var(--pink); }
+.code-block .str { color: var(--lemon); }
+
+.source {
+  margin-top: 14px; font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 12px; color: var(--ink-faint);
+  padding-top: 10px; border-top: 1px dashed var(--border);
+}
+
+/* ═══════ Highlight section (Workflows) ═══════ */
+.section-highlight {
+  background: var(--blush); margin-left: -56px; margin-right: -56px;
+  padding: 48px 56px; margin-bottom: 52px; scroll-margin-top: 32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color: var(--ink-soft); border-color: var(--border-strong); }
+.section-highlight .card { background: rgba(255,255,255,0.7); }
+
+/* ═══════ Gallery ═══════ */
+.gallery-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.gallery-item { border-radius: 24px; padding: 22px 20px; display: flex; flex-direction: column; gap: 6px; }
+.gallery-item:nth-child(6n+1) { background: var(--pink); }
+.gallery-item:nth-child(6n+2) { background: var(--lemon); }
+.gallery-item:nth-child(6n+3) { background: var(--blush); }
+.gallery-item:nth-child(6n+4) { background: var(--sage); }
+.gallery-item:nth-child(6n+5) { background: var(--lilac); }
+.gallery-item:nth-child(6n) { background: var(--pink); }
+.gallery-num { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 40px; line-height: 1; color: var(--ink); }
+.gallery-title { font-family: "Noto Sans SC", sans-serif; font-size: 14px; font-weight: 600; color: var(--ink); }
+.gallery-desc { font-family: "Work Sans", sans-serif; font-size: 12px; font-weight: 300; color: var(--ink-soft); line-height: 1.5; }
+
+/* ═══════ Footer ═══════ */
+.footer {
+  margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-left { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+.footer-right { font-family: "Work Sans", sans-serif; font-size: 12px; font-weight: 400; color: var(--ink-faint); }
+
+/* ═══════ Progress bar ═══════ */
+.progress-bar { position: fixed; top: 0; left: var(--sidebar-w); width: calc(100% - var(--sidebar-w)); height: 3px; z-index: 99; }
+.progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--pink), var(--lemon), var(--sage)); transition: width 0.1s ease-out; }
+
+/* ═══════ Back to top ═══════ */
+.back-to-top {
+  position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px;
+  background: rgba(42,36,27,0.08); border: 1px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 999; backdrop-filter: blur(8px);
+}
+.back-to-top:hover { background: rgba(225,164,194,0.2); border-color: var(--pink); transform: scale(1.1); }
+.back-to-top.visible { opacity: 1; visibility: visible; }
+.back-to-top svg { width: 18px; height: 18px; fill: var(--ink); }
+
+/* ═══════ Mobile ═══════ */
+.menu-toggle {
+  display: none; position: fixed; top: 16px; left: 16px; z-index: 200;
+  width: 40px; height: 40px; background: var(--sidebar-bg);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+  color: var(--sidebar-text-hover); font-size: 18px; cursor: pointer;
+  align-items: center; justify-content: center;
+}
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .page { padding: 48px 24px 80px; }
+  .header h1 { font-size: 42px; }
+  .menu-toggle { display: flex; }
+  .progress-bar { left: 0; width: 100%; }
+  .section-highlight { margin-left: -24px; margin-right: -24px; padding: 36px 24px; }
+  .back-archive-btn { right: 16px!important; top: 12px!important; font-size: 12px!important; padding: 7px 14px!important; }
+}
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
+<div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+<a href="index.html" class="back-archive-btn">&#8592; 返回归档</a>
+
+<!-- ═══════ SIDEBAR ═══════ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Practical Weekly</div>
+    <h1>AI <em>干货</em>周报</h1>
+    <div class="sidebar-meta">2026.12.14 – 12.20 &middot; Issue No. 17</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>标题 &amp; 概览</a>
+    <a href="#thesis" class="nav-link"><span class="nav-num">&middot;</span>本周结论</a>
+    <a href="#selflink" class="nav-link"><span class="nav-num">&middot;</span>本周自我连接</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">i. Tools &amp; Apps</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&#167;1</span>实用工具箱</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>可灵 Kling 4.5 样片模式</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>PixVerse V7</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>Claude 设计系统</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">4.</span>Pixelcut Expand</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">ii. Workflows</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&#167;2</span>高效工作流</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">5.</span>Astra × Blender 3D 工作流</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">6.</span>Claude 本地规划+云端执行</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">7.</span>持久化 Agent 六模式</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">iii. Methods &amp; Prompts</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&#167;3</span>方法论与 Prompt</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">8.</span>视频采用率成本算法</a>
+    <a href="#item-9" class="nav-link nav-sub"><span class="nav-num">9.</span>Stop hook 硬约束</a>
+    <a href="#item-10" class="nav-link nav-sub"><span class="nav-num">10.</span>MDX 式响应设计</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">iv. Priority</div>
+    <a href="#s4" class="nav-link"><span class="nav-num">&#167;4</span>推荐上手顺序</a>
+  </div>
+
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+
+</nav>
+
+<!-- ═══════ MAIN ═══════ -->
+<div class="main">
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Practical Weekly &middot; Issue No. 17</div>
+    <h1>AI <em>干货</em>周报</h1>
+    <p class="lead">AI 创作成本闸门周 &middot; 10 条立刻能用的干货</p>
+    <div class="header-meta">
+      <span class="meta-tag">扫描范围 65 信源</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">精选 10 条</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">3 大板块</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.14 – 12.20</span>
+    </div>
+  </div>
+
+  <!-- THESIS -->
+  <div class="thesis" id="thesis">
+    <p class="thesis-opener">
+      这周是名副其实的「AI 创作成本闸门周」——视频大厂集体把&#8220;先便宜试错、再花钱出片&#8221;做成产品内建能力。可灵 4.5 切出 <b>480p 样片模式（0.11 元/秒）</b>，试对镜头动作再上 1080p 正片，采用率 20% 的团队成本直接砍到 1/5；创作侧则从&#8220;生成一张图&#8221;升级到&#8220;生成可重新打光的数字资产&#8221;。与此同时 Agent 工作流继续往内建化、持久化走。
+    </p>
+    <div class="thesis-grid">
+      <div class="thesis-card">
+        <div class="thesis-card-label">可灵 Kling 4.5</div>
+        <div class="thesis-card-body"><b>480p 样片 0.11 元/秒</b>，先试镜头动作再上 1080p；45 秒样片约 4.95 元 vs 正片 25.65 元</div>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-label">成本真相</div>
+        <div class="thesis-card-body">真实成本 = 标价 &divide; 采用率——采用率 20%，实际花费膨胀到标价 <b>5 倍</b></div>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-label">创作升级</div>
+        <div class="thesis-card-body">混元 Hy Image3.5 把图拆成<b>可重新打光的数字资产</b>；卡兹克用 Astra × Blender 把 3D 显存从 33GB 压到 2GB</div>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-label">Agent 工程</div>
+        <div class="thesis-card-body">Claude 设计系统自动沿用规范、MCP Skills GA；LangChain 给出<b>持久化 Agent 六模式</b></div>
+      </div>
+    </div>
+    <div class="thesis-tagline">
+      <p>&#128161; 一句话总结：用样片闸门压试错成本，用规范沉淀复用资产——把钱花在确定的地方，把约束写进系统里。</p>
+    </div>
+  </div>
+
+  <!-- 本周自我连接 -->
+  <div class="thesis" id="selflink">
+    <p class="thesis-opener" style="font-size:22px;">
+      本周 vault 知识层无新增，但审计归档动作实证了上周一条悬而未决的连接，并浮出一条与本期主题高度呼应的规律。
+    </p>
+    <div class="thesis-grid">
+      <div class="thesis-card">
+        <div class="thesis-card-label">&#128279; PRINCIPLE &#9733;&#9733;&#9733;</div>
+        <div class="thesis-card-body">可灵用 480p 闸门压成本、Gemini Helium 用低定价换档位、Anthropic 用&#8220;屏蔽预训练研究&#8221;控能力——三个决策都是<b>主动加约束换长期收益</b>，正是 constraints-as-leverage 从个人工艺升级到产品战略的证据链。</div>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-label">&#9876; CONFLICT &#9733;&#9733;&#9733;</div>
+        <div class="thesis-card-body">W50 担心&#8220;卡兹克 stub 是活知识唯一溯源入口，归档会断链&#8221;，本周复核发现真正出处是独立的 <b>khazik 实体页</b>，重复 stub 归档零信息损失——这条连接可结案。</div>
+      </div>
+    </div>
+    <div class="thesis-tagline">
+      <p>&#128161; 另发现&#8220;可灵样片模式是 ai-campaign-prototyping 商业概念原型的技术落地&#8221;&#8220;Gemini Live Duplex 全双工与 harness-engineering 单一连续流同构&#8221;等 4 条非显式连接，详见 <b>wiki/insights/weekly-connections-2026-W52.md</b>。</p>
+    </div>
+  </div>
+
+  <!-- &#167;1 实用工具箱 -->
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Tools &amp; Apps</span>
+      <span class="section-count">4 items</span>
+    </div>
+    <div class="section-title">&#128736;&#65039; 实用工具箱</div>
+    <div class="section-sub">4 个本周立刻能试的 AI 工具</div>
+
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">可灵 Kling 4.5 样片模式 &middot; 0.11 元/秒先试错，再押注 1080p 正片</span>
+        <span class="card-tag">Kling</span>
+      </div>
+      <div class="card-desc">
+        快手新一代视频模型，最大升级是内建<b>「样片模式」</b>——先用 480p 低成本跑通动作镜头节奏（最低 <strong>0.11 元/秒</strong>，45 秒约 4.95 元），确认不跑偏再把预算押给 1080p 正片（0.57 元/秒）。单次最长 <strong>45 秒直出</strong>，提示词上限提到 16000 token，强化复杂运镜与跨镜头一致性。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">获取方式</div><div class="sub-card-body">klingai.com 会员；即梦等已接入；企业 API 精准模式</div></div>
+        <div class="sub-card"><div class="sub-card-title">适合谁</div><div class="sub-card-body">广告分镜 / 短剧 / 电商视频，压低废片成本</div></div>
+        <div class="sub-card"><div class="sub-card-title">最快路径</div><div class="sub-card-body">480p 跑 3 版 &rarr; 挑对的升清 &rarr; Topaz 提 4K 出片</div></div>
+      </div>
+      <div class="source">&compfn; 可灵官号 &middot; 华尔街见闻 &middot; 经济观察网</div>
+    </div>
+
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">PixVerse V7 &middot; 单次直出 60 秒、17 镜头角色一致</span>
+        <span class="card-tag">PixVerse</span>
+      </div>
+      <div class="card-desc">
+        官方演示<strong>单次生成 60 秒成片、全片 17 个镜头、角色保持一致、音频全程同步</strong>——把多镜头长叙事一次成型从 Demo 变成可用能力。当前开放<strong>免费生成 20 次</strong>。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">获取方式</div><div class="sub-card-body">PixVerse 官网/App，注册即得 20 次免费</div></div>
+        <div class="sub-card"><div class="sub-card-title">适合谁</div><div class="sub-card-body">节日营销短片 / 产品故事视频打样</div></div>
+        <div class="sub-card"><div class="sub-card-title">搭配建议</div><div class="sub-card-body">PixVerse 看长叙事，可灵看成本闸门</div></div>
+      </div>
+      <div class="source">&compfn; @PixVerse</div>
+    </div>
+
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">Claude 设计系统 &middot; 丢给 logo/字体/PPT，之后自动沿用规范</span>
+        <span class="card-tag">Anthropic</span>
+      </div>
+      <div class="card-desc">
+        把 <strong>logo、字体、演示文稿或代码仓库</strong>交给 Claude，它构建一套设计系统；此后新设计和演示文稿<strong>自动沿用配色、字体和组件</strong>，Claude 还会先对照规范自查产出（Claude Design 已并入 Claude，独立站点关闭）。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">获取方式</div><div class="sub-card-body">Claude Pro/Max 及以上；support.claude.com 教程</div></div>
+        <div class="sub-card"><div class="sub-card-title">适合谁</div><div class="sub-card-body">有品牌规范但每次出图都要重述风格的团队</div></div>
+        <div class="sub-card"><div class="sub-card-title">最快路径</div><div class="sub-card-body">丢 VI 源文件 &rarr; 生成规范 &rarr; 新稿自动套用只改内容</div></div>
+      </div>
+      <div class="source">&compfn; @adocomplete (Anthropic)</div>
+    </div>
+
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">Pixelcut Expand &middot; 免提示词扩图，一张图适配全平台比例</span>
+        <span class="card-tag">fal</span>
+      </div>
+      <div class="card-desc">
+        fal 上线的扩图工具，可向各边扩展（每边最多 <strong>2000px</strong>），<strong>无需写提示词</strong>，一张图直接适配 1:1、4:5、9:16、16:9；能补回紧裁切时被切掉的内容，边缘补全且保留原照片不动。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">获取方式</div><div class="sub-card-body">fal.ai/models 搜索 Pixelcut Expand</div></div>
+        <div class="sub-card"><div class="sub-card-title">适合谁</div><div class="sub-card-body">一张主视觉适配横版 KV / 竖版社媒 / 方版信息流</div></div>
+        <div class="sub-card"><div class="sub-card-title">最快路径</div><div class="sub-card-body">上传定稿主视觉 &rarr; 选比例一键扩边 &rarr; 检查导出</div></div>
+      </div>
+      <div class="source">&compfn; @fal</div>
+    </div>
+  </div>
+
+  <!-- &#167;2 高效工作流 (Highlight) -->
+  <div class="section-highlight" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. Workflows &amp; Hacks</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">&#9889; 高效工作流</div>
+    <div class="section-sub">3 套本周立刻能提效的实操方案</div>
+
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">卡兹克 &times; Astra &times; Blender &middot; 近千万播放的 3D 复原完整工作流</span>
+        <span class="card-tag">3D 工作流</span>
+      </div>
+      <div class="card-desc">
+        数字生命卡兹克公开登上微博热搜第一、近千万播放的&#8220;GPT-6.3 Astra 复原圆明园&#8221;方法论：<strong>Codex 驱动 Agent 操控 Blender 建模</strong> + 多子 Agent 交叉审查 + <strong>实例化优化把内存从 33GB 降到 2GB</strong> + 模块化资产复用 + 自动化性能检查 + 并行渲染。
+      </div>
+      <div class="code-block"><span class="cmt"># 官方直接给出可复用 Prompt，照抄起步</span>
+<span class="key">项目初始化 Prompt</span> 起项目 &rarr; Codex 驱动 Blender 搭模块资产
+<span class="key">多子 Agent</span> 交叉审查 &rarr; <span class="str">自主迭代 Prompt</span> 跑性能检查 + 并行渲染
+<span class="cmt"># 效果：显存占用降 94%（33GB &rarr; 2GB）</span></div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">痛点</div><div class="sub-card-body">大型 3D 手工建模慢、渲染吃显存、单次生成无人复核</div></div>
+        <div class="sub-card"><div class="sub-card-title">核心心法</div><div class="sub-card-body">模块化资产 + 多 Agent 交叉审查 + 实例化优化</div></div>
+        <div class="sub-card"><div class="sub-card-title">收益</div><div class="sub-card-body">显存降 94%，Prompt 官方给出照抄即用</div></div>
+      </div>
+      <div class="source">&compfn; @Khazix0918 &middot; 公众号「数字生命卡兹克」</div>
+    </div>
+
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">Claude Code 本地规划 + 云端执行 &middot; 长任务的断点续跑</span>
+        <span class="card-tag">Anthropic</span>
+      </div>
+      <div class="card-desc">
+        Ado Kukic 的实操循环：本地做规划 &rarr; 提交推送计划 &rarr; <strong>--cloud 发云端执行</strong> &rarr; <strong>claude --teleport 拉回本地收尾</strong>。配套新版能力：Workflow 云端会话重启后可<strong>自动断点续跑</strong>（已完成的不重跑），MCP Skills 正式 GA。
+      </div>
+      <div class="code-block"><span class="cmt"># 云端跑重活，本地做精修</span>
+1. 本地做规划 &rarr; 提交推送计划
+2. <span class="key">--cloud</span> 发送云端执行
+3. <span class="str">claude --teleport</span> 拉回本地手动收尾
+<span class="cmt"># 新版：Workflow 重启自动续跑，已完成 stage 不重来</span></div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">痛点</div><div class="sub-card-body">本地算力不足，纯云端看不到过程难收尾</div></div>
+        <div class="sub-card"><div class="sub-card-title">预期效果</div><div class="sub-card-body">长流水线中途掉线不返工</div></div>
+        <div class="sub-card"><div class="sub-card-title">适用</div><div class="sub-card-body">Pro/Max/Ultra/Team/Enterprise</div></div>
+      </div>
+      <div class="source">&compfn; @adocomplete &middot; Claude Code Releases</div>
+    </div>
+
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">持久化 Agent 六种模式 &middot; 从&#8220;一次性&#8221;变&#8220;常驻&#8221;</span>
+        <span class="card-tag">LangChain</span>
+      </div>
+      <div class="code-block"><span class="cmt"># LangSmith Managed Agents 六种模式</span>
+<span class="key">Watch</span> Slack 自主判断介入 &middot; <span class="key">Goals</span> 用户记忆跟踪长任务
+<span class="key">Playbooks</span> 复用定时技能 &middot; <span class="key">Heartbeat</span> 定期唤醒
+<span class="key">Dreaming</span> 整理长期记忆 &middot; <span class="str">Agent swarms</span> 异步派子 Agent</div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">痛点</div><div class="sub-card-body">Agent 干完一轮就失忆，跨天任务靠人盯</div></div>
+        <div class="sub-card"><div class="sub-card-title">适合谁</div><div class="sub-card-body">社媒舆情盯梢 / 日报周报自动化 / 周期性素材检查</div></div>
+        <div class="sub-card"><div class="sub-card-title">效果</div><div class="sub-card-body">从&#8220;被调用才动&#8221;升级为&#8220;常驻自治&#8221;</div></div>
+      </div>
+      <div class="source">&compfn; LangChain Blog</div>
+    </div>
+  </div>
+
+  <!-- &#167;3 方法论与 Prompt -->
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. Methods &amp; Prompts</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">&#129504; 方法论与 Prompt</div>
+    <div class="section-sub">3 条可直接复制的提示词心法</div>
+
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">视频模型&#8220;采用率成本&#8221;算法 &middot; 别只看单价，看废片率</span>
+        <span class="card-tag">方法论</span>
+      </div>
+      <div class="card-desc">
+        字节 Seedance 负责人谭待点破误区：<strong>真实成本 = 标价 &divide; 采用率</strong>。单秒报价压到 0.57 元，若采用率只有 20%，拿到可用素材的实际生成费会膨胀到标价 <strong>5 倍</strong>。&#8220;便宜但质量差&#8221;对广告/影视根本不省钱——隐性成本在反复抽卡、人工返工、镜头接不上。
+      </div>
+      <div class="code-block"><span class="cmt"># 选模型先算采用率，别只看标价</span>
+<span class="key">选模型</span> 采用率 &times; 单秒价，而非单纯标价
+<span class="key">打样</span> 480p 跑 3 版 &rarr; 采用率最高的才上 1080p
+<span class="str">验收</span> 算成片率 / 返工率，作为续用硬指标</div>
+      <div class="source">&compfn; 火山引擎谭待 &middot; 经济观察网</div>
+    </div>
+
+    <div class="card" id="item-9">
+      <div class="card-chrome">
+        <span class="card-num">9</span>
+        <span class="card-title">Claude Code Stop hook &middot; 把&#8220;我说干完了&#8221;变成必须先过测试</span>
+        <span class="card-tag">硬约束</span>
+      </div>
+      <div class="card-desc">
+        软规矩（写进 CLAUDE.md 的&#8220;记得跑测试&#8221;）不如硬检查（hook）。Addy Osmani 分享：在 <strong>.claude/settings.json 加 Stop hook</strong>，让 Claude <strong>宣告完成前自动跑测试、类型检查和 lint 并修复失败</strong>。
+      </div>
+      <div class="code-block"><span class="cmt"># settings.json：Stop 时先跑测试，没过就打回循环</span>
+{
+  <span class="key">"hooks"</span>: { <span class="key">"Stop"</span>: [{ <span class="key">"hooks"</span>: [{
+    <span class="key">"type"</span>: <span class="str">"command"</span>,
+    <span class="key">"command"</span>: <span class="str">"npm test &amp;&amp; npm run lint"</span>
+  }] }] }
+}
+<span class="cmt"># 心法：Prompt 是软约束，hook 是硬约束</span></div>
+      <div class="source">&compfn; @addyosmani</div>
+    </div>
+
+    <div class="card" id="item-10">
+      <div class="card-chrome">
+        <span class="card-num">10</span>
+        <span class="card-title">ChatGPT Intelligent UI 的 MDX 式响应 &middot; 少给设计决策，多给默认样式</span>
+        <span class="card-tag">OpenAI</span>
+      </div>
+      <div class="card-desc">
+        OpenAI 拆解 ChatGPT 响应系统自上线以来最大更新：用<strong>自研类 MDX 格式</strong>生成交互界面——Markdown 管文字、JSX 用 box/text 基础组件组合布局、JavaScript 用 state/binding/callback 加交互。<strong>每个组件不传 props 也自带默认样式</strong>，省 token + 减少首轮要做对的设计决策。
+      </div>
+      <div class="code-block"><span class="cmt"># 可迁移到团队 AIGC 出图：常用版式做成带默认值的模板</span>
+<span class="key">结构</span> 用基础组件（box/text）描述布局，不写 CSS
+<span class="key">样式</span> 依赖组件默认样式，只覆写必要 props
+<span class="str">交互</span> 用 state + binding 声明，别写命令式逻辑</div>
+      <div class="source">&compfn; OpenAI 官网 &middot; @OpenAIDevs</div>
+    </div>
+  </div>
+
+  <!-- &#167;4 推荐上手顺序 -->
+  <div class="section" id="s4">
+    <div class="section-chrome">
+      <span class="section-kicker">iv. Priority</span>
+      <span class="section-count">6 picks</span>
+    </div>
+    <div class="section-title">&#127919; 推荐上手顺序</div>
+    <div class="section-sub">按「学习成本 &times; 价值收益」排序，从最省力的开始</div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><div class="gallery-num">1</div><div class="gallery-title">可灵样片模式</div><div class="gallery-desc">0.11 元/秒先试错再出片</div></div>
+      <div class="gallery-item"><div class="gallery-num">2</div><div class="gallery-title">采用率成本算法</div><div class="gallery-desc">标价 &divide; 采用率才是真成本</div></div>
+      <div class="gallery-item"><div class="gallery-num">3</div><div class="gallery-title">Pixelcut Expand</div><div class="gallery-desc">免提示词一图适配全比例</div></div>
+      <div class="gallery-item"><div class="gallery-num">4</div><div class="gallery-title">Claude 设计系统</div><div class="gallery-desc">规范自动沿用，只改内容</div></div>
+      <div class="gallery-item"><div class="gallery-num">5</div><div class="gallery-title">Stop hook</div><div class="gallery-desc">软规矩变硬检查</div></div>
+      <div class="gallery-item"><div class="gallery-num">6</div><div class="gallery-title">PixVerse V7</div><div class="gallery-desc">60 秒 17 镜头角色一致</div></div>
+    </div>
+    <div class="gallery-grid" style="margin-top:14px;">
+      <div class="gallery-item"><div class="gallery-num">7</div><div class="gallery-title">卡兹克 3D 工作流</div><div class="gallery-desc">显存 33GB 压到 2GB</div></div>
+      <div class="gallery-item"><div class="gallery-num">8</div><div class="gallery-title">持久化 Agent 六模式</div><div class="gallery-desc">从一次性到常驻自治</div></div>
+      <div class="gallery-item"><div class="gallery-num">9</div><div class="gallery-title">本地规划+云端执行</div><div class="gallery-desc">长任务断点续跑</div></div>
+      <div class="gallery-item"><div class="gallery-num">10</div><div class="gallery-title">MDX 式响应设计</div><div class="gallery-desc">默认样式省 token</div></div>
+      <div class="gallery-item"><div class="gallery-num">&#9733;</div><div class="gallery-title">本周自我连接</div><div class="gallery-desc">约束换成本，约束即复利</div></div>
+      <div class="gallery-item"><div class="gallery-num">&mdash;</div><div class="gallery-title">宁缺毋滥</div><div class="gallery-desc">10 条全部今天能试</div></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      AI 干货周报 &middot; 2026.12.14 &ndash; 12.20<br>
+      扫描 65 个顶级 AI 信源 &middot; 精选 10 条立刻能用 &middot; 宁缺毋滥
+    </div>
+    <div class="footer-right">
+      小柒AI速递 &middot; 每周一上午推送
+    </div>
+  </div>
+
+</div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 400) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>

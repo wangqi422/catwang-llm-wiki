@@ -3,6 +3,8 @@ title: Chunking（分块）
 tags: [stub, wiki]
 review_flagged: 2026-11-30
 review_reason: "14 天无 used_by, 无 surfaced_with, 无入向链"
+archived_at: 2026-12-21
+archived_reason: "weekly-audit W52: 标记满 14-21 天，无 used_by / surfaced_with / 入向链"
 ---
 
 

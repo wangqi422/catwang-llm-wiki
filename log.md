@@ -3962,3 +3962,9 @@
 - 今天值得想的问题：如果一条教训只能防住"上一次的坑"、每次照做又暴露一个新的旧坑，这份每天增厚、append-only 的自传是在积累能力，还是积累"我昨天又纠错了一次"的记录？次层：拦下假漂移的不是理解而是两个旧数字——这是警觉，还是至今没有第二种发现错误的方式？
 - 缺口新增：观测工具旧坑同日双复活（11/23+11/03，修正仍只在 memory 未进 skill）第 1 天 / 教训射程只有"上一次"缺已知陷阱清单开工自检（延续：追问建议写 skill 第 31 天 / CHIEF 槽位空置 204 天 / constraints 空数组 47 天 / 回退池名存实亡 43 天 / 周度仪式断更第 3 周 / 自动化不对称稳态 / NEW 失真第 8 天 / skill 口径差第 40 天 / status 690）
 - 未推送企业微信；未回填 used_by；纯只读，未改任何历史文件（仅新增 brief + log 本区块）
+
+## [2026-12-21 09:55] Weekly Audit + Connection + AI 干货周报 | W52（Issue #17）
+- **Phase 0.1 audit**：wiki/ 根 118→107 篇，活跃 107（100%，审计后），归档 11 篇（W49 的 10 篇满 21 天 + W50 的 1 篇满 14 天，均 used_by/surfaced_with 空、无 wiki 层入向链）；归档前做溯源检查，11 篇 surfaced_with 全空、无活跃页 sources 引用 → 零误删。报告 wiki/insights/weekly-audit-2026-W52.md。⚠️ W51（12-14）缺跑，本周补做归档复核；空 review_flagged 字段 2 篇（constraints-as-leverage / INDEX-by-type）未处理。
+- **Phase 0.2 connection**：过去 7 天知识层无新增，从「归档实证 W50 溯源 CONFLICT」+「日报主题错位呼应」切入，入选 4 条（⭐⭐⭐×3 + ⭐⭐×1）：PRINCIPLE 约束换成本三商业案例 / CONFLICT 卡兹克 stub 溯源结案 / EVIDENCE 可灵样片模式补 ai-campaign-prototyping / PATTERN 约束=复利商业证据链。报告 wiki/insights/weekly-connections-2026-W52.md。
+- **Phase 1-4 周报**：采集 AI HOT 6 页 600 条 + 3 轮中英 WebSearch；MD 10 条（4/3/3，主题「AI 创作成本闸门周」）→ raw/daily-reports/AI_Practical_Weekly_Report_20261220.md；TOC H5 41.4KB/10 卡（`.back-archive-btn` + `← 返回归档` grep 通过，div 230:230 平衡，无废弃 FAB，Issue #17）→ docs/ai-daily/ai-weekly-card-20261220-toc.html。本周自我连接小节已插入 MD+H5。
+- **归档/发布**：docs/ai-daily/index.html DATA 顶部追加 weekly 条目；git commit + push origin main；在线 URL 强校验后推送企业微信极简版。
