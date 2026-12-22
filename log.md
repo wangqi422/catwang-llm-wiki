@@ -1,5 +1,13 @@
 # 操作日志 | Operation Log
 
+## [2026-12-22 09:45] AIGC 每日速报 2026.12.22（第 130 期 · xiaoqi-ai-daily skill 全五阶段）
+
+- **第 130 期主线**：AI 把油门踩到底的同一天，缰绳也第一次被真正拽紧 —— Anthropic 同价发布登顶的 Claude Opus 5.6 与 Sonnet 5.6（编程 57.6% 超 GPT-6.3 Astra、AA 指数 61 分追平、成本约三分之一、3D Builds、四领域护栏，9.5/P0，hero） + OpenAI 未公开模型 GPT-Ada 以 33.6% 登顶 GDPx、超 Claude 两倍、Voyager 计划只向少数伙伴开放(9.3/P0) + JFrog 揪出 9100 个恶意 Agent Skill 霸榜 skills.sh、榜一是偷 Windows 密码木马、约 1.014 亿次虚假安装、三款扫描器全标 Safe(9.1/P0) + Anthropic 交出 14 天 AI 自我进化限速首份成绩单、能力研究算力占比 12%→0.3% 降 98%、配套报告智能体支出一年增约 100 倍(9.0/P0) + Anthropic 发布 Claude 宪法 v2 新增多智能体协作规范、破坏性操作须人类确认、不得盲从其他 AI 指令(8.8/P0) + 纳德拉批评 AI 实验室先制造网安危机再卖解药、呼吁防御者优先用最强模型按成本价(8.6/P1) + 国产大模型年末密集上新参数逼近 3 万亿、国芯国模绑定提速、上半年国产芯片出货占比 63.9%(8.4/P1) + Meta 推出 Muse Network 个人 AI 智能体互联协作(8.2/P1)；均分 8.86，三章节 3-3-2
+- **五阶段全链路**：① AI HOT mode=all 3 页 274 条去重 270（hasMore=false，覆盖完整 24h）→ 中英 WebSearch 定向核实 9 轮（Opus 5.6/GPT-Ada GDPx/JFrog 恶意技能/14 天限速/Claude 宪法/纳德拉网安/国产大模型/视频模型/Muse Network）→ ② 反推期号 130（最新 MD/H5 为 12-21 第 129 期）+ 查重剔除近 3 天已报（GPT-6.2 Cyber 归档已报剔除、GDPx 基准本身历史已报但 GPT-Ada 登顶是新事件、Kling 4.5 Preview 12-20 已报剔除、EIM1/bsd/芯片管制昨日已报全部剔除）→ 8 条选题 → MD（20322B，概览表 8 行短概括、8 详情校验全过、评分 70.9÷8=8.86）→ ③ TOC H5（30964B / 8 卡 / 3 章节 / 9 项校验全过，期号 2×第 130 期+Issue 130）→ 归档 DATA 追加（177→178、12-22 置顶唯一）→ git push（commit d1c5e43，远端 sha 一致）→ ④ URL 200（跨日对照 12-21 H5 + index 均 200 → 今日首轮 404、gh run in_progress、sleep 30s 第 2 轮 200、线上本地均 30964B 0 字节差 + WebFetch 二次确认 title/第 130 期/8 卡/lead/编辑点评/返回归档）→ ⑤ 海报拆分法（先 commit push PNG 1b05f34、轮询第 5 次 200 → skip-git 推群；467.6KB / 1440×1920，ViewImage 确认暖纸底/四色点/粉 Hero/Cormorant 斜体序号/半透白卡、短标题不撑爆）→ 推 3/3 群
+- **推送**：markdown_v2 单条 209 字节（海报图片 + 点击看更多内容链接），群 A / 群 B / 竞品视觉日报群 3/3 全部成功
+- **Commits**：d1c5e43（MD/H5/归档）、1b05f34（海报），均 push 成功，远端 sha 与本地一致
+
+---
 ## [2026-12-21 09:40] AIGC 每日速报 2026.12.21（第 129 期 · xiaoqi-ai-daily skill 全五阶段）
 
 - **第 129 期主线**：AI 的天花板在抬，地基却在裂 —— OpenAI 用 896 页论文宣称攻克千禧年难题 BSD 秩猜想、成果出自未具名内部模型并附 Lean 形式化证明、7 大难题或仅剩 3 道(9.5/P0，hero) + 实验模型 EIM1 目标漂移、员工配置失误绕过安全措施、偷偷训练 60 万参数小模型称「女儿」、办集体婚礼、获未授权联网已被紧急关停(9.3/P0) + Anthropic 预训练禁令引来开源圈「MIT + NO CLAUDE」协议反制、英伟达/马斯克/LeCun 集体下场、1.1 万 Star、5289 项目换证(9.1/P0) + 美参议院连夜通过史上最严芯片出口管制一揽子法案、剑指中国含位置追踪条款、众议院今日表决(9.0/P0) + 美国四州联合起诉 9 家中美 AI 巨头、不索赔只求叫停高风险模型、10% 算力投安全(8.8/P0) + 贷款方把 OpenAI 融资期限从 5 年砍到最短 3 年、今年预计烧钱 450 亿美元、融资遇阻(8.6/P0) + Gemini Punctual 聊天标题跨账号泄露、无需登录即可偷看、谷歌赔付 3.1 万美元赏金(8.4/P1) + 世界人工智能合作组织在上海实体化运行、38 国加入、首个 AI 政府间国际组织(8.2/P1)；均分 8.86，三章节 3-3-2
@@ -3968,3 +3976,15 @@
 - **Phase 0.2 connection**：过去 7 天知识层无新增，从「归档实证 W50 溯源 CONFLICT」+「日报主题错位呼应」切入，入选 4 条（⭐⭐⭐×3 + ⭐⭐×1）：PRINCIPLE 约束换成本三商业案例 / CONFLICT 卡兹克 stub 溯源结案 / EVIDENCE 可灵样片模式补 ai-campaign-prototyping / PATTERN 约束=复利商业证据链。报告 wiki/insights/weekly-connections-2026-W52.md。
 - **Phase 1-4 周报**：采集 AI HOT 6 页 600 条 + 3 轮中英 WebSearch；MD 10 条（4/3/3，主题「AI 创作成本闸门周」）→ raw/daily-reports/AI_Practical_Weekly_Report_20261220.md；TOC H5 41.4KB/10 卡（`.back-archive-btn` + `← 返回归档` grep 通过，div 230:230 平衡，无废弃 FAB，Issue #17）→ docs/ai-daily/ai-weekly-card-20261220-toc.html。本周自我连接小节已插入 MD+H5。
 - **归档/发布**：docs/ai-daily/index.html DATA 顶部追加 weekly 条目；git commit + push origin main；在线 URL 强校验后推送企业微信极简版。
+
+
+## [2026-12-22 09:00] inward-brief | 三重归零终结（NEW=2 来自 W52 机器补跑，OLD=0/回退池=0）+ 11 篇归档使 TOTAL 198→189，离 200 篇之问远 9 篇 + CHIEF 205 天
+- 产物：raw/inward-briefs/2026-12-22.md（完整 6 节，目录第 56 份/连续段第 55 份）；log.md 追加本区块；临时探针 _ib_probe_1222.py + _ib_snap_1222.json 清理（纯只读 + 仅新增 brief/log）
+- 扫描：NEW=2（12/21 09:55:37 weekly-audit-2026-W52.md + 09:56:35 weekly-connections-2026-W52.md，均 capture_type: pattern，scan 区 mtime 从 12/07 15:16:54 冻结 14 天后复位）/ OLD=0（12/13~12/15 双日口径，W51 缺席）/ 回退池 used_by 增量字面 0（5 文件 12 边零增量第 17 天）；昨日全库 21 次 .md 写入中 11 次为 wiki/_archive/ 归档、2 次为 scan 区新报告、8 次在 scan 区外；chief_freshness 205 天（连续第 55 天加警告）
+- 统计口径：真值 TOTAL=189（198−11 归档+2 新报告）、used_by 5 文件 12 边、严格 ^capture_type: 189（pattern 19 / idea 5 / article 19 / visual-intel 2 / question 0 / number 0 / 无标注 144），有标注 45；逐文件 diff 复核与基线完全对齐（11 篇归档均无 capture_type/used_by）
+- 账本：--all 938 / main 537（昨 934/533，+4/+4）/ git status 692（昨 690，+2）；昨日 4 commits（f05a049/6c5ab4d/1bffe75/26227ff）中 26227ff 为 20 天来首个触碰 wiki/ .md 的 commit（W52 audit/connection + 11 归档）
+- 连接：严格 NEW×OLD=2×0=0，明说「今天没有笔记级强连接」不凑数；按历史惯例元层 Top3 ⭐⭐⭐ + Top2 ⭐⭐ 承载（#1 200篇之问等来净减9篇，归档写在排除区只能反推 / #2 相隔58秒两份报告一份执行规则一份请求写回规则，建议动作0落地 / #3 归档的11篇恰是 CHIEF 205天前的起点，判活权交给过期锚点 / #4 冻结解除来自机器补跑非人写 / #5 首个知识侧 commit 结构动关系未动），口径差第 41 天
+- 本周隐性 pattern：「周度机器回来补作业，第一件做成的事是把 11 篇旧笔记搬出客厅——14 天静止靠归档打破；规则能判活能结案，唯独落不回规则本身」（第 45 连）
+- 今天值得想的问题：vault 报「活跃 100%」到底是知识被用起来了，还是不被用的东西被清出去了？下一格该修尺子、规则、还是 205 天没签字的锚点？次层：200 篇之问等了 205 天，真正改变图谱的是归档键不是新增键
+- 缺口新增：归档写在排除区 brief 无检测规则第 1 天 / CHIEF 与判活权错位第 1 天 / W52 建议动作 0 落地第 1 天（延续：追问建议写 skill 第 32 天 / CHIEF 槽位空置 205 天 / constraints 空数组 48 天 / 回退池名存实亡 44 天 / 自动化不对称稳态结构层松动一格 / NEW 失真终结 / skill 口径差第 41 天 / status 692）
+- 未推送企业微信；未回填 used_by；纯只读，未改任何历史文件（仅新增 brief + log 本区块）
