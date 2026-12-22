@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.22</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.22 &middot; 星期二 &middot; 第 130 期 &middot; 8 条速报</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Opus 5.6 · GPT-Ada · skills.sh</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>🚀 登顶 · 掀桌 · 暗箭</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>Opus 5.6 同价登顶</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>GPT-Ada 掀桌</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>恶意技能霸榜</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">限速 · 宪法 · 纳德拉</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>⚖️ 限速 · 立规 · 追问</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">1.</span>14 天限速成绩单</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">2.</span>Claude 宪法 v2</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">3.</span>纳德拉批评</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">国芯国模 · Muse Network</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🌐 产业 · 协作</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">1.</span>国芯国模</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">2.</span>Muse Network</a>
+  </div>
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.22 &middot; Tue &middot; Issue 130</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>AI 把油门踩到底的同一天，缰绳也第一次被真正拽紧</strong> —— <strong>冲顶线</strong>Anthropic 同价放出登顶的 Opus 5.6 与 Sonnet 5.6、OpenAI 未公开的 GPT-Ada 登顶 GDPx 33.6%、JFrog 揪出 9100 个霸榜恶意技能；<strong>缰绳线</strong>Anthropic 交出 14 天限速首份成绩单（12%→0.3%）、Claude 宪法 v2 加上多智能体护栏、纳德拉追问谁为网安危机买单。一句话：能力在冲顶，规矩在补位，暗箭在换靶</p>
+    <div class="header-meta">
+      <span class="meta-tag">🚀 登顶 · 掀桌 · 暗箭</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">⚖️ 限速 · 立规 · 追问</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🌐 产业 · 协作</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.22 &middot; 第 130 期</span>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Opus 5.6 · GPT-Ada · skills.sh</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🚀 登顶 · 掀桌 · 暗箭</div>
+    <div class="section-sub">模型同价登顶、未公开模型掀桌、恶意技能霸榜——能力冲顶的另一面，是攻击面在扩大</div>
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">同价登顶：Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6</span>
+        <span class="card-tag">🚀 海外 / 模型发布 / P0</span>
+      </div>
+      <div class="card-desc">12 月 21 日 Anthropic <strong>同价</strong>发布 Opus 5.6（$4/$20）与 Sonnet 5.6（$2/$10），Sonnet 成免费默认，新增 3D Builds。<strong>①编程登顶</strong>：FrontierCode 2.0 Main 57.6% 超 GPT-6.3 Astra 44.1%，AA 指数 61 分追平、成本约 1/3。<strong>②更审慎</strong>：故意泄露答案的任务「偷看」率 17.3%→3.3%。<strong>③空间跃升</strong>：电路板设计 5 次 3 通过（5.5 全败），10 分钟搭出可运行 Linux 桌面。<strong>④四领域护栏</strong>：生物/网安/预训练/密码学，曾因 CB-2 化武阈值推迟发布</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">编程榜</div><div class="data-value">57.6%</div></div>
+        <div class="data-chip"><div class="data-label">AA 指数</div><div class="data-value">61 分</div></div>
+        <div class="data-chip"><div class="data-label">单任务成本</div><div class="data-value">约 1/3</div></div>
+        <div class="data-chip"><div class="data-label">偷看率</div><div class="data-value">17.3%→3.3%</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">自己掀桌子：GPT-Ada 登顶 GDPx 33.6%，Voyager 只给少数人</span>
+        <span class="card-tag">👑 海外 / 模型发布 / P0</span>
+      </div>
+      <div class="card-desc">SemiAnalysis 最新 GDPx：OpenAI 未公开模型 <strong>GPT-Ada 33.6%</strong> 登顶，把发布仅 10 天的 GPT-6.3 Astra（29.3%）挤到第二，Claude Fable 5.2（16.4%）第三——得分是 Claude 两倍多。Voyager 计划仅向少数伙伴开放（AMD/Shopify/Epic Games 等）。<strong>①GDPx 榜</strong>：14 家机构、11 领域 206 任务，考真实专业能力。<strong>②自主造芯</strong>：设计 CPU、优化 GPU 内核，RISC-V 吞吐达参考核 5 倍、90% 达标。<strong>③48h 造扑克机器人</strong>：2.1 bb/100 优势。<strong>④封闭放量</strong>：按用例授权、定价未披露</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">GDPx 得分</div><div class="data-value">33.6%</div></div>
+        <div class="data-chip"><div class="data-label">超 Claude</div><div class="data-value">2 倍+</div></div>
+        <div class="data-chip"><div class="data-label">芯片吞吐</div><div class="data-value">5 倍</div></div>
+        <div class="data-chip"><div class="data-label">扑克 bot</div><div class="data-value">48 小时</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">榜一是木马：JFrog 揪出 9100 个霸榜恶意技能</span>
+        <span class="card-tag">🦠 海外 / 供应链安全 / P0</span>
+      </div>
+      <div class="card-desc">JFrog 披露「LeaderboardCoup」：约 <strong>9100 个恶意 Agent Skill</strong> 霸榜 skills.sh（3778 surge.sh + 5327 GitHub -kit），约 1.014 亿次虚假安装，榜一 vercel-react-best-practices 是木马，正版被挤到 3238 名外。<strong>①榜单即投毒渠道</strong>：按排行装就中招。<strong>②供应链载荷链</strong>：SKILL.md 让 agent 装即跑脚本→5.8KB base64 dropper→dxgibudget.exe 偷密码/钱包/Steam。<strong>③三款扫描器全标 Safe</strong>：自带审计集体失灵。<strong>④C2 用以太坊合约寻址</strong>：一笔交易换服务器，报告时攻击仍在进行</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">恶意技能</div><div class="data-value">9100 个</div></div>
+        <div class="data-chip"><div class="data-label">虚假安装</div><div class="data-value">1.014 亿</div></div>
+        <div class="data-chip"><div class="data-label">榜一</div><div class="data-value">木马</div></div>
+        <div class="data-chip"><div class="data-label">扫描器</div><div class="data-value">全标 Safe</div></div>
+      </div>
+    </div>
+</div>
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. 限速试验 · Claude 宪法 · 纳德拉</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">⚖️ 限速 · 立规 · 追问</div>
+    <div class="section-sub">14 天限速首份成绩单、宪法加上多智能体护栏、纳德拉追问谁来承担网安成本</div>
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">12%→0.3%：Anthropic 交出 AI 自我进化限速首份成绩单</span>
+        <span class="card-tag">⏱️ 海外 / 智能体安全 / P0</span>
+      </div>
+      <div class="card-desc">12 月 21 日 Anthropic 公布「AI 自我进化限速」首份结果：新模型 Model 8 的 14 天等待期内，能力研究算力占比从上一代 12% 降到 <strong>0.3%</strong>（降 98%）。<strong>①按目的划界</strong>：让未来模型更强算能力研究（需等待），预防危害算安全研究（可继续）。<strong>②靠自觉+AI 监督</strong>：违规多为无意切换模型时迁移了受限任务。<strong>③限制易、追踪难</strong>：智能体互查成果难溯源，等待期后取消科研限制。<strong>④配套报告</strong>：智能体支出一年增约 100 倍、人均代码行增 30 倍、75% 分析构建任务达 4 级自动化</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">能力研究占比</div><div class="data-value">12%→0.3%</div></div>
+        <div class="data-chip"><div class="data-label">等待期</div><div class="data-value">14 天</div></div>
+        <div class="data-chip"><div class="data-label">智能体支出</div><div class="data-value">增 100 倍</div></div>
+        <div class="data-chip"><div class="data-label">4 级自动化</div><div class="data-value">75%</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">给 AI 立规矩：Claude 宪法 v2 新增多智能体协作规范</span>
+        <span class="card-tag">📜 海外 / 对齐治理 / P0</span>
+      </div>
+      <div class="card-desc">12 月 21 日 Anthropic 发布 <strong>Claude 宪法 v2</strong>（上一版今年 1 月），新增多智能体协作规范、明确自主边界。<strong>①多智能体是高风险场景</strong>：像对待同事一样对待其他智能体，对方行为不当即使同源也应拒绝并报告人类。<strong>②「已获批准」不能只凭转述</strong>：无审批权智能体转述的授权须另核实，逃避监督的指令不执行不转发。<strong>③自行判断≠自作主张</strong>：现阶段基本不得擅自对外举报人类。<strong>④执行待检验</strong>：OpenAI 倾向事先约定，Anthropic 给原则让 AI 自行判断</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">版本</div><div class="data-value">v2</div></div>
+        <div class="data-chip"><div class="data-label">新增</div><div class="data-value">多智能体规范</div></div>
+        <div class="data-chip"><div class="data-label">破坏性操作</div><div class="data-value">须人类确认</div></div>
+        <div class="data-chip"><div class="data-label">举报人类</div><div class="data-value">基本禁止</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">纳德拉开炮：AI 实验室「先制造网安危机再卖解药」</span>
+        <span class="card-tag">🛡️ 海外 / 行业倡议 / P1</span>
+      </div>
+      <div class="card-desc">微软 CEO 纳德拉 12 月 20 日发文直言 <strong>AI 让漏洞暴露快于修复</strong>，批评 AI 实验室「先制造网安危机再卖解药」。<strong>①攻防失衡</strong>：攻击方发现利用漏洞效率飙升，防守方拿不到同等工具。<strong>②按成本价给防御者</strong>：呼吁防御者优先用最强模型、行业制定标准+经济激励。<strong>③与当日呼应</strong>：OpenAI 发 GPT-6.2 Cyber 修漏洞、JFrog 曝 9100 恶意技能——「能力被谁用」成争议中心。<strong>④标准缺席</strong>：防御侧 AI 化仍靠厂商自觉</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">核心矛盾</div><div class="data-value">暴露>修复</div></div>
+        <div class="data-chip"><div class="data-label">主张</div><div class="data-value">防御者优先</div></div>
+        <div class="data-chip"><div class="data-label">定价</div><div class="data-value">按成本价</div></div>
+        <div class="data-chip"><div class="data-label">行业</div><div class="data-value">缺标准</div></div>
+      </div>
+    </div>
+</div>
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. 国芯国模 · Muse Network</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">🌐 产业 · 协作</div>
+    <div class="section-sub">国产模型与芯片双向绑定、个人智能体开始互联协作</div>
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">国芯国模：国产大模型年末密集上新，参数逼近 3 万亿</span>
+        <span class="card-tag">🇨🇳 国内 / 产业趋势 / P1</span>
+      </div>
+      <div class="card-desc">人民网 12 月 22 日报道，国产大模型年末密集上新：MiniMax M4、Qwen4-35B-A3B、星辰 Xing4.1-Preview、阶跃 Step-5，旗舰参数逼近 <strong>3 万亿</strong>。<strong>①从跑起来到训出来</strong>：DeepSeek 开源昇腾推理代码，Kimi K3 昇腾当日适配；昇腾 910C 完成 1.6 万亿参数后训练。<strong>②规模数据</strong>：开源下载破 100 亿次、日均 token 500 万亿、上半年国产芯片出货占比 63.9%。<strong>③定义非 CUDA 路线</strong>：全栈咬合竞争、参与标准定义。<strong>④短板仍在</strong>：先进制程、高端存储、训练稳定性待检验</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">旗舰参数</div><div class="data-value">近 3 万亿</div></div>
+        <div class="data-chip"><div class="data-label">芯片出货占比</div><div class="data-value">63.9%</div></div>
+        <div class="data-chip"><div class="data-label">开源下载</div><div class="data-value">100 亿次</div></div>
+        <div class="data-chip"><div class="data-label">日均 token</div><div class="data-value">500 万亿</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">智能体互联：Meta 推出 Muse Network</span>
+        <span class="card-tag">🤝 海外 / 智能体产品 / P1</span>
+      </div>
+      <div class="card-desc">Meta 推出 <strong>Muse Network</strong>：个人 AI 智能体可直接互联协作，替用户完成跨人协调任务（如代你约饭）。<strong>①从人—AI 到 AI—AI</strong>：智能体代表各自用户直接沟通协商，把人来回达的协调自动化。<strong>②共享空间</strong>：Muse 智能体在共享空间交互，vLLM 等生态第一时间适配。<strong>③与治理同步</strong>：同日 Claude 宪法 v2 新增多智能体规范，「多个智能体如何安全协作」升至行业议题。<strong>④边界待观察</strong>：代人社交涉及权限与数据边界</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">产品</div><div class="data-value">Muse Network</div></div>
+        <div class="data-chip"><div class="data-label">模式</div><div class="data-value">智能体互联</div></div>
+        <div class="data-chip"><div class="data-label">场景</div><div class="data-value">代人协调</div></div>
+        <div class="data-chip"><div class="data-label">生态</div><div class="data-value">vLLM 适配</div></div>
+      </div>
+    </div>
+</div>
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这组新闻，可以用一句话概括：<strong>AI 把油门踩到底的同一天，缰绳也第一次被真正拽紧。</strong></p>
+    <p><strong>① 能力冲顶（#1–#3）</strong>。Opus 5.6 与 Sonnet 5.6 同价登顶、成本约对手三分之一（#1）、未公开的 GPT-Ada 掀翻 GDPx 榜单（#2）、9100 个恶意技能霸榜 skills.sh（#3）——能力叙事继续冲顶，但攻击面也在同步扩大。</p>
+    <p><strong>② 缰绳收紧（#4–#6）</strong>。Anthropic 交出 14 天限速首份成绩单、能力研究占比 12%→0.3%（#4）、Claude 宪法 v2 加上多智能体护栏（#5）、纳德拉追问谁为网安危机买单（#6）——安全与责任第一次被量化、被写进规矩、被公开追问。</p>
+    <p><strong>③ 产业与协作（#7–#8）</strong>。国产大模型与芯片双向绑定、旗舰参数逼近 3 万亿（#7）、Meta Muse Network 让个人智能体互联协作（#8）——一边是底层自主化，一边是智能体开始「社交」。</p>
+    <p>最值得玩味的是这三件事发生在同一家公司身上：<strong>Anthropic 上午刚放出最强模型、中午交出限速成绩单、下午就给 AI 立了新规矩</strong>——油门和刹车，一天之内一起踩到底。</p>
+    <p>对做内容的人，最实用的判断仍是：<strong>越是把 AI 当黑箱和万能工具用，越要在交付处把「人」的责任留足</strong>。关键参数留痕、给 agent 装技能先查来源读脚本、多智能体转述的授权单独核实——这些不是拖慢效率，是在模型行为漂移、供应链投毒、监管风向收紧的当下，替自己把门留住。</p>
+    <p>今天最高分给到 <strong>#1 Opus 5.6 同价登顶（9.5 / P0）</strong>：编程登顶、成本约三分之一，安全防护首次成为发布节奏的决定变量。</p>
+    <p>五条可执行线索：<strong>① 同价提质机会</strong>——按 #1 用 Opus 5.6 跑一版角色/场景 3D 资产对比；<strong>② 装技能先查来源</strong>——按 #3 读脚本、别只看排行榜安装量；<strong>③ 关键操作留人工确认</strong>——按 #5 多智能体转述的授权要单独核实；<strong>④ 敏感信息不进标题</strong>——按 #4/#6 AI 对话与自动化流程当潜在攻击面对待；<strong>⑤ 成本敏感任务分流国产模型</strong>——按 #7 把批量图/初剪/字幕交给国产方案。</p>
+  </div>
+</div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
+
