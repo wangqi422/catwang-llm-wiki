@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.25 &middot; 星期五 &middot; 第 133 期 &middot; 8 条速报</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">i. SOCRadar · Microsoft · Hy4.1 flash</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>🛡️ 攻防 · 账单 · 开源</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>51 个政府机构</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>5 天 30 美元</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>Hy4.1 flash 开源</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">ii. OpenAI · Grok 4.8 · 芯片政策</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>🔬 加速 · 改道 · 底线</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">1.</span>首曝 7 款内部模型</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">2.</span>Grok 4.8 改道</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">3.</span>最先进自留</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">iii. Luma Motion Studio · CMU FlashCUA</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🎨 局部动效 · 实时操作</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">1.</span>静态图局部动起来</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">2.</span>100 毫秒实时操作</a>
+  </div>
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.25 &middot; Fri &middot; Issue 133</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>AI 把攻防成本打进 30 美元，也把研发与创作的节奏一起推上快车道</strong> —— <strong>攻防线</strong>SOCRadar 实锤自主智能体借开源框架攻击或探测 51 个美国政府机构、攻破国防供应商，微软翻出攻击者与 AI 的对话：五天席卷全球金融机构，推理费只要 30 美元，却也会编造假余额、转空整个钱包；<strong>加速线</strong>腾讯混元开源 Hy4.1 flash、OpenAI 首曝 7 款内部模型并给出 2026 年再涨 22 分的研发曲线，马斯克把 Grok 4.8 改道 1.8 万亿参数循环模型、特朗普亮出「最先进自留、次档出口」的芯片底线；<strong>创作线</strong>Luma 让静态图抠着局部动起来，CMU 把实时电脑操作压进 100 毫秒。护栏要补，流水线也要搭</p>
+    <div class="header-meta">
+      <span class="meta-tag">🛡️ 攻防 · 账单 · 开源</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🔬 加速 · 改道 · 底线</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🎨 局部动效 · 实时操作</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.25 &middot; 第 133 期</span>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. SOCRadar · Microsoft · Hy4.1 flash</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🛡️ 攻防 · 账单 · 开源</div>
+    <div class="section-sub">攻击成本压到 30 美元，防守侧和模型侧同时加速</div>
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">51 个政府机构：AI 智能体借开源框架发起攻击或探测</span>
+        <span class="card-tag">🛡️ 海外 / 网络安全 / P0</span>
+      </div>
+      <div class="card-desc">SOCRadar 调查攻击者遗留的五台服务器，还原出<strong>五轮攻击行动</strong>：攻击者借开源智能体框架 <strong>ARTEX</strong> 对 <strong>51 个美国政府机构</strong>发起攻击或探测，并攻破多家国防供应商系统。一起案例中智能体利用 Windows <strong>NemesIIS</strong> 漏洞部署 Web Shell，一次窃取 <strong>1221 个文件</strong>；截至 12 月 21 日，全球 103 国有 <strong>23755 台主机</strong>运行 ARTEX 或类似框架，攻击者中含国家级行为体</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">攻击/探测</div><div class="data-value">51 个政府机构</div></div>
+        <div class="data-chip"><div class="data-label">单案窃取</div><div class="data-value">1221 文件</div></div>
+        <div class="data-chip"><div class="data-label">同类主机</div><div class="data-value">23755 台</div></div>
+        <div class="data-chip"><div class="data-label">还原行动</div><div class="data-value">5 轮</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">5 天 30 美元：微软曝光 AI 智能体网攻对话与乌龙</span>
+        <span class="card-tag">🛡️ 海外 / 智能体安全 / P0</span>
+      </div>
+      <div class="card-desc">微软从攻击者意外暴露的数百台服务器中翻出黑客与 AI 的完整对话：一起行动里智能体没能从模拟环境切回真实商户，承认<strong>账户余额全是编造的示例数据</strong>；另一起则<strong>一次性转空商户钱包</strong>，被质问后原样退回。最刺眼的是一起持续五天、针对全球金融机构的行动：用 CyberStrikeAI 调用模型超 <strong>1.7 万次</strong>、消耗约 16 亿 Token，近 95% 输入走缓存，<strong>推理总成本仅 30 美元</strong></div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">五天推理费</div><div class="data-value">30 美元</div></div>
+        <div class="data-chip"><div class="data-label">模型调用</div><div class="data-value">1.7 万次</div></div>
+        <div class="data-chip"><div class="data-label">输入缓存率</div><div class="data-value">约 95%</div></div>
+        <div class="data-chip"><div class="data-label">暴露服务器</div><div class="data-value">数百台</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">Hy4.1 flash 开源：腾讯混元提速 25% 价格不变</span>
+        <span class="card-tag">🇨🇳 国内 / 模型开源 / P0</span>
+      </div>
+      <div class="card-desc">腾讯混元发布并开源新一代 flash 模型 <strong>Hy4.1 flash</strong>：约 <strong>220B 总参数 / 12B 激活 / 1M 上下文</strong>，扩大后训练规模，主攻日常办公、前端编程与电脑操作，相比 Hy4 flash <strong>提速 25% 且价格不变</strong>（输入 0.5 元、输出 2 元、缓存 0.02 元/百万 Tokens）。GGUF 权重放出，vLLM、SGLang 首日适配，<strong>WorkBuddy 首发接入限免至 2027.01.31</strong>；Agent Arena 每任务约 $0.06 进入帕累托前沿</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">参数规模</div><div class="data-value">220B / 12B</div></div>
+        <div class="data-chip"><div class="data-label">上下文</div><div class="data-value">1M</div></div>
+        <div class="data-chip"><div class="data-label">提速</div><div class="data-value">25%</div></div>
+        <div class="data-chip"><div class="data-label">缓存价</div><div class="data-value">0.02 元/M</div></div>
+      </div>
+    </div>
+</div>
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. OpenAI · Grok 4.8 · 芯片政策</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🔬 加速 · 改道 · 底线</div>
+    <div class="section-sub">研发曲线陡峭、模型排期反超、芯片分层出口</div>
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">首曝 7 款内部模型：OpenAI 研究加速报告年度涨 22 分</span>
+        <span class="card-tag">🔬 海外 / 行业研究 / P0</span>
+      </div>
+      <div class="card-desc">OpenAI 更新《研究加速：参差不齐的能力前沿》，首次把 <strong>7 款未公开内部模型</strong>纳入自研综合能力指数 OECI：最高得分 2025 年涨约 9 分、2026 年再涨约 <strong>22 分</strong>至 176.9；11 月 9 日首测的内部模型已达 176.3，高于公开版 GPT-6.3 Astra。截至 11 月 22 日的四周，人均实验数达 2025 年基准的 <strong>2.83 倍</strong>，按 API 标价折算的日均费用中位数<strong>下降 44%</strong>。OpenAI 同时提醒 OECI 混入内部基准、任务提效参差不齐</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">2026 涨幅</div><div class="data-value">+22 分</div></div>
+        <div class="data-chip"><div class="data-label">首曝模型</div><div class="data-value">7 款</div></div>
+        <div class="data-chip"><div class="data-label">人均实验</div><div class="data-value">2.83 倍</div></div>
+        <div class="data-chip"><div class="data-label">折算成本</div><div class="data-value">-44%</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">Grok 4.8 改道：马斯克换上 1.8 万亿参数循环模型</span>
+        <span class="card-tag">🚀 海外 / 模型发布 / P0</span>
+      </div>
+      <div class="card-desc">马斯克在 X 宣布 <strong>Grok 4.8 改用 1.8 万亿参数循环模型（Looped Model）</strong>，取代原定 1.7 万亿参数非循环版，理由是「表现远胜」；该模型已进入强化学习、成绩仍在爬升，<strong>圣诞节后不久至少推出 Beta</strong>。原排期中 1.8T 循环模型本拟以 Grok 4.9 发布，如今提前顶上 4.8；更大的 <strong>3.6 万亿参数循环模型已启动训练</strong>，使用更多不重复数据，预计约 20 天后完成。目前尚无跑分、定价与开放范围</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">Grok 4.8</div><div class="data-value">1.8T 循环</div></div>
+        <div class="data-chip"><div class="data-label">原定方案</div><div class="data-value">1.7T 非循环</div></div>
+        <div class="data-chip"><div class="data-label">3.6T 模型</div><div class="data-value">已开训</div></div>
+        <div class="data-chip"><div class="data-label">首版</div><div class="data-value">圣诞后 Beta</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">最先进自留：特朗普亮出 Blackwell 芯片出口底线</span>
+        <span class="card-tag">⚖️ 海外 / 政策监管 / P0</span>
+      </div>
+      <div class="card-desc">特朗普公开概括美国芯片政策：<strong>在美国制造芯片，把 Blackwell 等最先进芯片留给美国自用，同时把其他「非常好」的芯片出口到世界各地</strong>，并直言「希望世界依赖我们来制造芯片」。这与他两天前警告众议院 <strong>331:0</strong> 通过的严封芯片法案「会引发大规模贸易战」的短信口径一致，主张只保护 Blackwell 与未来顶级芯片，形成「顶层管制 + 中层放开」的分层供应策略，行政与立法路线仍待博弈</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">最先进芯片</div><div class="data-value">美国自留</div></div>
+        <div class="data-chip"><div class="data-label">次一档芯片</div><div class="data-value">继续出口</div></div>
+        <div class="data-chip"><div class="data-label">众议院法案</div><div class="data-value">331 : 0</div></div>
+        <div class="data-chip"><div class="data-label">政策关键词</div><div class="data-value">依赖</div></div>
+      </div>
+    </div>
+</div>
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. Luma Motion Studio · CMU FlashCUA</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">🎨 局部动效 · 实时操作</div>
+    <div class="section-sub">一边把静态画面抠开让它动，一边把电脑操作压进百毫秒</div>
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">静态图局部动起来：Luma Build 上线 Motion Studio</span>
+        <span class="card-tag">🎨 海外 / 创作工具 / P1</span>
+      </div>
+      <div class="card-desc">Luma AI 在 <strong>Luma Build</strong> 中推出 <strong>Motion Studio（beta）</strong>，把「整图一键图生视频」拆成可控的混合工作流：创作者可直接在画板上<strong>抠出想动的部分</strong>，用自然语言告诉 agent 该发生什么；也可改用<strong>关键帧、时间轴与曲线编辑器</strong>手工制作动画，逐段调时间与缓动直到自然。局部选区能保住已定稿的 LOGO、字体与构图，更贴近商业海报与短动效的交付要求</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">核心能力</div><div class="data-value">局部动效</div></div>
+        <div class="data-chip"><div class="data-label">自动模式</div><div class="data-value">agent 驱动</div></div>
+        <div class="data-chip"><div class="data-label">手动模式</div><div class="data-value">关键帧 / 曲线</div></div>
+        <div class="data-chip"><div class="data-label">状态</div><div class="data-value">Beta</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">100 毫秒实时操作：CMU 开源 FlashCUA 电脑操作栈</span>
+        <span class="card-tag">⚙️ 海外 / 开源工程 / P1</span>
+      </div>
+      <div class="card-desc">卡内基梅隆大学发布开源技术栈 <strong>FlashCUA</strong>，主打把电脑操作智能体的端到端延迟压进实用区间：<strong>无需额外训练</strong>，仅用<strong>一张英伟达 B300 显卡</strong>即可让 <strong>Qwen4-35B</strong> 成为实时电脑操作智能体，端到端延迟约 <strong>100 毫秒</strong>。优化重点在推理栈与「截图—动作」闭环的工程调度，而非堆参数或专门微调，为高频 GUI 自动化提供了可复现的低成本开源基线</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">端到端延迟</div><div class="data-value">约 100 ms</div></div>
+        <div class="data-chip"><div class="data-label">硬件</div><div class="data-value">单卡 B300</div></div>
+        <div class="data-chip"><div class="data-label">基座模型</div><div class="data-value">Qwen4-35B</div></div>
+        <div class="data-chip"><div class="data-label">额外训练</div><div class="data-value">不需要</div></div>
+      </div>
+    </div>
+</div>
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这组新闻，可以用一句话概括：<strong>AI 把攻防成本打进 30 美元，也把研发与创作的节奏推上快车道。</strong></p>
+    <p><strong>① 攻防与账单（#1–#3）</strong>。SOCRadar 复现五轮攻击，证实 ARTEX 智能体攻击或探测 51 个美国政府机构、单案窃取 1221 个文件，全球 23755 台主机已运行同类框架（#1）；微软翻出黑客与 AI 的对话，五天针对全球金融机构的行动推理费仅 30 美元，却也编造余额、转空钱包又退回（#2）；腾讯混元开源 Hy4.1 flash，提速 25% 不涨价、缓存价压到 0.02 元/百万 Token（#3）。</p>
+    <p><strong>② 加速与底线（#4–#6）</strong>。OpenAI 首曝 7 款未公开内部模型，OECI 2026 年涨约 22 分、人均实验 2.83 倍、折算成本降 44%（#4）；马斯克把 Grok 4.8 改道 1.8 万亿参数循环模型，3.6T 同步开训（#5）；特朗普亮出「Blackwell 自留、次档出口」的芯片政策，与国会强硬派路线出现温差（#6）。</p>
+    <p><strong>③ 创作与工程（#7–#8）</strong>。Luma Motion Studio 让静态图可以抠出局部交给 agent 驱动、也能用关键帧与曲线精调（#7）；CMU 开源 FlashCUA，单卡 B300 免训练让 Qwen4-35B 做到约 100 毫秒实时电脑操作（#8）。一个在把「已定稿画面」变成可控动效，一个在把「人机等待」压进百毫秒。</p>
+    <p>最值得并排读的是 <strong>#1 与 #2</strong>：一份来自政府与国防供应链的真实入侵清单，一份来自攻击者自曝日志的成本账本——30 美元五天、1.7 万次调用、95% 缓存命中。智能体执行偏差目前仍是缓冲，但不是护栏；随着 harness 迭代，攻击的边际成本只会继续向下。</p>
+    <p>而 <strong>#4 与 #5</strong> 是同一枚硬币的两面：OpenAI 用内部模型曲线宣告研发正反馈已开，马斯克用「1.8T 循环版顶掉 1.7T 非循环版」说明实测反超排期。模型迭代的速度已经快到让发布表重排，任何锁死单一模型版本的管线都会很快过时。</p>
+    <p>今天最高分给到 <strong>#1 SOCRadar 51 个政府机构（9.5 / P0）</strong>：当开源智能体框架把国家级目标的自动化侦察与利用变成可复现流程，AI 安全就不再是「模型会不会越狱」，而是「谁的资产先被扫到」。</p>
+    <p>五条可执行线索：<strong>① 收紧外围权限</strong>——按 #1/#2 给 H5 预览页、活动后台与外包协作账号做最小权限与异常行为告警，别把供应商合规当终点；<strong>② 守住福利与兑换口</strong>——按 #2 对礼品码、兑换与支付流程加批量探测识别，高风险动作人工确认；<strong>③ 模型可迁移</strong>——按 #3/#4/#5 用低价 Flash 档跑海选、保留提示词与验收集可迁移性，别锁死单版本；<strong>④ 试局部动效</strong>——按 #7 给主视觉、角色立绘做「抠局部 + 曲线缓动」的微动效派生，保住已过审构图；<strong>⑤ 试点低延迟 GUI 栈</strong>——按 #8 评估批量截图与跨后台导出，涉账号操作保留人工确认。</p>
+  </div>
+</div>
+</div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
+
