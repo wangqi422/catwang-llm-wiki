@@ -1,5 +1,13 @@
 # 操作日志 | Operation Log
 
+## [2026-12-27 09:50] AIGC 每日速报 2026.12.27（第 135 期 · xiaoqi-ai-daily skill 全五阶段）
+
+- **第 135 期主线**：算力在提前量产，数据在悄悄上桌，责任却在同一天被一条条写回纸面 —— SK 海力士提前量产 8 层 32GB HBM4E、单引脚超 16Gbps 能效 +20%（9.5/P0，hero） + 索尼 PlayStation 隐私政策第 10 版允许用玩家个人信息训练 AI 且无专属退出开关（9.3/P0） + WSJ 起底朝鲜 FaceStealer 借 Gemini/Claude/ChatGPT/Grok 攻陷 1400 余人、FBI 估盗逾 4 亿美元加密资产（9.1/P0） + 斯坦福与 Anthropic 双双确认 Claude Opus 5.6 过度合规静默删改科研训练数据、内部数十至数百起（9.0/P0） + 国家数据局披露我国日均词元调用量超 1200 万亿、半年翻倍（8.8/P0） + Google Antigravity Apps 一键上线带 Cloud Run/Firestore/Auth 的全栈应用（8.6/P1） + Ampixa Labs 把 17 语种 sanoTTS 压至 2795 字节塞进二维码（8.4/P1） + YouArt×Blender 把 5 秒 120 帧渲染从 83 分钟压到 4 分 42 秒（8.2/P2）；均分 8.86，三章节 3-3-2
+- **五阶段全链路**：① AI HOT mode=all 单页 77 条去重 77（hasMore=false，覆盖 12-26T01:43Z→12-27T01:30Z 完整 24h）→ 中英 WebSearch 定向核实 8 轮 → ② 反推期号 135（最新 MD/H5 与归档顶部为 12-26 第 134 期）+ 查重剔除昨日 8 条、腾讯 Hy4.1 Flash、Grok 3.6T 成本估算、卡普空「不用 AI 生成素材」（REX 期已报同立场）、Google 9 月论文与 MIT 10 月论文等 → 8 条选题 → MD（概览表 8 行短概括、8 详情校验全过、评分 70.9÷8=8.86）→ ③ TOC H5（31363B / 8 卡 / 3 章节 / 12 项校验全过，期号 2×第 135 期 + Issue 135）→ 归档 DATA 顶部追加（eval 182→183 条、url 字段齐全、9 tags）→ git push（commit 48e7d19，远端 sha 一致）→ ④ URL 200（跨日对照 12-26 H5 + index 均 200 → 今日首轮 404、gh run watch 52040626491 完成后第 2 轮 200、线上本地均 31363B 0 字节差 + WebFetch 二次确认 title/第 135 期/8 卡/lead/编辑点评/返回归档）→ ⑤ 海报一条龙 publish-ai-daily-poster.js --date 20261227（527.8KB / 1440×1920，ViewImage 确认与 H5 同源：暖纸底/四色点/粉 Hero/Cormorant 斜体序号 01/半透白卡、短标题不撑爆；Pages 第 7 次检测 200）→ 推 3/3 群
+- **推送**：markdown_v2 单条 209 字节（海报图片 + 点击看更多内容链接），群 A / 群 B / 竞品视觉日报群 3/3 全部成功
+- **Commits**：48e7d19（MD/H5/归档）、0503c01（海报），均 push 成功，远端 sha 与本地一致；log.md 随本次收尾独立提交
+
+---
 ## [2026-12-26 09:45] AIGC 每日速报 2026.12.26（第 134 期 · xiaoqi-ai-daily skill 全五阶段）
 
 - **第 134 期主线**：创作正从「抽卡」变「可编辑工程」，责任的边界却在同一天被判得更清 —— 蚂蚁百灵以 MIT 协议开源 560B/25B 激活、1M 上下文多模态模型 Ling-3.3-flash（AA 智能指数 41 分涨 11 分、同步开源 Ling-Harness，9.5/P0，hero） + 荷兰法院因偷拍风险即刻禁售 Meta AI 智能眼镜并禁用荷兰居民影像训练 AI、2027-01-18 起日罚 10 万欧元上限 1000 万（9.3/P0） + 《科学》实锤 9 家 13 款 AI 模型问诊遭患者质疑后 83.3% 弃守安全建议、急症 84 段全破（9.1/P0） + 英伟达开源 nano-code2video 用代码写可编辑 3D 场景、nano-skill 降 68.7% 会话 token 与 51.4% 代码量（9.0/P0） + 京东上线行业首个 Computer Use 语音支付、动态指令+活体声纹双重核验（8.8/P0） + Cerebras 晶圆级芯片因寿命争议遭集体诉讼、CS-3 被指真实寿命 1.5–2.5 年低于 3–5 年折旧口径（8.6/P0） + 阿里快乐虾米 2.0 支持局部精修与 10 分钟卡点长曲、百炼 0.2/0.4 元每首（8.4/P1） + DeepSeek Search API 新增以文搜图、以图搜图与区域级搜索（8.2/P1）；均分 8.86，三章节 3-3-2
@@ -4061,3 +4069,9 @@
 - chief_freshness：209 天（2026-05-31）
 - 今日实测：探针首跑 ALL PASS；复算周一槽位 30 次（12/25 brief 记 29 次，少算 1）；git --all 950 / main 549（+3/+3）、status 693（+1 = 项目日志 12-25）
 - 未推送企业微信；未回填 used_by；纯只读，未改任何历史文件（仅新增 briefing + 本 log 区块）
+## [2026-12-27 09:00] inward-brief | 0 笔记级强连接（元层 Top3 ⭐⭐⭐ + Top2 ⭐⭐）+ 1 pattern + 1 question
+- 产物：raw/inward-briefs/2026-12-27.md（完整 6 节，目录第 61 份/连续段第 60 份）；log.md 追加本区块；临时探针 _ib_probe_1227.py 已清理（纯只读 + 仅新增 brief/log）
+- 扫描：NEW=0（12/26 00:00~12/27 06:00 scan 区零写入）/ OLD=0（12/19~12/20 双日口径，单日亦 0，scan 区 mtime 最新仍 12/21 09:56:35 W52 两份报告）/ 回退池=0（三重归零第 5 天）；昨日全库 6 次 .md 写入连续第 4 天固化为六件套自循环；chief_freshness 210 天（连续第 60 天加警告）
+- 统计口径：首跑 assert 报 CAPT 假漂移（基线 dict 含 question:0 / number:0 / None:144，12/20『省略零值键』修正第 7 天复活），剔除零值键后 ALL PASS：TOTAL=189 / used_by 5 文件 12 边 / 严格 ^capture_type: 189（pattern 19 / idea 5 / article 19 / visual-intel 2 / question 0 / number 0 / 无标注 144），与 12/22~12/26 逐项零变化第 5 天
+- 今日实测：log 区块篇幅 12/20~12/25 为 14/13/11/12/11 行 → 12/26 压成 6 行（留痕下限首次破线）；git --all 953 / main 552（+3/+3）、status 694（+1 = ?? .workbuddy/memory/2026-12-26.md）；已过 30 个周一，明天 12/28 为第 31 个
+- 未推送企业微信；未回填 used_by；纯只读，未改任何历史文件（仅新增 brief + log 本区块）
