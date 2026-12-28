@@ -86,6 +86,8 @@
 
 ### 洞察
 <!-- wiki/insights/ -->
+- [[weekly-audit-2026-W53]] — 结构活跃 100%（107/107），新标 0 REVIEW，0 归档；⚠️ used_by 连续 6 天零增量（2026-12-28）
+- [[weekly-connections-2026-W53]] — 入选 4 条（⭐⭐⭐×3 + ⭐⭐×1）：局部可编辑 / 100% 活跃冲突 / Skill 供应链 / 护栏递归（2026-12-28）
 - [[weekly-audit-2026-W50]] — 健康度 90.7%，新标 1 篇 REVIEW，0 归档（2026-12-07）
 - [[weekly-connections-2026-W50]] — 周连接发现（2026-12-07）
 - [[weekly-audit-2026-W49]] — 健康度 91.5%，新标 10 篇 REVIEW
@@ -121,7 +123,7 @@
 ### 周审计报告（2026-05-31 新增）
 - 📍 位置：`wiki/insights/weekly-audit-YYYY-WW.md`
 - 由 `weekly-audit` skill 每周一 09:15 自动维护
-- **最新**：[[weekly-audit-2026-W50]] — 健康度 90.7%，新标 1 篇 REVIEW，0 归档
+- **最新**：[[weekly-audit-2026-W53]] — 结构活跃 100%（107/107），新标 0 REVIEW，0 归档（2026-12-28）
 
 ### 归档区
 - 📍 位置：`wiki/_archive/`

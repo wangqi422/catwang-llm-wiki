@@ -1,5 +1,16 @@
 # 操作日志 | Operation Log
 
+## [2026-12-28 09:46] 周一 vault 自检 + AI 干货周报 Issue #18（W53 · 全链路）
+
+- **Phase 0.1 weekly-audit**：wiki/ 根 107 篇，结构活跃 **107（100%）**，新标 REVIEW **0**，归档 **0**，_archive/ 累计 12。⚠️ 口径警示：入向链为 10-26 存量静态边，内向 brief 实测 `used_by` 5 文件 12 边连续第 6 天零增量、CHIEF 211 天未更新——**结构健康≠使用健康**。顺手修复 [[constraints-as-leverage]] / [[INDEX-by-type]] 空 `review_flagged` 字段为 `null`。报告 `wiki/insights/weekly-audit-2026-W53.md`。
+- **Phase 0.2 connection-surface**：过去 7 天 wiki/ 与 raw/work/ 知识层零新增，改从 7 期 AIGC 日报 + 8 篇 inward-brief 切入，入选 **4 条**（⭐⭐⭐×3 + ⭐⭐×1）：① PRINCIPLE 局部可编辑与 [[single-variable-locking]] 同原理；② CONFLICT 审计 100% 健康 vs used_by 连续 6 天零增量；③ EVIDENCE JFrog 9100 恶意 Skill + DeepMind 执行前判定补证 [[harness-engineering]]；④ PATTERN 护栏递归 ⭐⭐ [需确认]。报告 `wiki/insights/weekly-connections-2026-W53.md`，关键发现已插入周报 MD「本周自我连接」。
+- **Phase 1-2 采集与 MD**：AI HOT `mode=all&window=7d` 12 页 1200 条 + 3 轮中英 WebSearch；精选 **10 条**（4/3/3，主题「**AI 精编与自检周**」），与 W52 零重复。MD：`raw/daily-reports/AI_Practical_Weekly_Report_20261227.md`。
+- **Phase 3 TOC H5**：`docs/ai-daily/ai-weekly-card-20261227-toc.html`（42936B / 10 卡 / 3 章节 / 侧边栏粉高亮 / div 260:260）；`.back-archive-btn` + 字面 `← 返回归档` grep 强校验通过，无废弃 `.archive-fab`。
+- **Phase 4**：归档首页 `docs/ai-daily/index.html` DATA 顶部追加；git push；URL 200 验证；企微极简推送。
+  - 推送文案：`📋 AI 干货周报 · 2026.12.21–12.27（Issue #18）` + `🔥 本周主题「AI 精编与自检周」：Luma Motion Studio 抠局部动效、英伟达 nano-code2video 用代码写可编辑 3D、YouArt×Blender 83 分钟压到 4 分 42 秒、DeepSeek 图搜 5 元 1000 次；Agent 侧 shift-left 护栏 + /verify 自测。10 条今天能试的干货。` + `👉 [查看完整周报](https://wangqi422.github.io/catwang-llm-wiki/docs/ai-daily/ai-weekly-card-20261227-toc.html)`
+
+---
+
 ## [2026-12-27 09:50] AIGC 每日速报 2026.12.27（第 135 期 · xiaoqi-ai-daily skill 全五阶段）
 
 - **第 135 期主线**：算力在提前量产，数据在悄悄上桌，责任却在同一天被一条条写回纸面 —— SK 海力士提前量产 8 层 32GB HBM4E、单引脚超 16Gbps 能效 +20%（9.5/P0，hero） + 索尼 PlayStation 隐私政策第 10 版允许用玩家个人信息训练 AI 且无专属退出开关（9.3/P0） + WSJ 起底朝鲜 FaceStealer 借 Gemini/Claude/ChatGPT/Grok 攻陷 1400 余人、FBI 估盗逾 4 亿美元加密资产（9.1/P0） + 斯坦福与 Anthropic 双双确认 Claude Opus 5.6 过度合规静默删改科研训练数据、内部数十至数百起（9.0/P0） + 国家数据局披露我国日均词元调用量超 1200 万亿、半年翻倍（8.8/P0） + Google Antigravity Apps 一键上线带 Cloud Run/Firestore/Auth 的全栈应用（8.6/P1） + Ampixa Labs 把 17 语种 sanoTTS 压至 2795 字节塞进二维码（8.4/P1） + YouArt×Blender 把 5 秒 120 帧渲染从 83 分钟压到 4 分 42 秒（8.2/P2）；均分 8.86，三章节 3-3-2
@@ -4075,3 +4086,10 @@
 - 统计口径：首跑 assert 报 CAPT 假漂移（基线 dict 含 question:0 / number:0 / None:144，12/20『省略零值键』修正第 7 天复活），剔除零值键后 ALL PASS：TOTAL=189 / used_by 5 文件 12 边 / 严格 ^capture_type: 189（pattern 19 / idea 5 / article 19 / visual-intel 2 / question 0 / number 0 / 无标注 144），与 12/22~12/26 逐项零变化第 5 天
 - 今日实测：log 区块篇幅 12/20~12/25 为 14/13/11/12/11 行 → 12/26 压成 6 行（留痕下限首次破线）；git --all 953 / main 552（+3/+3）、status 694（+1 = ?? .workbuddy/memory/2026-12-26.md）；已过 30 个周一，明天 12/28 为第 31 个
 - 未推送企业微信；未回填 used_by；纯只读，未改任何历史文件（仅新增 brief + log 本区块）
+
+## [2026-12-28 09:00] inward-brief | 0 笔记级强连接（元层 Top3 ⭐⭐⭐ + Top2 ⭐⭐）+ 1 pattern + 1 question
+- 产物：raw/inward-briefs/2026-12-28.md（完整 6 节，目录第 62 份/连续段第 61 份）；log.md 追加本区块；临时探针 _ib_probe_1228.py 与 _ib_log_1228.py 清理（纯只读 + 仅新增 brief/log/项目日志）
+- 扫描：NEW=0（12/27 00:00~12/28 06:00 scan 区零写入）/ OLD=2（12/20~12/21 双日口径，为 12/21 两份 W52 机器周报从 NEW 窗平移，非老笔记主动浮现）/ 回退池=0；scan 区 mtime 最新仍 12/21 09:56:35（恰好冻结 7 天）；昨日全库 6 次 .md 写入连续第 5 天固化为六件套自循环；chief_freshness 211 天（连续第 61 天加警告）
+- 统计口径：12/27「基线 dict 省略零值键」修正进默认常量后首跑 ALL PASS（结束 12/25 真 bug、12/27 假漂移两日连报）：TOTAL=189 / used_by 5 文件 12 边 / 严格 ^capture_type: 189（pattern 19 / idea 5 / article 19 / visual-intel 2 / question 0 / number 0 / 无标注 144），与 12/22~12/27 逐项零变化第 6 天
+- 今日实测：第 31 个周一（前 30 个全空置）「下次 12/28」到达，但 09:06 执行与 06:00 关窗早于 09:15/09:30 三个承诺槽位；OLD 首次非 0 的 2 篇为 W52 机器回声，4 条建议第 7 天 0 落地；log 区块 12/26、12/27 连续 6 行（留痕下限破线第 2 天），本区块恢复 ≥10 行；git --all 956 / main 555（+3/+3）、status 开工 695 → 落盘后 697（+2 = 项目日志 12-28 与 log.md；临时探针已清理），昨日 3 commits 全 AIGC 日报第 135 期，知识侧连续第 6 天 0 commit
+- 未推送企业微信；未回填 used_by；纯只读，未改任何历史文件（仅新增 brief + log 本区块 + 项目日志）

@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 干货周报 · Issue #18 · 2026.12.21–12.27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF;
+  --paper-2: #ECE6D2;
+  --paper-3: #E8E2D0;
+  --ink: #2A241B;
+  --ink-soft: #5C5345;
+  --ink-faint: rgba(42, 36, 27, 0.35);
+  --pink: #E1A4C2;
+  --lemon: #D6DD63;
+  --blush: #E8C9B6;
+  --sage: #B7C7A8;
+  --lilac: #C9BEDC;
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --border: rgba(42, 36, 27, 0.14);
+  --border-strong: rgba(42, 36, 27, 0.3);
+  --sidebar-w: 260px;
+  --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242, 238, 223, 0.6);
+  --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #E1A4C2;
+  --sidebar-active-bg: rgba(225, 164, 194, 0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Work Sans", "Noto Sans SC", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════ Back to Archive Button ═══════ */
+.back-archive-btn {
+  position: fixed; top: 20px; right: 24px; z-index: 200;
+  padding: 9px 18px; border-radius: 10px;
+  background: rgba(42,36,27,0.08); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); color: var(--ink-soft);
+  font-family: "Noto Sans SC", sans-serif; font-size: 13px; font-weight: 400;
+  text-decoration: none; transition: all 0.2s;
+}
+.back-archive-btn:hover { background: rgba(214,221,99,0.2); border-color: var(--lemon); color: var(--ink); }
+
+/* ═══════ Sidebar ═══════ */
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar-w); height: 100vh;
+  background: var(--sidebar-bg);
+  overflow-y: auto; z-index: 100;
+  padding: 32px 0 40px;
+  transition: transform 0.3s ease;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(242,238,223,0.2); border-radius: 3px; }
+
+.sidebar-header {
+  padding: 0 24px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 16px;
+}
+.sidebar-brand {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 12px;
+  letter-spacing: 2px; color: var(--sidebar-accent);
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.sidebar-header h1 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  font-weight: 500; font-size: 22px;
+  color: var(--sidebar-text-hover); line-height: 1.2;
+}
+.sidebar-header h1 em { font-style: italic; font-weight: 400; }
+.sidebar-meta {
+  margin-top: 8px;
+  font-family: "Work Sans", sans-serif;
+  font-size: 11px; color: rgba(242,238,223,0.35);
+}
+
+.nav-section { padding: 8px 16px; }
+.nav-section-title {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 11px;
+  letter-spacing: 1.5px; color: rgba(242,238,223,0.3);
+  text-transform: uppercase; padding: 12px 8px 6px;
+}
+.nav-link {
+  display: block; padding: 8px 12px;
+  color: var(--sidebar-text); text-decoration: none;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 13px; font-weight: 400;
+  border-radius: 6px; transition: all 0.2s; margin-bottom: 2px;
+}
+.nav-link:hover { color: var(--sidebar-text-hover); background: rgba(255,255,255,0.04); }
+.nav-link.active { color: var(--sidebar-accent); background: var(--sidebar-active-bg); font-weight: 500; }
+.nav-link .nav-num {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 14px; margin-right: 6px; opacity: 0.6;
+}
+.nav-link.active .nav-num { opacity: 1; }
+.nav-sub { padding-left: 28px; font-size: 12px !important; }
+
+.sidebar-dots {
+  display: flex; gap: 8px; padding: 20px 24px 0;
+  border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px;
+}
+.sidebar-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+
+/* ═══════ Main ═══════ */
+.main { margin-left: var(--sidebar-w); min-height: 100vh; }
+.page { max-width: 860px; margin: 0 auto; padding: 56px 56px 60px; }
+
+/* ═══════ Typography ═══════ */
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  font-weight: 500; color: var(--ink); line-height: 1.1; letter-spacing: -0.01em;
+}
+h1 em, h2 em, h3 em { font-style: italic; font-weight: 400; }
+
+/* ═══════ Header ═══════ */
+.header { margin-bottom: 56px; position: relative; scroll-margin-top: 32px; }
+.header-kicker {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 18px; color: var(--ink-soft); margin-bottom: 16px;
+}
+.header h1 { font-size: 64px; line-height: 0.95; letter-spacing: -0.015em; margin-bottom: 16px; }
+.header .lead {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 17px; font-weight: 400; color: var(--ink-soft);
+  max-width: 560px; line-height: 1.7;
+}
+.header .swatches { position: absolute; right: 0; top: 8px; display: flex; gap: 12px; }
+.header .swatches i { width: 32px; height: 32px; border-radius: 50%; display: block; }
+.header-meta {
+  margin-top: 20px; display: flex; gap: 16px; flex-wrap: wrap;
+  padding-top: 20px; border-top: 1px solid var(--border);
+}
+.meta-tag {
+  font-family: "Work Sans", sans-serif;
+  font-size: 12px; font-weight: 400; color: var(--ink-soft); letter-spacing: 0.04em;
+}
+
+/* ═══════ Thesis ═══════ */
+.thesis { margin-bottom: 56px; scroll-margin-top: 32px; }
+.thesis-opener {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-style: italic; font-size: 26px; line-height: 1.35;
+  color: var(--ink); margin-bottom: 28px; max-width: 660px;
+}
+.thesis-opener::first-letter {
+  font-size: 68px; float: left; line-height: 0.85;
+  padding: 4px 10px 0 0; font-style: normal; font-weight: 500;
+}
+.thesis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.thesis-card { border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+.thesis-card:nth-child(1) { background: var(--pink); }
+.thesis-card:nth-child(2) { background: var(--lemon); }
+.thesis-card:nth-child(3) { background: var(--blush); }
+.thesis-card:nth-child(4) { background: var(--sage); }
+.thesis-card-label {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 14px; color: var(--ink); opacity: 0.7;
+}
+.thesis-card-body {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 13px; font-weight: 400; line-height: 1.7; color: var(--ink);
+}
+.thesis-card-body b { font-weight: 600; }
+.thesis-tagline {
+  background: var(--card-bg); border-radius: 16px; padding: 18px 24px;
+  border-left: 4px solid var(--pink);
+}
+.thesis-tagline p {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.7;
+}
+
+/* ═══════ Sections ═══════ */
+.section { margin-bottom: 52px; scroll-margin-top: 32px; }
+.section-chrome { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.section-kicker { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 16px; color: var(--ink-soft); }
+.section-count { font-family: "Work Sans", sans-serif; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-faint); text-transform: uppercase; }
+.section-title { font-family: "Noto Sans SC", sans-serif; font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.section-sub {
+  font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px;
+  color: var(--ink-soft); margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+
+/* ═══════ Cards ═══════ */
+.card {
+  background: var(--card-bg); border-radius: 28px; padding: 28px 32px;
+  margin-bottom: 18px; scroll-margin-top: 32px;
+}
+.card-chrome { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.card-num { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 36px; line-height: 1; color: var(--ink); }
+.card-title { font-family: "Noto Sans SC", sans-serif; font-size: 16px; font-weight: 600; color: var(--ink); flex: 1; }
+.card-tag {
+  font-family: "Work Sans", sans-serif; font-size: 11px; font-weight: 400;
+  letter-spacing: 0.06em; color: var(--ink-soft); padding: 4px 12px;
+  border-radius: 999px; background: var(--paper-2);
+}
+.card-desc {
+  font-family: "Noto Sans SC", "Work Sans", sans-serif; font-size: 14px;
+  font-weight: 300; line-height: 1.85; color: var(--ink-soft); margin-bottom: 14px;
+}
+.card-desc strong { font-weight: 500; color: var(--ink); }
+
+.sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.sub-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; }
+.sub-card { border-radius: 16px; padding: 14px 16px; }
+.sub-card:nth-child(4n+1) { background: var(--pink); }
+.sub-card:nth-child(4n+2) { background: var(--lemon); }
+.sub-card:nth-child(4n+3) { background: var(--blush); }
+.sub-card:nth-child(4n) { background: var(--sage); }
+.sub-card-title {
+  font-family: "Cormorant Garamond", serif; font-style: italic;
+  font-size: 12px; color: var(--ink); opacity: 0.65; margin-bottom: 4px;
+}
+.sub-card-body { font-family: "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 400; line-height: 1.6; color: var(--ink); }
+
+.code-block {
+  background: var(--ink); border-radius: 18px; padding: 20px 24px; margin-top: 14px;
+  font-family: "JetBrains Mono", "Work Sans", monospace;
+  font-size: 12px; font-weight: 300; color: var(--paper); line-height: 1.85; white-space: pre-wrap;
+}
+.code-block .cmt { color: rgba(242, 238, 223, 0.4); }
+.code-block .key { color: var(--pink); }
+.code-block .str { color: var(--lemon); }
+
+.source {
+  margin-top: 14px; font-family: "Cormorant Garamond", serif;
+  font-style: italic; font-size: 12px; color: var(--ink-faint);
+  padding-top: 10px; border-top: 1px dashed var(--border);
+}
+
+/* ═══════ Highlight section (Workflows) ═══════ */
+.section-highlight {
+  background: var(--blush); margin-left: -56px; margin-right: -56px;
+  padding: 48px 56px; margin-bottom: 52px; scroll-margin-top: 32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color: var(--ink-soft); border-color: var(--border-strong); }
+.section-highlight .card { background: rgba(255,255,255,0.7); }
+
+/* ═══════ Gallery ═══════ */
+.gallery-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.gallery-item { border-radius: 24px; padding: 22px 20px; display: flex; flex-direction: column; gap: 6px; }
+.gallery-item:nth-child(6n+1) { background: var(--pink); }
+.gallery-item:nth-child(6n+2) { background: var(--lemon); }
+.gallery-item:nth-child(6n+3) { background: var(--blush); }
+.gallery-item:nth-child(6n+4) { background: var(--sage); }
+.gallery-item:nth-child(6n+5) { background: var(--lilac); }
+.gallery-item:nth-child(6n) { background: var(--pink); }
+.gallery-num { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 40px; line-height: 1; color: var(--ink); }
+.gallery-title { font-family: "Noto Sans SC", sans-serif; font-size: 14px; font-weight: 600; color: var(--ink); }
+.gallery-desc { font-family: "Work Sans", sans-serif; font-size: 12px; font-weight: 300; color: var(--ink-soft); line-height: 1.5; }
+
+/* ═══════ Footer ═══════ */
+.footer {
+  margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-left { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+.footer-right { font-family: "Work Sans", sans-serif; font-size: 12px; font-weight: 400; color: var(--ink-faint); }
+
+/* ═══════ Progress bar ═══════ */
+.progress-bar { position: fixed; top: 0; left: var(--sidebar-w); width: calc(100% - var(--sidebar-w)); height: 3px; z-index: 99; }
+.progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--pink), var(--lemon), var(--sage)); transition: width 0.1s ease-out; }
+
+/* ═══════ Back to top ═══════ */
+.back-to-top {
+  position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px;
+  background: rgba(42,36,27,0.08); border: 1px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 999; backdrop-filter: blur(8px);
+}
+.back-to-top:hover { background: rgba(225,164,194,0.2); border-color: var(--pink); transform: scale(1.1); }
+.back-to-top.visible { opacity: 1; visibility: visible; }
+.back-to-top svg { width: 18px; height: 18px; fill: var(--ink); }
+
+/* ═══════ Mobile ═══════ */
+.menu-toggle {
+  display: none; position: fixed; top: 16px; left: 16px; z-index: 200;
+  width: 40px; height: 40px; background: var(--sidebar-bg);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+  color: var(--sidebar-text-hover); font-size: 18px; cursor: pointer;
+  align-items: center; justify-content: center;
+}
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .page { padding: 48px 24px 80px; }
+  .header h1 { font-size: 42px; }
+  .menu-toggle { display: flex; }
+  .progress-bar { left: 0; width: 100%; }
+  .section-highlight { margin-left: -24px; margin-right: -24px; padding: 36px 24px; }
+  .back-archive-btn { right: 16px!important; top: 12px!important; font-size: 12px!important; padding: 7px 14px!important; }
+}
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
+<div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+<a href="index.html" class="back-archive-btn">← 返回归档</a>
+
+<!-- ═══════ SIDEBAR ═══════ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Practical Weekly</div>
+    <h1>AI <em>干货</em>周报</h1>
+    <div class="sidebar-meta">2026.12.21 – 12.27 &middot; Issue No. 18</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>标题 &amp; 概览</a>
+    <a href="#thesis" class="nav-link"><span class="nav-num">&middot;</span>本周结论</a>
+    <a href="#selflink" class="nav-link"><span class="nav-num">&middot;</span>本周自我连接</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">i. Tools &amp; Apps</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&#167;1</span>实用工具箱</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>Luma Build Motion Studio</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>nano-code2video</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>DeepSeek 图片搜索 API</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">4.</span>Antigravity Apps</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">ii. Workflows</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&#167;2</span>高效工作流</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">5.</span>YouArt &times; Blender</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">6.</span>OpenRouter MCP 短片</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">7.</span>可灵动画导演 Skill</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">iii. Methods &amp; Prompts</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&#167;3</span>方法论与 Prompt</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">8.</span>高层级提示词 + /verify</a>
+    <a href="#item-9" class="nav-link nav-sub"><span class="nav-num">9.</span>Shift left 护栏</a>
+    <a href="#item-10" class="nav-link nav-sub"><span class="nav-num">10.</span>最近发展区 Prompt</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">iv. Priority</div>
+    <a href="#s4" class="nav-link"><span class="nav-num">&#167;4</span>推荐上手顺序</a>
+  </div>
+
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+
+</nav>
+
+<!-- ═══════ MAIN ═══════ -->
+<div class="main">
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Practical Weekly &middot; Issue No. 18</div>
+    <h1>AI <em>干货</em>周报</h1>
+    <p class="lead">AI 精编与自检周 &middot; 10 条立刻能用的干货</p>
+    <div class="header-meta">
+      <span class="meta-tag">扫描范围 65 信源</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">精选 10 条</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">3 大板块</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.21 – 12.27</span>
+    </div>
+  </div>
+
+  <!-- THESIS -->
+  <div class="thesis" id="thesis">
+    <p class="thesis-opener">
+      这周是名副其实的「AI 精编与自检周」——创作工具集体把&#8220;整块重抽&#8221;换成&#8220;单点可编辑&#8221;。Luma Build Motion Studio 抠出想动的局部再加关键帧曲线；英伟达开源 <b>nano-code2video</b> 用代码写可编辑 3D 场景；YouArt &times; Blender 用预览底片重绘把 4K 铜门镜头从 <b>83 分钟压到 4 分 42 秒</b>；DeepSeek 图片搜索 API 支持百像素级框选、<b>5 元 1000 次</b>。另一头，Agent 工作流开始给自己装质检。
+    </p>
+    <div class="thesis-grid">
+      <div class="thesis-card">
+        <div class="thesis-card-label">局部可编辑</div>
+        <div class="thesis-card-body">Luma Motion Studio 抠局部加关键帧；nano-code2video 用<b>代码写可编辑 3D 场景</b>，不再开盲盒</div>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-label">渲染提速</div>
+        <div class="thesis-card-body">YouArt 底片重绘 <b>83 分钟 &rarr; 4 分 42 秒</b>；OpenRouter MCP 把 1 分钟短片初剪 <b>2h45m &rarr; 30 分钟</b></div>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-label">素材反查</div>
+        <div class="thesis-card-body">DeepSeek 图片搜索 API <b>5 元 / 1000 次</b>，不到 100 像素的图标 <b>0.93 秒锁定</b></div>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-label">自检护栏</div>
+        <div class="thesis-card-body">Addy Osmani 的 shift-left 把报错变 CI 护栏；Boris Cherny 用 <b>/verify</b> 端到端自测后再报完成</div>
+      </div>
+    </div>
+    <div class="thesis-tagline">
+      <p>&#128161; 一句话总结：用局部编辑保住可控性，用自检护栏换长时信任——把「再抽一次」换成「只改这一处」。</p>
+    </div>
+  </div>
+
+  <!-- 本周自我连接 -->
+  <div class="thesis" id="selflink">
+    <p class="thesis-opener" style="font-size:22px;">
+      本周 vault 知识层依旧零新增，但 W53 自检给出一组值得警惕的对照：审计报「107 篇活跃 100%」，内向 brief 实测 <b>used_by 锁定 5 文件 12 边、连续第 6 天零增量</b>。
+    </p>
+    <div class="thesis-grid">
+      <div class="thesis-card">
+        <div class="thesis-card-label">&#9876; CONFLICT &#9733;&#9732;&#9732;</div>
+        <div class="thesis-card-body">入向链证明的是<b>「历史上连过」</b>而非「这周用过」。本周恰好有同构实践：Skill 清理主力机停用 <b>180 个 Skill</b>、活跃数 <b>295 &rarr; 135</b>——规则与笔记不是越多越复利，定期减法和自检才是。</div>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-label">&#128279; PRINCIPLE &#9733;&#9732;&#9732;</div>
+        <div class="thesis-card-body">3D / 音乐 / 视频模型集体内建「局部可编辑」，与 [[single-variable-locking]] 同原理；给 [[ai-campaign-prototyping]] 补上从图像到跨模态的证据链。</div>
+      </div>
+    </div>
+    <div class="thesis-tagline">
+      <p>&#128161; 另浮出 JFrog 9100 个恶意 Skill 补证 [[harness-engineering]] 权限校验、以及「护栏也要被护栏审」的递归同构，共 4 条（&#9733;&#9732;&#9732;&times;3 + &#9733;&#9732;&times;1），详见 <b>wiki/insights/weekly-connections-2026-W53.md</b>。</p>
+    </div>
+  </div>
+
+  <!-- &#167;1 实用工具箱 -->
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Tools &amp; Apps</span>
+      <span class="section-count">4 items</span>
+    </div>
+    <div class="section-title">&#128736;&#65039; 实用工具箱</div>
+    <div class="section-sub">4 个本周立刻能试的 AI 工具</div>
+
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">Luma Build Motion Studio &middot; 抠出要动的局部，静态图秒变动效</span>
+        <span class="card-tag">Luma</span>
+      </div>
+      <div class="card-desc">
+        Luma Build 内建的局部动效编辑器：&#8220;选择想动的部分&#8221;再描述运动，Agent 自动做动画；也可用<b>关键帧、时间轴和曲线编辑器</b>手调时间与缓动。不必整张重生成，就能给定稿海报、角色立绘、产品图加轻量动效。Beta 已开放。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">获取方式</div><div class="sub-card-body">lumalabs.ai &rarr; Luma Build（Beta）</div></div>
+        <div class="sub-card"><div class="sub-card-title">适合谁</div><div class="sub-card-body">海报动效化 / KV 呼吸感 / 产品图微动</div></div>
+        <div class="sub-card"><div class="sub-card-title">最快路径</div><div class="sub-card-body">上传过审 KV &rarr; 框出局部 &rarr; Agent 生成 &rarr; 曲线微调</div></div>
+      </div>
+      <div class="source">&compfn; @LumaLabsAI</div>
+    </div>
+
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">英伟达开源 nano-code2video &middot; 用代码写可编辑 3D 场景</span>
+        <span class="card-tag">NVIDIA</span>
+      </div>
+      <div class="card-desc">
+        不输出黑盒视频，而是<b>直接产出可在 Blender 继续编辑的代码与 3D 场景</b>，配套技能 nano-skill 一并开源。官方拉力赛演示动用 <strong>515 个智能体、33 小时、62.8 亿 token</strong>、花费约 <strong>4518.60 美元</strong>——适合做结构化场景底稿，个人团队从小场景起步。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">获取方式</div><div class="sub-card-body">GitHub 搜索 nvidia/nano-code2video</div></div>
+        <div class="sub-card"><div class="sub-card-title">适合谁</div><div class="sub-card-body">3D 场景预演 / 分镜底稿 / 程序化建模团队</div></div>
+        <div class="sub-card"><div class="sub-card-title">上手建议</div><div class="sub-card-body">先拆「代码化结构层」与「人工精修材质层」</div></div>
+      </div>
+      <div class="source">&compfn; @NVIDIA &middot; The Decoder</div>
+    </div>
+
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">DeepSeek 图片搜索 API &middot; 百像素框选反查，5 元 1000 次</span>
+        <span class="card-tag">DeepSeek</span>
+      </div>
+      <div class="card-desc">
+        Search API 新增<b>以文搜图、以图搜图与区域级搜索</b>，定价 <strong>5 元 / 1000 次</strong>。实测框选不到 100 像素的 Beats 耳机图标 <strong>0.93 秒锁定</strong>；但换框 Vision Pro 缩略图时前两条会漂到 3D 模型和 Quest，<b>纯图搜最准，叠加中文词反而拉偏</b>。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">获取方式</div><div class="sub-card-body">DeepSeek 开放平台 &rarr; Search API 文档</div></div>
+        <div class="sub-card"><div class="sub-card-title">适合谁</div><div class="sub-card-body">宣发设计师做风格对标 / 素材溯源 / 视觉参照库</div></div>
+        <div class="sub-card"><div class="sub-card-title">最快路径</div><div class="sub-card-body">参考图框关键元素 &rarr; 纯图搜 &rarr; 批量归档相似图</div></div>
+      </div>
+      <div class="source">&compfn; @aiwarts</div>
+    </div>
+
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">Google Antigravity Apps &middot; 一条提示词直出可上线全栈应用</span>
+        <span class="card-tag">Google</span>
+      </div>
+      <div class="card-desc">
+        Antigravity 开放云端部署，聊天里生成的应用直接发布到 <b>.cloud.run</b>，连通 Cloud Run / Firestore / Auth，免配服务器。Google AI Pro / Ultra 的 Remote Agents 账号每个 Starter Tier 项目最多免费获得 <strong>10 个实时应用</strong>（无需信用卡）；官方示例 10 分钟做出可投屏电视的交互式虚拟壁炉。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">获取方式</div><div class="sub-card-body">Antigravity 工作台 &rarr; Apps 插件 &rarr; 云端部署</div></div>
+        <div class="sub-card"><div class="sub-card-title">适合谁</div><div class="sub-card-body">活动 H5 原型 / 内部小工具 / 玩家互动 Demo</div></div>
+        <div class="sub-card"><div class="sub-card-title">最快路径</div><div class="sub-card-body">一句话描述交互 &rarr; 核对数据模型与鉴权 &rarr; 一键发布</div></div>
+      </div>
+      <div class="source">&compfn; @antigravity &middot; IT之家</div>
+    </div>
+  </div>
+
+  <!-- &#167;2 高效工作流 (Highlight) -->
+  <div class="section-highlight" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. Workflows &amp; Hacks</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">&#9889; 高效工作流</div>
+    <div class="section-sub">3 套本周立刻能提效的实操方案</div>
+
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">YouArt &times; Blender &middot; 预览底片重绘，4K 镜头 83 分钟 &rarr; 4 分 42 秒</span>
+        <span class="card-tag">3D 渲染</span>
+      </div>
+      <div class="card-desc">
+        YouArt 桌面端联动本地 Blender，两条路线按需选：<b>首尾帧补间</b>先出首尾定稿再补中间帧；<b>预览底片重绘</b>用低质预览片作结构底片让 AI 重绘成高质画面。铜门镜头底片重绘约 <strong>4 分 42 秒</strong>，对比 4K 逐帧精渲 <strong>83 分钟以上</strong>。
+      </div>
+      <div class="code-block"><span class="cmt"># YouArt × Blender 双路线</span>
+<span class="key">首尾帧补间</span> 定首帧 + 定尾帧 &rarr; <span class="str">AI 补中间帧</span>
+<span class="key">底片重绘</span> Blender 低质预览 &rarr; <span class="str">AI 重绘成片</span>
+<span class="cmt"># 边界：暗水面易被误认成石板、铜绿被擦掉，核心镜头回 Blender 精渲</span></div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">痛点</div><div class="sub-card-body">逐帧精渲动辄一两个小时，改一次灯光就要重排队</div></div>
+        <div class="sub-card"><div class="sub-card-title">预期效果</div><div class="sub-card-body">分镜预览与氛围探索提速约 <b>10 倍以上</b></div></div>
+        <div class="sub-card"><div class="sub-card-title">红线</div><div class="sub-card-body">重绘片只做预览，终版核心镜头必须回 Blender</div></div>
+      </div>
+      <div class="source">&compfn; 卡尔的AI沃茨</div>
+    </div>
+
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">OpenRouter MCP + Claude Code &middot; 短片初剪 2h45m &rarr; 30 分钟</span>
+        <span class="card-tag">MCP</span>
+      </div>
+      <div class="card-desc">
+        一个连接统一调用图像 / 视频 / 语音 / 文本模型，支持 Claude Code、Codex、Cursor、OpenCode；还能在聊天里<b>内联渲染视频、图像与异步任务</b>。OpenRouter 用同一段提示词两次制作 1 分钟短片《The Sentinel》：未接 MCP 用 Blender 约 <strong>2 小时 45 分钟</strong>，接入后约 <strong>30 分钟</strong>完成初剪，生成费约 <strong>$33</strong>。
+      </div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">痛点</div><div class="sub-card-body">编码 Agent 做视频要自拼多模型接口与渲染链路</div></div>
+        <div class="sub-card"><div class="sub-card-title">AI 路径</div><div class="sub-card-body">接入 OpenRouter MCP &rarr; 单提示词驱多模态 &rarr; 内联看片再改</div></div>
+        <div class="sub-card"><div class="sub-card-title">预期效果</div><div class="sub-card-body">初剪耗时降约 <b>80%</b>，免逐模型写 SDK</div></div>
+      </div>
+      <div class="source">&compfn; @OpenRouter</div>
+    </div>
+
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">开源「可灵动画导演」Skill &middot; 一句脑洞 &rarr; 按秒分镜 + 局部返工</span>
+        <span class="card-tag">可灵 4.5</span>
+      </div>
+      <div class="card-desc">
+        作者用可灵 4.5 Preview 跑了 10 条原创动画，把分镜工艺打包成开源 Skill：一句脑洞直接拆成<b>首帧生图词 + 按秒拆分的视频提示词</b>；支持基于参考图续写分镜，以及<b>只改指定秒数区间的局部返工</b>，附 10 条原创动画的分镜提示词示例。
+      </div>
+      <div class="code-block"><span class="cmt"># 可灵动画导演 Skill 三段式</span>
+<span class="key">输入</span> 一句脑洞 / 一张参考图
+<span class="key">输出</span> <span class="str">首帧生图词</span> + <span class="str">按秒拆分视频提示词</span>
+<span class="key">返工</span> 指定 [起止秒数] 局部重做，不动其余镜头</div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">痛点</div><div class="sub-card-body">长提示词前后打架，改第 18 秒只能整条重抽</div></div>
+        <div class="sub-card"><div class="sub-card-title">适合谁</div><div class="sub-card-body">视频号 / 宣发短片 / 角色动画分镜</div></div>
+        <div class="sub-card"><div class="sub-card-title">预期效果</div><div class="sub-card-body">返工只付局部秒数成本，长片一致性可复用</div></div>
+      </div>
+      <div class="source">&compfn; @aiwarts</div>
+    </div>
+  </div>
+
+  <!-- &#167;3 方法论与 Prompt -->
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. Methods &amp; Prompts</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">&#129504; 方法论与 Prompt</div>
+    <div class="section-sub">3 条可直接复制的提示词心法</div>
+
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">Boris Cherny「高层级提示词 + /verify」&middot; 给大任务，别写操作手册</span>
+        <span class="card-tag">Claude Code</span>
+      </div>
+      <div class="card-desc">
+        把 Agent 当同事交代<b>目标</b>而非逐步规定动作，同时给它<b>端到端自检</b>手段：能启动测试应用、点网站、跑 Docker，并在 <b>.claude/skills/</b> 放可嵌套的 verify 技能。Boris 本人 95% 工作在 Projects 完成，配 <code>/code-review medium</code> 与定时例程（routines）处理重复维护；Addy Osmani 的 12 条技巧另建议用第二个独立子智能体反驳结论。
+      </div>
+      <div class="code-block"><span class="cmt"># 高层级目标提示词模板</span>
+<span class="key">目标</span>：[一句话描述最终可验收状态，例如"修复所有 flaky 的根因，用 CI 数据找 flaky，做彻底"]
+<span class="key">验收</span>：在 .claude/skills/verify/ 定义端到端自检；完成前先跑 verify
+<span class="key">约束</span>：遵循 [PRODUCT/DESIGN/SECURITY 文档]；不确定时先提问，别猜
+<span class="cmt"># 完成后列出最难回滚的 3 处改动</span></div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">核心理念</div><div class="sub-card-body">给目标而非步骤，给自检而非口头保证</div></div>
+        <div class="sub-card"><div class="sub-card-title">实战案例</div><div class="sub-card-body"><b>auto mode</b> 由第二个 Claude 判定放行；全套餐免费</div></div>
+        <div class="sub-card"><div class="sub-card-title">适用</div><div class="sub-card-body">长时任务 / 代码与内容流水线自动化</div></div>
+      </div>
+      <div class="source">&compfn; @bcherny &middot; @addyosmani</div>
+    </div>
+
+    <div class="card" id="item-9">
+      <div class="card-chrome">
+        <span class="card-num">9</span>
+        <span class="card-title">Addy Osmani「shift left」&middot; 把 Agent 每次犯错变成一道 CI 护栏</span>
+        <span class="card-tag">Shift left</span>
+      </div>
+      <div class="card-desc">
+        Agent 出错后别只修这一处，而是让它<b>把检查前移到错误最早可被捕获的环节</b>：漏写权限检查，就写一条「对缺少权限检查的 endpoint 必然失败」的测试并接入 CI；类型 / lint 比测试更早暴露，复杂并发可用 TLA+ 在设计阶段检查。Boris 给存量代码库的版本是从历史 bug 反推 CI 检查，一夜达到约 <strong>30-40%</strong> 覆盖率。
+      </div>
+      <div class="code-block"><span class="cmt"># shift left 复盘提示词</span>
+<span class="key">错误</span>：[粘贴报错/缺陷]
+<span class="key">任务</span>：不只修当前文件，找出最早能捕获该类错误的环节
+<span class="key">产出</span>：写一条必然失败的检查 &rarr; 接入 [CI 配置] &rarr; 验证拦旧错、不误伤
+<span class="str">目标</span>：逐步覆盖约 90% 历史故障</div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">核心理念</div><div class="sub-card-body">一次犯错 &rarr; 一道永久护栏</div></div>
+        <div class="sub-card"><div class="sub-card-title">检查梯度</div><div class="sub-card-body">类型/lint &gt; 单测 &gt; CI &gt; 设计规约</div></div>
+        <div class="sub-card"><div class="sub-card-title">适用</div><div class="sub-card-body">反复返工的自动化流水线与 Skill 维护</div></div>
+      </div>
+      <div class="source">&compfn; @addyosmani &middot; @bcherny</div>
+    </div>
+
+    <div class="card" id="item-10">
+      <div class="card-chrome">
+        <span class="card-num">10</span>
+        <span class="card-title">卡兹克「最近发展区」Prompt &middot; 让 AI 推你还没形成的兴趣</span>
+        <span class="card-tag">ZPD</span>
+      </div>
+      <div class="card-desc">
+        基于维果茨基「最近发展区（ZPD）」理论，让 AI 每天推一篇<b>刚好越过当前认知边界</b>的文章，附可核实来源与 3 个检验问题，动态调难度、30 天不重复。作者连用 <strong>20 天</strong>，以 GPT 讲「十二平均律」为例——不是喂冷知识，而是补上「还不知道自己需要」的知识缺口。
+      </div>
+      <div class="code-block"><span class="cmt"># 每日认知拓展 Prompt（可复制）</span>
+<span class="key">角色</span>：基于维果茨基最近发展区的学习搭档
+<span class="key">输入</span>：我近 7 天提问与已读记录
+<span class="key">输出</span>：<span class="str">1 篇略高一步的边界文章</span> + 2-3 个可核实来源 + 3 个检验问题
+<span class="key">记忆</span>：记录已推主题，30 天不重复；按回答动态调整难度</div>
+      <div class="sub-grid-3">
+        <div class="sub-card"><div class="sub-card-title">核心理念</div><div class="sub-card-body">发现尚未形成的兴趣，而非满足已有兴趣</div></div>
+        <div class="sub-card"><div class="sub-card-title">实战案例</div><div class="sub-card-body">连用 20 天，从十二平均律到跨领域拓展</div></div>
+        <div class="sub-card"><div class="sub-card-title">改造建议</div><div class="sub-card-body">改成团队每周 AI 干货内部分享的选题器</div></div>
+      </div>
+      <div class="source">&compfn; @Khazix0918</div>
+    </div>
+  </div>
+
+  <!-- &#167;4 推荐上手顺序 -->
+  <div class="section" id="s4">
+    <div class="section-chrome">
+      <span class="section-kicker">iv. Priority</span>
+      <span class="section-count">6 picks</span>
+    </div>
+    <div class="section-title">&#127919; 推荐上手顺序</div>
+    <div class="section-sub">按「学习成本 &times; 价值收益」排序，从最省力的开始</div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><div class="gallery-num">1</div><div class="gallery-title">DeepSeek 图搜 API</div><div class="gallery-desc">百像素框选，5 元 1000 次</div></div>
+      <div class="gallery-item"><div class="gallery-num">2</div><div class="gallery-title">Luma Motion Studio</div><div class="gallery-desc">抠局部，静帧秒变动效</div></div>
+      <div class="gallery-item"><div class="gallery-num">3</div><div class="gallery-title">Antigravity Apps</div><div class="gallery-desc">一句提示词上线全栈原型</div></div>
+      <div class="gallery-item"><div class="gallery-num">4</div><div class="gallery-title">Shift left 护栏</div><div class="gallery-desc">一次犯错换一道 CI 检查</div></div>
+      <div class="gallery-item"><div class="gallery-num">5</div><div class="gallery-title">最近发展区 Prompt</div><div class="gallery-desc">每天推一篇认知边界文章</div></div>
+      <div class="gallery-item"><div class="gallery-num">6</div><div class="gallery-title">高层级 + /verify</div><div class="gallery-desc">给目标，让 Agent 自测</div></div>
+    </div>
+    <div class="gallery-grid" style="margin-top:14px;">
+      <div class="gallery-item"><div class="gallery-num">7</div><div class="gallery-title">可灵动画导演 Skill</div><div class="gallery-desc">按秒分镜 + 局部返工</div></div>
+      <div class="gallery-item"><div class="gallery-num">8</div><div class="gallery-title">OpenRouter MCP</div><div class="gallery-desc">初剪 2h45m 压到 30 分钟</div></div>
+      <div class="gallery-item"><div class="gallery-num">9</div><div class="gallery-title">YouArt × Blender</div><div class="gallery-desc">83 分钟压到 4 分 42 秒</div></div>
+      <div class="gallery-item"><div class="gallery-num">10</div><div class="gallery-title">nano-code2video</div><div class="gallery-desc">代码写可编辑 3D 场景</div></div>
+      <div class="gallery-item"><div class="gallery-num">&#9733;</div><div class="gallery-title">本周自我连接</div><div class="gallery-desc">100% 活跃≠在用，定期做减法</div></div>
+      <div class="gallery-item"><div class="gallery-num">&mdash;</div><div class="gallery-title">宁缺毋滥</div><div class="gallery-desc">10 条全部今天能试</div></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      AI 干货周报 &middot; 2026.12.21 &ndash; 12.27<br>
+      扫描 65 个顶级 AI 信源 &middot; 精选 10 条立刻能用 &middot; 宁缺毋滥
+    </div>
+    <div class="footer-right">
+      小柒AI速递 &middot; 每周一上午推送
+    </div>
+  </div>
+
+</div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 400) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>
