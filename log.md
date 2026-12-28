@@ -1,5 +1,15 @@
 # 操作日志 | Operation Log
 
+## [2026-12-28 10:12] AIGC 每日速报 · 2026.12.28（第 136 期 · 五阶段全链路）
+
+- **阶段 1 采集**：AI HOT 新端点 `mode=all&window=24h` 单页 81 条即 `hasMore=false`（覆盖 12-27T02:15Z→12-28T01:29Z 完整 24h）+ 12 轮中英 WebSearch 定向核实；候选 ≥25 条，8 条全部来自 12-27/28 官方发布或权威报道。
+- **阶段 2 MD**：`raw/daily-reports/AIGC_Daily_Report_20261228.md`（8 概览短标题 + 8 详情校验全过，评分 70.9÷8=8.86）。主线「**智能体的钥匙、密码与署名，同一天被重新清点**」：Mistral Vibe 沙箱入侵 50 天后才通知（9.5/P0，hero）+ 50 余家中国支付机构银企直连遭 AI 攻破、金蝶用友急令断电（9.3/P0）+ 谷歌 Gemini Carbon/Neon 密码分析护栏（9.1/P0）+ OpenAI 完整强 BSD 猜想 8 篇 2478 页（9.0/P0）+ Google AI Studio 免费部署开放外部 Agent（8.8/P1）+ 三星废除软件认证转向 AI 应用能力（8.6/P1）+ Perplexity 开源编排模型免单至 1/31（8.4/P1）+ Higgsfield Genkai 视频转动漫接入 Claude MCP（8.2/P2）。查重剔除第 135 期 8 条全量及 BSD 弱形式、广州互联网法院 8 月旧案、Claude Code /loop 等滞后/重复候选。
+- **阶段 3 H5 + 归档**：`docs/ai-daily/ai-daily-card-20261228-toc.html`（33345B / 8 卡 / 3 章节 / 12 项校验全过）；归档首页 DATA 顶部追加（eval 185 条，top1=12-28，url 字段与 8 个 tags 齐备）；commit `94a2fd1` push 成功。
+- **阶段 4 URL 200 强校验**：跨日对照 12-27 H5 与 index 均 200 → 今日首轮 404（Pages run `52207497114` in_progress）→ `gh run watch` 部署完成后第 2 轮 200，线上本地均 33345B **0 字节差**；WebFetch 二次确认 title / 第 136 期 / 8 卡 / lead / 编辑点评 / 返回归档全在。
+- **阶段 5 海报 + 推群**：`publish-ai-daily-poster.js --date 20261228` 一条龙（480.5KB / 1440×1920，Pages 第 7 次检测 200，ViewImage 确认与 H5 同源暖纸底/四色点/粉 Hero/Cormorant 斜体序号/半透白卡）；commit `130ea0a` push 成功；markdown_v2 单条 209 字节推送 **3/3 群全成功**（群 A + 群 B + 竞品视觉日报群）。海报顶栏均分 8.9 为生成器取整、MD 真实 8.86，tagline 固定长度截断，均属展示差异不阻断。
+
+---
+
 ## [2026-12-28 09:46] 周一 vault 自检 + AI 干货周报 Issue #18（W53 · 全链路）
 
 - **Phase 0.1 weekly-audit**：wiki/ 根 107 篇，结构活跃 **107（100%）**，新标 REVIEW **0**，归档 **0**，_archive/ 累计 12。⚠️ 口径警示：入向链为 10-26 存量静态边，内向 brief 实测 `used_by` 5 文件 12 边连续第 6 天零增量、CHIEF 211 天未更新——**结构健康≠使用健康**。顺手修复 [[constraints-as-leverage]] / [[INDEX-by-type]] 空 `review_flagged` 字段为 `null`。报告 `wiki/insights/weekly-audit-2026-W53.md`。
