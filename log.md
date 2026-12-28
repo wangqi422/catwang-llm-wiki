@@ -6,8 +6,9 @@
 - **Phase 0.2 connection-surface**：过去 7 天 wiki/ 与 raw/work/ 知识层零新增，改从 7 期 AIGC 日报 + 8 篇 inward-brief 切入，入选 **4 条**（⭐⭐⭐×3 + ⭐⭐×1）：① PRINCIPLE 局部可编辑与 [[single-variable-locking]] 同原理；② CONFLICT 审计 100% 健康 vs used_by 连续 6 天零增量；③ EVIDENCE JFrog 9100 恶意 Skill + DeepMind 执行前判定补证 [[harness-engineering]]；④ PATTERN 护栏递归 ⭐⭐ [需确认]。报告 `wiki/insights/weekly-connections-2026-W53.md`，关键发现已插入周报 MD「本周自我连接」。
 - **Phase 1-2 采集与 MD**：AI HOT `mode=all&window=7d` 12 页 1200 条 + 3 轮中英 WebSearch；精选 **10 条**（4/3/3，主题「**AI 精编与自检周**」），与 W52 零重复。MD：`raw/daily-reports/AI_Practical_Weekly_Report_20261227.md`。
 - **Phase 3 TOC H5**：`docs/ai-daily/ai-weekly-card-20261227-toc.html`（42936B / 10 卡 / 3 章节 / 侧边栏粉高亮 / div 260:260）；`.back-archive-btn` + 字面 `← 返回归档` grep 强校验通过，无废弃 `.archive-fab`。
-- **Phase 4**：归档首页 `docs/ai-daily/index.html` DATA 顶部追加；git push；URL 200 验证；企微极简推送。
-  - 推送文案：`📋 AI 干货周报 · 2026.12.21–12.27（Issue #18）` + `🔥 本周主题「AI 精编与自检周」：Luma Motion Studio 抠局部动效、英伟达 nano-code2video 用代码写可编辑 3D、YouArt×Blender 83 分钟压到 4 分 42 秒、DeepSeek 图搜 5 元 1000 次；Agent 侧 shift-left 护栏 + /verify 自测。10 条今天能试的干货。` + `👉 [查看完整周报](https://wangqi422.github.io/catwang-llm-wiki/docs/ai-daily/ai-weekly-card-20261227-toc.html)`
+- **Phase 4**：归档首页 `docs/ai-daily/index.html` DATA 顶部追加；git push（`be10322` + `b5fd94b` 修正星标实体）；URL 200 强校验通过（Pages run 52205205475 / 52205338021 部署完成，线上 42936B 与本地一致）。
+- **⚠️ 企微推送受阻**：经大圆检索确认两个日常 AI 日报接收群「咖啡不苦」「AI汪汪小分队」，但发送操作在审批环节等待超时被自动取消，两群均未收到；按路由规则未改走 webhook 兜底，且 agent 明确提示不要重试。待用户在交互界面完成审批后补推极简文案：
+  - `📋 AI 干货周报 · 2026.12.21–12.27（Issue #18）` + `🔥 本周主题「AI 精编与自检周」：Luma Motion Studio 抠局部动效、英伟达 nano-code2video 用代码写可编辑 3D、YouArt×Blender 83 分钟压到 4 分 42 秒、DeepSeek 图搜 5 元 1000 次；Agent 侧 shift-left 护栏 + /verify 自测。10 条今天能试的干货。` + `👉 [查看完整周报](https://wangqi422.github.io/catwang-llm-wiki/docs/ai-daily/ai-weekly-card-20261227-toc.html)`
 
 ---
 
