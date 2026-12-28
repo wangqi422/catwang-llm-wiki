@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.28</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.28 &middot; 星期一 &middot; 第 136 期 &middot; 8 条速报</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">i. Mistral 沙箱 · 银企直连 · Gemini 护栏</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>🛡️ 钥匙 · 签名 · 底线</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>50 天后才通知</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>银企直连被 AI 攻破</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>禁止破解主流加密</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">ii. 强 BSD · AI Studio · 三星认证</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>🔬 证明 · 部署 · 重定义</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">4.</span>6 天从弱到强</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">5.</span>不挑工具免费上线</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">6.</span>编程认证退场</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">iii. Perplexity 编排免单 · Higgsfield Genkai</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🎨 降本 · 转绘</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">7.</span>编排模型免单至 1/31</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">8.</span>任意视频转动漫</a>
+  </div>
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.28 &middot; Mon &middot; Issue 136</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>智能体的钥匙、密码与署名，同一天被重新清点</strong> —— <strong>钥匙线</strong>Mistral 确认 Vibe 云沙箱 11 月遭入侵却隔 50 天才通知，50 余家中国支付机构银企直连被 AI 攻破、金蝶用友急令断电，谷歌给 Gemini Carbon / Neon 装上密码分析护栏；<strong>证明线</strong>OpenAI 六天把 BSD 猜想从秩版本推到完整强形式，8 篇 2478 页连 Lean 代码一起放出；<strong>降本线</strong>Google AI Studio 把免费部署向 Codex、Claude Code 敞开，三星废除 13 年编程认证转向 AI 应用能力，Perplexity 开源编排模型免单至 1 月底，Higgsfield Genkai 让任意视频一键转动漫</p>
+    <div class="header-meta">
+      <span class="meta-tag">🛡️ 钥匙 · 签名 · 底线</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🔬 证明 · 部署 · 重定义</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🎨 降本 · 转绘</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.28 &middot; 第 136 期</span>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Mistral 沙箱 · 银企直连 · Gemini 护栏</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🛡️ 钥匙 · 签名 · 底线</div>
+    <div class="section-sub">智能体的凭据、支付通道与密码边界，在同一天被重新清点</div>
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">50 天后才通知：Mistral Vibe 沙箱遭入侵</span>
+        <span class="card-tag">🛡️ 海外 / AI 安全 / P0</span>
+      </div>
+      <div class="card-desc">法国 AI 公司 <strong>Mistral AI</strong> 于 <strong>12 月 27 日</strong>正式证实，其 <strong>Vibe</strong> 系列（Vibe Code / Vibe Work）AI 智能体的云端临时沙箱在 <strong>11 月 3 日、4 日</strong>遭未授权第三方访问，事件数小时内得到控制，但直到 <strong>12 月 24 日</strong>才邮件通知客户——<strong>间隔约 50 天</strong>。受影响的是当时活跃、数量有限的沙箱，可能存有 GitHub 源码、上传文档、对话记录及登录凭据、<strong>API 密钥与身份验证令牌</strong>。Mistral 已停用全部受影响工作区、撤销被盗凭据并联合主管部门独立调查，但无法确认各环境具体存储内容，建议客户全面轮换密钥</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">入侵窗口</div><div class="data-value">11.03–11.04</div></div>
+        <div class="data-chip"><div class="data-label">通知延迟</div><div class="data-value">约 50 天</div></div>
+        <div class="data-chip"><div class="data-label">可能波及</div><div class="data-value">源码 / API 密钥</div></div>
+        <div class="data-chip"><div class="data-label">公司估值</div><div class="data-value">210 亿欧元</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">银企直连被 AI 攻破：50 余家支付机构中招</span>
+        <span class="card-tag">🇨🇳 国内 / AI 网攻 / P0</span>
+      </div>
+      <div class="card-desc">12 月 27 日多家支付机构证实近日遭攻击：据财新报道，<strong>50 多家第三方支付机构</strong>的<strong>银企直连业务端口</strong>结算账户遭黑客借助 AI 工具入侵，个别企业被盗划<strong>数百万元</strong>，最近一波发生在 <strong>12 月 24 日夜间</strong>，为 9 月末全球 AI 攻金融潮以来<strong>首个确认的中国大陆案例</strong>。攻击者不碰银行核心系统，而是渗透企业 ERP / OA 修改代码、调用直连接口下发合法签名划款指令，无人值守自动签名绕过 U 盾复核；<strong>金蝶</strong>急令网银二次审核并罕见发布「前置机立即断网关机」指引，<strong>用友</strong>随后跟进</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">波及机构</div><div class="data-value">50+ 家</div></div>
+        <div class="data-chip"><div class="data-label">单案损失</div><div class="data-value">数百万元</div></div>
+        <div class="data-chip"><div class="data-label">攻击入口</div><div class="data-value">企业 ERP / OA</div></div>
+        <div class="data-chip"><div class="data-label">厂商动作</div><div class="data-value">金蝶 / 用友断电</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">禁止破解主流加密：Gemini 上线密码分析护栏</span>
+        <span class="card-tag">🔬 海外 / 政策护栏 / P0</span>
+      </div>
+      <div class="card-desc">12 月 27 日 <strong>Google DeepMind</strong> 更新《生成式 AI 禁用政策》，明确<strong>禁止用其模型削弱广泛部署的加密体系安全性</strong>，并开始在最新 <strong>Gemini Carbon 与 Neon</strong> 上分批部署<strong>密码分析防护</strong>：阻止破解主流加密方案、动摇密码学底层困难性假设或缩小计算复杂度类差距。决定是在与美国政府官员、防御方沟通后作出的，背景是 NSA 等三机构 12 月 2 日联合呼吁加快向后量子密码迁移。防御性安全、PQC 迁移、教学与数学证明仍可使用，谷歌承认攻防两用可能误拒；摩根大通已力争 2027 年 7 月 1 日前在部分业务落实新保护</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">适用模型</div><div class="data-value">Carbon / Neon</div></div>
+        <div class="data-chip"><div class="data-label">禁用范围</div><div class="data-value">削弱主流加密</div></div>
+        <div class="data-chip"><div class="data-label">保留场景</div><div class="data-value">PQC / 防御 / 教学</div></div>
+        <div class="data-chip"><div class="data-label">银行节奏</div><div class="data-value">2027.07.01</div></div>
+      </div>
+    </div>
+</div>
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. 强 BSD · AI Studio · 三星认证</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🔬 证明 · 部署 · 重定义</div>
+    <div class="section-sub">机器可验证的证明往前跨一步，部署与人才评价的门槛往下移一层</div>
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">6 天从弱到强：OpenAI 放出完整 BSD 证明</span>
+        <span class="card-tag">🇺🇸 海外 / AI 数学 / P0</span>
+      </div>
+      <div class="card-desc">12 月 27 日 Greg Brockman 转引官方数学仓库 <strong>openai/math</strong> 圣诞更新（12 月 25 日 commit 5fb5af0）：内部未公开模型一次放出<strong>第 387 族 8 篇预印本、约 2478 页</strong>，宣称<strong>完整证明数域上任意阿贝尔簇的 BSD 猜想</strong>——不仅零点阶等于 Mordell–Weil 秩，还给出<strong>首项系数精确等于 BSD 预测值</strong>的完整公式，距 12 月 19 日弱形式仅 <strong>6 天</strong>。配套放出《Synthetic arithmetic cohomology》I–IV 与 StrongBSD.lean 等 Lean 文件，约 42% 主结果已配形式化证明；MIT 的 Andrew Sutherland 已就 11 组命题展开 <strong>88 项独立机器检查</strong>，但同行评审与百万美元悬赏仍未落地</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">手稿规模</div><div class="data-value">8 篇 / 2478 页</div></div>
+        <div class="data-chip"><div class="data-label">推进间隔</div><div class="data-value">6 天</div></div>
+        <div class="data-chip"><div class="data-label">机器核验</div><div class="data-value">88 项检查</div></div>
+        <div class="data-chip"><div class="data-label">官方定位</div><div class="data-value">原始研究数据</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">不挑工具免费上线：AI Studio 开放外部 Agent 部署</span>
+        <span class="card-tag">🇺🇸 海外 / 开发平台 / P1</span>
+      </div>
+      <div class="card-desc">北京时间 12 月 28 日 01:22，Google AI Studio 负责人 <strong>Logan Kilpatrick</strong> 预告：开发者很快可用任意编程智能体——点名 <strong>Antigravity、Codex、Claude Code、Open Code</strong> 等——<strong>完全免费地一键部署应用到 Google AI Studio</strong>，并确认提供 CLI 入口，目前处于<strong>早期体验测试</strong>。此前 12 月 15 日谷歌已把 Cloud Starter Tier 免费托管上限从 2 个提到 <strong>10 个全栈应用</strong>：免绑卡、自动配 Cloud Run / Firestore / Google 登录，但单服务限一实例、闲置缩容到零，Workspace 与曾有付费账单的账号不符合资格。正式开放日期、额度与框架支持尚未公布</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">点名智能体</div><div class="data-value">4+ 家</div></div>
+        <div class="data-chip"><div class="data-label">现行免费额</div><div class="data-value">10 个应用</div></div>
+        <div class="data-chip"><div class="data-label">托管底座</div><div class="data-value">Cloud Run</div></div>
+        <div class="data-chip"><div class="data-label">当前阶段</div><div class="data-value">早期测试</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">编程认证退场：三星评价转向 AI 应用能力</span>
+        <span class="card-tag">🇰🇷 海外 / 组织变革 / P1</span>
+      </div>
+      <div class="card-desc">据韩媒 <strong>Money Today</strong> 12 月 27 日报道，三星电子将于<strong>本月底废除自 2013 年引入的内部软件能力认证考试</strong>，员工能力认定标准从编程熟练度转向<strong>AI 应用能力</strong>。原考试分进阶级、专业级与专家级，专业级与专家级员工每月可领 <strong>20 万–50 万韩元</strong>津贴；已获认证者资格与津贴保留，正在备考者失去津贴机会，专家级员工自明年起纳入绩效评价。三星今年已把 AI 转型成果纳入组长及以上与高管考核，并自 6 月起允许 DX 部门使用 ChatGPT、Gemini、Claude 等外部生成式 AI，直接背景是 AI 已承担大量代码编写与纠错工作</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">认证沿革</div><div class="data-value">2013–2026</div></div>
+        <div class="data-chip"><div class="data-label">原津贴</div><div class="data-value">20–50 万韩元/月</div></div>
+        <div class="data-chip"><div class="data-label">新标准</div><div class="data-value">AI 应用能力</div></div>
+        <div class="data-chip"><div class="data-label">存量处理</div><div class="data-value">资格津贴保留</div></div>
+      </div>
+    </div>
+</div>
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. Perplexity 编排免单 · Higgsfield Genkai</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">🎨 降本 · 转绘</div>
+    <div class="section-sub">开源编排模型压低智能体账单，视频转动漫把风格化接进对话产线</div>
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">编排模型免单至 1/31：Perplexity 接入两款开源权重</span>
+        <span class="card-tag">🌐 海外 / 智能体成本 / P1</span>
+      </div>
+      <div class="card-desc">12 月 27 日 <strong>Perplexity</strong> 官方宣布，在 Mac / Windows 应用与 <strong>Perplexity CLI</strong> 中限时免费开放 <strong>DeepSeek V4.1 Flash</strong> 与 <strong>Amazon Ergo 1.0</strong> 用于编码，活动至 <strong>2027 年 1 月 31 日</strong>。两款开放权重模型可与 Claude、GPT、Gemini、Grok 在同一个 agent harness 中作为<strong>编排模型</strong>运行，负责拆任务、挑工具、评估结果，再把子任务派给闭源旗舰；应用模型选择器或 CLI 的 <code>/model</code> 即可切换。Ergo 为 <strong>1.1T 总参 / 55B 激活 MoE</strong>、100 万上下文，Bedrock 定价输入 1 美元 / 输出 3 美元每百万 token；Perplexity CEO 同日透露编码工具 9 天用量已破 <strong>2T tokens</strong></div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">免费截止</div><div class="data-value">2027.01.31</div></div>
+        <div class="data-chip"><div class="data-label">Ergo 规格</div><div class="data-value">1.1T / 55B 激活</div></div>
+        <div class="data-chip"><div class="data-label">上下文</div><div class="data-value">100 万 token</div></div>
+        <div class="data-chip"><div class="data-label">9 天用量</div><div class="data-value">2T tokens</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">任意视频转动漫：Higgsfield Genkai 接入 Claude MCP</span>
+        <span class="card-tag">🎨 海外 / 创作工具 / P2</span>
+      </div>
+      <div class="card-desc">12 月 27 日 <strong>Higgsfield</strong> 推出 <strong>Genkai</strong>，主打「<strong>把任意视频转成动漫</strong>」：提供<strong>数十种动漫风格</strong>、支持自定义角色与场景，并可生成<strong>新镜头角度与冲击帧</strong>，而不只是对原片套滤镜。Genkai 同时上线站内与 <strong>Claude MCP</strong>，可在 Claude 输入 <code>/genkai</code> 把风格化转绘嵌入提示词与分镜工作流，部分国家新用户免费试用。与可逐帧局部修改的 Higgsline、剧本直出多集的 Short Drama Studio 一脉相承，但跨镜头一致性仍需固定发型、单一主色外套与预画设定表等工程约束兜底</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">核心能力</div><div class="data-value">任意视频转动漫</div></div>
+        <div class="data-chip"><div class="data-label">风格预设</div><div class="data-value">数十种</div></div>
+        <div class="data-chip"><div class="data-label">新增镜头</div><div class="data-value">角度 / 冲击帧</div></div>
+        <div class="data-chip"><div class="data-label">调用入口</div><div class="data-value">Claude /genkai</div></div>
+      </div>
+    </div>
+</div>
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这组新闻可以用一句话概括：<strong>三把钥匙在同一天被重新配了一遍——沙箱的凭据钥匙丢了 50 天才报备，银企直连的签名钥匙被 AI 从企业 ERP 里顺走，Gemini 的密码分析钥匙被谷歌亲手锁进护栏；而 OpenAI 用 8 篇 2478 页证明告诉我们，锁与钥匙的博弈已经卷到数论最底层。</strong></p>
+    <p><strong>① 钥匙 · 签名 · 底线（#1–#3）</strong>。Mistral 的 Vibe 沙箱 11 月 3–4 日遭入侵、12 月 24 日才通知客户，源码与 API 密钥可能暴露却连「存了什么」都难确认（#1）；50 多家第三方支付机构银企直连端口被 AI 辅助攻破，攻击者不打银行核心、只改企业 ERP 并借无人值守自动签名划走数百万元，金蝶用友急令前置机断网（#2）；谷歌更新禁用政策并给 Gemini Carbon / Neon 上密码分析护栏，防御与 PQC 迁移留口、破解主流加密封死（#3）。三件事指向同一个盲区：系统替你自动做了决定，却没留足告知与复核。</p>
+    <p><strong>② 证明 · 部署 · 重定义（#4–#6）</strong>。OpenAI 六天把 BSD 猜想从秩版本推到完整强形式，8 篇 2478 页配 Lean 文件，MIT 与滑铁卢数学家已启动 88 项机器核验，但同行评审尚未落地（#4）；Google AI Studio 把免费一键部署向 Codex、Claude Code、Open Code 敞开，抢的是「写完即上线」的最后一公里（#5）；三星废除 13 年软件能力认证，把评价标准从编程熟练度改成 AI 应用能力（#6）。</p>
+    <p><strong>③ 降本 · 转绘（#7–#8）</strong>。Perplexity 把 DeepSeek V4.1 Flash 与 Amazon Ergo 1.0 作为免费编排模型开放到 1 月 31 日，「开源编排 + 旗舰执行」的分层开始有了可算的账单（#7）；Higgsfield Genkai 支持任意视频转数十种动漫风格并补新角度与冲击帧，接入 Claude MCP 后可直接进对话产线（#8）。</p>
+    <p>最值得并排读的是 <strong>#1、#2 与 #4</strong>：Mistral 是「凭据混放、告知滞后」，银企直连是「合法签名、业务意图为假」，OpenAI 是「机器可验、人类待评」。三者共同提醒我们——自动化程度越高，越需要把<strong>授权边界、人工复核与确定性校验</strong>写进产线，而不是事后补救。对做内容与运营的团队尤其如此：素材授权、奖池概率与结算打款，都不该交给一句「系统已经处理好了」。</p>
+    <p>今天最高分给到 <strong>#1 Mistral Vibe 沙箱入侵（9.5 / P0）</strong>：并不是单次入侵规模最大，而是 50 天通知延迟把「Agent 工作区的可观测性与告知时效」第一次摆到台面上；配合 #2 的国内支付案例，企业采购智能体产品的清单从今天起该多一页安全条款。</p>
+    <p>五条可执行线索：<strong>① 工作区一次性化</strong>——按 #1 禁在云端 Agent 沙箱放长期密钥、用完即销毁并定期轮换；<strong>② 关键付款双人复核</strong>——按 #2 对 KOL 结算与媒介打款保留白名单、限额与人工确认；<strong>③ 敏感实现隔离</strong>——按 #3 别把未公开加密与玩家隐私丢进通用模型试；<strong>④ 自动化校验脚本</strong>——按 #4 给活动规则、概率公示与版本口径配确定性检查，让 AI 产出、让脚本兜底；<strong>⑤ 风格试错前置</strong>——按 #8 用 Genkai 快速试二次元联动风格，角色一致性靠固定设定表与关键帧人工把关。</p>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
+
+
