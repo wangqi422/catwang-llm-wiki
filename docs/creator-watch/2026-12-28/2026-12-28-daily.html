@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html data-page-node-id="VAprrXUAkGU5OShrmvJdvL" lang="zh-CN"><head data-page-node-id="Gcq3H7Ay5Xy7NoWhsqxgbE">
+<meta data-page-node-id="DxKrjNl17FFOMwZ2vphiZ7" charset="utf-8">
+<meta data-page-node-id="QkkUM6fxPNUMOxCrUH4qlH" name="viewport" content="width=device-width, initial-scale=1">
+<title data-page-node-id="cQZVuf1V0RoxvQeXgqEh2y" data-pnid-children="85y6yenN5ZlEH5I6oY9l54">小柒AI日报 2026-12-28</title>
+<style data-page-node-id="eYDuaYtj4j4D29YcVwbGtI" data-pnid-children="n1sw0wVugFCkXgSTDHsDlu">
+  :root{
+    --bg:#F2EEDF; --ink:#2A241B; --muted:#6D6354;
+    --pink:#E1A4C2; --lemon:#D6DD63; --blush:#E8C9B6; --sage:#B7C7A8;
+    --line:rgba(42,36,27,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Work Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:50;
+    background:linear-gradient(90deg,var(--pink),var(--lemon),var(--blush),var(--sage),var(--pink));
+    background-size:300% 100%;animation:flow 6s linear infinite}
+  @keyframes flow{0%{background-position:0% 0}100%{background-position:300% 0}}
+  .wrap{max-width:720px;margin:0 auto;padding:44px 24px 80px}
+  .serif{font-family:"Cormorant Garamond","Songti SC","Noto Serif SC",Georgia,serif}
+  .kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:14px 0 6px;font-weight:700;letter-spacing:-.02em}
+  .date{font-size:15px;color:var(--muted);letter-spacing:.06em}
+  .hero-rule{height:1px;background:var(--line);margin:26px 0}
+  .conclusion{font-size:20px;font-weight:700;line-height:1.6;margin:0 0 8px}
+  .conclusion em{font-style:normal;background:var(--lemon);padding:2px 8px;box-decoration-break:clone}
+  .band{margin-left:-24px;margin-right:-24px;padding:36px 24px;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+  .band.lemon{background:var(--lemon)}
+  .band.blush{background:var(--blush)}
+  .band.sage{background:var(--sage)}
+  .band h2{margin:0 0 10px;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+  .band p{margin:0;font-size:19px;font-weight:600;line-height:1.6}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .sec{margin-top:52px;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+  .sec:nth-of-type(2){animation-delay:.08s}
+  .sec:nth-of-type(3){animation-delay:.16s}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:8px}
+  .sec-head .n{font-size:42px;font-weight:700;line-height:1}
+  .sec-head h2{font-size:20px;margin:0;letter-spacing:.04em}
+  .sec-sub{font-size:12px;letter-spacing:.14em;color:var(--muted);margin:0 0 22px;text-transform:uppercase}
+  .card{border:1px solid var(--line);padding:22px 20px;margin:0 0 22px;background:rgba(255,255,255,.28);
+    transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 0 rgba(42,36,27,.07)}
+  .tag{display:inline-block;font-size:10px;letter-spacing:.18em;padding:3px 9px;border:1px solid var(--ink);margin-right:6px;vertical-align:middle}
+  .tag.p0{background:var(--pink);border-color:var(--pink)}
+  .tag.p1{background:var(--sage);border-color:var(--sage)}
+  .tag.warn{background:transparent;color:var(--muted);border-color:var(--muted)}
+  .card h3{font-size:21px;line-height:1.45;margin:14px 0 10px}
+  .meta{font-size:12.5px;color:var(--muted);line-height:1.9;border-left:3px solid var(--pink);padding-left:12px;margin:12px 0}
+  .meta b{color:var(--ink);font-weight:600}
+  a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+  a:hover{background:var(--lemon)}
+  .label{font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:18px 0 6px;font-weight:700}
+  .card p{margin:0 0 10px;font-size:14.5px}
+  ul{margin:0;padding-left:20px;font-size:14.5px}
+  li{margin:0 0 7px}
+  .use{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;font-size:14px;border-top:1px dashed var(--line);padding-top:14px;margin-top:16px}
+  .use span:first-child{font-weight:700;letter-spacing:.08em}
+  .media{margin:14px 0 4px}
+  .media img,.media video{width:100%;display:block;border:1px solid var(--line);background:#e9e4d6}
+  .media video{max-height:420px;object-fit:contain;background:#111}
+  .cap{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+  .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .media-grid img{width:100%;display:block;border:1px solid var(--line)}
+  .shot{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start;
+    animation:rise .6s ease both}
+  .shot:last-child{border-bottom:0}
+  .shot img{width:118px;height:78px;object-fit:cover;display:block;border:1px solid var(--line);transition:transform .3s ease}
+  .shot img:hover{transform:scale(1.06)}
+  .shot .t{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+  .shot .h{font-size:15px;font-weight:700;line-height:1.4;margin:2px 0 5px}
+  .shot .d{font-size:13px;color:#4C4337;line-height:1.65}
+  .shot .d b{background:var(--lemon);padding:0 3px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .subsec{margin-top:42px;padding-top:28px;border-top:1px solid var(--line)}
+  .subsec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .subsec-head .sn{font-size:12px;letter-spacing:.16em;color:var(--muted);font-weight:700}
+  .subsec-head h3{font-size:20px;margin:0;letter-spacing:.03em}
+  .fresh-note{font-size:13px;color:var(--muted);margin:0 0 20px}
+  .game-delta{border-top:5px solid var(--pink)}
+  .game-arena{border-top:5px solid var(--sage)}
+  .game-codm{border-top:5px solid var(--lemon)}
+  .news-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .news-card{border:1px solid var(--line);background:rgba(255,255,255,.4);padding:18px;margin:0}
+  .news-card h3{font-size:17px;margin:10px 0 8px}
+  .news-card p{font-size:13.5px;margin:0 0 9px}
+  .news-card .takeaway{font-size:13px;border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+  .news-card .takeaway b{background:var(--lemon);padding:0 3px}
+  .source-line{font-size:12px;color:var(--muted);margin:12px 0 20px}
+  .note{font-size:13px;padding:14px 16px;border:1px solid var(--line);background:rgba(255,255,255,.3)}
+  .note b{display:block;font-size:11px;letter-spacing:.16em;margin-bottom:6px;color:var(--muted)}
+  .files{font-size:13.5px;line-height:2}
+  .files code{background:rgba(42,36,27,.07);padding:2px 6px;font-size:12px;word-break:break-all}
+  footer{margin-top:60px;border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:var(--muted)}
+  /* 小柒AI日报 · 左侧 TOC + ScrollSpy + 归档（沿用每日 AI 日报格式） */
+  body{padding-left:260px}
+  .wrap{max-width:760px;padding:44px 56px 80px}
+  .band{margin-left:-56px;margin-right:-56px;padding:48px 56px}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:40;overflow-y:auto;
+    background:var(--bg);border-right:1px solid var(--line);padding:40px 22px 24px;
+    display:flex;flex-direction:column}
+  .side-brand{font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+  .side-kicker{font-size:10px;letter-spacing:.24em;color:var(--muted);margin:10px 0 4px;text-transform:uppercase}
+  .side-date{font-size:12px;color:var(--muted);padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .side-label{font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin:16px 0 8px;font-weight:700}
+  .toc{display:flex;flex-direction:column;gap:2px}
+  .toc a{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:baseline;
+    padding:9px 10px;text-decoration:none;border-left:3px solid transparent;font-size:13.5px;line-height:1.4}
+  .toc a .no{font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .toc a:hover{background:rgba(214,221,99,.35)}
+  .toc a.active{background:var(--lemon);border-left-color:var(--ink);font-weight:700}
+  .archive-list{font-size:12.5px;line-height:1.9}
+  .archive-list a{display:block;text-decoration:none;padding:6px 10px;border-left:3px solid transparent}
+  .archive-list a.current{border-left-color:var(--pink);background:rgba(225,164,194,.22);font-weight:700}
+  .back{margin-top:auto;display:block;text-decoration:none;font-weight:700;font-size:13px;
+    border:1px solid var(--ink);padding:11px 12px;text-align:center;background:var(--lemon)}
+  .back:hover{background:var(--pink)}
+  .archive-overlay{position:fixed;inset:0;z-index:220;display:none;background:rgba(42,36,27,.48);padding:40px 24px;overflow-y:auto}
+  .archive-overlay.open{display:block}
+  .archive-sheet{max-width:760px;margin:0 auto;background:var(--bg);border:1px solid var(--ink);padding:36px;box-shadow:16px 16px 0 rgba(42,36,27,.16);animation:rise .25s ease both}
+  .archive-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:12px}
+  .archive-top h2{font-size:32px;line-height:1.1;margin:8px 0 0}
+  .archive-close{flex:0 0 auto;border:1px solid var(--ink);background:var(--lemon);color:var(--ink);padding:8px 12px;font:700 12px "Work Sans","Noto Sans SC",sans-serif;cursor:pointer}
+  .archive-close:hover{background:var(--pink)}
+  .archive-current{width:100%;display:grid;grid-template-columns:110px 1fr;gap:16px;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:24px 0;font:inherit;cursor:pointer}
+  .archive-current:hover{background:rgba(214,221,99,.22)}
+  .archive-current .ad{font-size:13px;color:var(--muted);font-weight:700}
+  .archive-current .at{display:block;font-size:20px;font-weight:700;line-height:1.4;margin:0 0 8px}
+  .archive-current .ap{display:block;font-size:13px;color:var(--muted);margin:0 0 12px}
+  .archive-current .ao{display:inline-block;background:var(--lemon);border:1px solid var(--ink);padding:7px 12px;font-size:12px;font-weight:700}
+  .archive-foot{font-size:12px;color:var(--muted);margin-top:20px}
+  .mobilebar{display:none}
+  .sec.alt{background:var(--blush);margin-left:-56px;margin-right:-56px;padding:36px 56px}
+  .sec.alt .card{background:rgba(255,255,255,.42)}
+  @media(max-width:960px){
+    body{padding-left:0}
+    .sidebar{display:none}
+    .wrap{padding:34px 20px 60px}
+    .band{margin-left:-20px;margin-right:-20px;padding:30px 20px}
+    .sec.alt{margin-left:-20px;margin-right:-20px;padding:28px 20px}
+    .mobilebar{display:block;position:sticky;top:3px;z-index:35;background:var(--bg);
+      margin:0 -20px 22px;padding:10px 20px;border-bottom:1px solid var(--line)}
+    .mobilebar .m-title{font-weight:700;font-size:15px;margin-bottom:8px}
+    .mobilebar nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+    .mobilebar nav a{flex:0 0 auto;text-decoration:none;font-size:12px;padding:5px 9px;border:1px solid var(--line);white-space:nowrap}
+    .mobilebar nav a.active{background:var(--lemon);border-color:var(--ink);font-weight:700}
+    .mobilebar .m-back{font-size:12px;display:inline-block;margin-top:6px}
+    .archive-overlay{padding:18px 12px}
+    .archive-sheet{padding:24px 18px;box-shadow:8px 8px 0 rgba(42,36,27,.16)}
+    .archive-current{grid-template-columns:1fr;gap:6px}
+  }
+  @media(max-width:520px){
+    .shot{grid-template-columns:92px 1fr;gap:10px} .shot img{width:92px;height:64px}
+    .grid2,.news-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body data-page-node-id="kwCj07Bm4vreEemQwlge00">
+<div data-page-node-id="F3Fba7WbsZbu2UZys006ph" class="progress"></div>
+<div class="archive-overlay" id="archive-panel" aria-hidden="true" role="dialog" aria-label="小柒AI日报归档">
+  <div class="archive-sheet">
+    <div class="archive-top">
+      <div><div class="kicker">Creator Watch · Archive</div><h2 class="serif">小柒AI日报 · 归档</h2></div>
+      <button class="archive-close" type="button" aria-label="关闭归档">× 关闭</button>
+    </div>
+    <button class="archive-current" type="button">
+      <span class="ad">2026-12-28<br>试跑期 · 当前</span>
+      <span><span class="at">时间表锁节奏、锚点锁转场、清单锁交付</span><span class="ap">竞品速递 3 条 + 每日新鲜 3 条 + AI快讯 8 条</span><span class="ao">打开本期日报 →</span></span>
+    </button>
+    <div class="archive-foot">新期会追加到列表顶部；此处直接切换，不再跳转到另一个文件。</div>
+  </div>
+</div>
+<aside data-page-node-id="SG3pbqdw1TcxV2x1LagDJm" class="sidebar">
+  <div data-page-node-id="po9dnuDPneVorOV8qfNpAH" class="side-brand serif">小柒AI日报</div>
+  <div data-page-node-id="A9f2JTw2ViNJxa2dL183YD" class="side-kicker">Creator Watch · Daily Brief</div>
+  <div data-page-node-id="0fqbXp2EnLpCtEYBiZLSaJ" class="side-date">2026-12-28 · 试跑期<br data-page-node-id="ddxt8BZgBqb7F2hXaod7nF">Asia/Shanghai</div>
+  <div class="side-label">本期导航</div>
+  <nav class="toc">
+    <a href="#competition" class="active"><span class="no">01</span><span>竞品速递</span></a>
+    <a href="#fresh"><span class="no">02</span><span>每日新鲜</span></a>
+    <a href="#ainews"><span class="no">03</span><span>AI快讯</span></a>
+    <a href="#files"><span class="no">04</span><span>沉淀文件</span></a>
+  </nav>
+  <div data-page-node-id="Chks42VwYbE7QXR2ulqjEk" class="side-label">归档</div>
+  <div data-page-node-id="s4uyXEJXabcOz2YqfKbRHR" class="archive-list">
+    <a data-page-node-id="4UQJGbLjw17WxCRpOoytkI" class="current" href="../index.html">2026-12-28 · 试跑期（当前）</a>
+    <a data-page-node-id="At0jXNjAQpENM0v5pG4AgG" href="../index.html">全部期数 →</a>
+  </div>
+  <a data-page-node-id="8v0fQm80sRWiqBrElLddNW" class="back" href="../index.html">← 返回归档</a>
+</aside>
+<div data-page-node-id="sUhMal1RouzJ8OSxxIIBIJ" class="mobilebar">
+  <div data-page-node-id="Hye1ENcrQsfZn9FUMZUolW" class="m-title serif">小柒AI日报 · 2026-12-28</div>
+  <nav>
+    <a href="#competition" class="active">01 竞品速递</a>
+    <a href="#fresh">02 每日新鲜</a>
+    <a href="#ainews">03 AI快讯</a>
+    <a href="#files">04 沉淀</a>
+  </nav>
+  <a data-page-node-id="73qiRNUGpnqzG661qL7rSP" class="m-back" href="../index.html">← 返回归档</a>
+</div>
+<div data-page-node-id="f57Rbo6FDZW3FoPuKExPOb" class="wrap">
+
+  <div data-page-node-id="FGkpH5smHO41AVKsCFmSzw" class="kicker">Creator Watch · Daily Brief</div>
+  <h1 data-page-node-id="zxF0XqtEYkMlLwX6ORmaf8" class="serif">小柒AI日报</h1>
+  <div data-page-node-id="W7dnIqhp2xvCFuGzhFmGPg" class="date">2026-12-28 · 试跑期 · Asia/Shanghai</div>
+  <div data-page-node-id="CDD0Tleo39Pw6IJ4X6bfL7" class="hero-rule"></div>
+  <p class="conclusion">结论：<em>竞品速递 3 条</em> + <em>每日新鲜 3 条</em>（导演拆解 1 · 博主方法 2），另收 <b>AI快讯 8 条</b>；竞品独立上板，博主内容统一归档，不重复计数。</p>
+  <p data-page-node-id="ReHD4YlIloFxu36a0PSM45" style="font-size:14px;color:var(--muted);margin-top:0">去重核查：已沉淀清单（12-27 soulepreneur / MrDejie；12-28 TanLuAI 三生婚礼、灰盒复用、Dan Kieft PS2；方法模板 A–F；E 区 Dither Claude+Blender）中，今日三条均未出现。</p>
+
+  <div data-page-node-id="17VhO2xZWq78kFqp2g3uRw" class="band lemon">
+    <h2 data-page-node-id="ohqwGP9SQpkAHpfuiyErXp">今日招式 · 一句话</h2>
+    <p data-page-node-id="3JXygnc9wvAbRj1F1Esaxy">「时间表锁节奏、锚点锁转场、清单锁交付」——先存一份全局分镜+声音时间表，让转场靠共用画面锚点穿框而非硬切，最后用 6 帧验片网格、5 处真实感细节、三轨分轨 LUFS 验收；改一镜只重画一镜。</p>
+  </div>
+
+  <!-- 01 竞品速递：独立板块 -->
+  <div class="sec" id="competition">
+    <div class="sec-head"><span class="n serif">01</span><h2>竞品速递</h2></div>
+    <div class="sec-sub">三款游戏 · 最新进展 · 近 7 天可核实 · 每款独立卡片</div>
+    <p class="fresh-note">监控口径已对照 GitHub 竞品日报规范：三角洲行动、暗区突围、CODM；<b>原出处优先官方 YouTube / X / B站</b>。本期三条主来源均为官方平台原帖，媒体转载不再作为核心出处。</p>
+
+      <div class="card game-delta">
+        <span class="tag p0">三角洲行动</span><span class="tag">官方 YouTube · Delta Force Game</span>
+        <h3>DEFY THE MOMENT｜DFI26 Stories: Kilzal：从家庭起点讲选手故事</h3>
+        <div class="meta"><b>发布</b>：2026-12-26（YouTube 显示「2 天前」，2026-12-28 核查）｜<b>数据</b>：3,631 次观看（页面核查值）<br>
+          <b>原链接</b>：<a href="https://www.youtube.com/watch?v=3oYMS3RWBj4">Delta Force Game 官方 YouTube</a>｜<b>联合发布</b>：Delta Force Esports</div>
+        <div class="media"><img src="assets/delta_dfi26_kilzal.jpg" alt="三角洲行动DFI26选手Kilzal官方人物故事视频封面"><div class="cap">配图：Delta Force Game 官方视频缩略图；Kilzal 人物主视觉、游戏角色与赛事标识。成片本轮未逐帧拉片，以下仅据官方标题、简介与封面做宣发结构提炼。</div></div>
+        <div class="label">最新进展</div>
+        <p>官方上线 DFI26 Stories 选手人物片。简介以「每位优秀选手背后都有一个故事」开场，把 Kilzal 的叙事起点落在父母与家庭，而不是直接堆比赛高光：先建立「这个人是谁、为什么值得看」，再承接赛事关注。</p>
+        <div class="use"><span>运营</span><span>赛前内容除操作集锦外，可用家庭与成长动机给选手建立记忆点，降低新观众理解门槛。</span>
+          <span>做图</span><span>官方封面用选手正面肖像 + 超大姓名字标 + 游戏角色层叠，赛事与战队标识收在边角，人物主体非常明确。</span>
+          <span>做视频</span><span>可复用「家庭起点 → 选手身份 → 赛事舞台」的人物叙事骨架；这是结构提炼，不冒充具体分镜拉片。</span></div>
+      </div>
+
+      <div class="card game-arena">
+        <span class="tag p1">暗区突围：无限</span><span class="tag">官方 B站 · 暗区突围无限</span>
+        <h3>S8「暗面赛季」版本预览：双地图、移动机制与战斗系统一起换血</h3>
+        <div class="meta"><b>发布</b>：2026-12-27 12:00｜<b>时长</b>：15:49｜<b>上线</b>：2026-12-29<br>
+          <b>数据</b>：184,619 播放 / 192 弹幕 / 4,244 赞（2026-12-28 页面核查值）<br>
+          <b>原链接</b>：<a href="https://www.bilibili.com/video/BV1AzSuzGE74/">暗区突围无限官方 B站 · BV1AzSuzGE74</a></div>
+        <div class="media"><img src="assets/arena_s8_bilibili.jpg" alt="暗区突围无限官方B站S8暗面赛季版本预览封面"><div class="cap">配图：暗区突围无限官方 B站视频封面，S8「暗面赛季 版本预览」与 12 月 29 日双图信息直接入画。</div></div>
+        <div class="label">最新进展</div>
+        <p>官方预览确认 S8 于 12 月 29 日上线，「电视台：实验室」与「湾区」双图登场，并公开摩托、滑索、穿烟、拖拽救援等机制，以及新枪、腿甲、后坐力调整与合成焕彩大金；金色品质角色装扮「侵蚀抑制 · 德尔文」可通过任务免费获取。</p>
+        <div class="use"><span>运营</span><span>不是单点爆料，而是「地图 × 移动 × 枪械 × 奖励」的组合式赛季卖点包。</span>
+          <span>做图</span><span>官方封面用干员装备特写建立质感，再把赛季名、版本预览与双图日期压成一个大标题区，适合直接拆赛季主 KV。</span>
+          <span>做视频</span><span>可用滑索 / 摩托做空间连续转场，再用穿烟与拖拽救援接战斗高潮。</span></div>
+      </div>
+
+      <div class="card game-codm">
+        <span class="tag p1">CODM · 自家承接</span><span class="tag">官方 B站 · 使命召唤手游官方</span>
+        <h3>圣诞角色武器 + 跨年福利：商品卖点与活跃奖励双轨排期</h3>
+        <div class="meta"><b>发布</b>：2026-12-22 19:09 / 2026-12-23 19:30<br>
+          <b>数据</b>：圣诞动态 278 赞 / 53 评论（页面核查值）；跨年动态互动未提取<br>
+          <b>原链接</b>：<a href="https://www.bilibili.com/opus/1284622115547381797">官方 B站 · 圣诞角色武器</a> · <a href="https://www.bilibili.com/opus/1284998526470717448">官方 B站 · 跨年暖心福利</a></div>
+        <div class="media-grid">
+          <div><img src="assets/codm_santa.jpg" alt="CODM史坦斯菲尔德铁血老人与LM-S枪铃响叮当官方KV"><div class="cap">12-25 上线：史坦斯菲尔德「铁血老人」+ LM-S「枪铃响叮当」。</div></div>
+          <div><img src="assets/codm_winter.jpg" alt="CODM跨年暖心福利官方配图"><div class="cap">跨年福利：十连抽、幸运币、对局礼、返场与手册经验。</div></div>
+        </div>
+        <div class="label">最新进展</div>
+        <p>商业侧以圣诞角色与传说武器做节日主题套装，首周九折；活跃侧从 12-24 起接续十连抽、幸运币、冰雪对局礼、小肥柴返场、手册经验与开箱双倍。两条线共享冬日视觉，但转化目标不同。</p>
+        <div class="use"><span>运营</span><span>把「想买」与「值得回来玩」拆成两条内容链，避免福利清单淹没商品记忆点。</span>
+          <span>做图</span><span>商品 KV 保角色与武器主体，福利 KV 用统一栏目条与日期锚点降低阅读成本。</span>
+          <span>做视频</span><span>先 3 秒商品识别，再接福利快节奏字幕；不要让每条奖励都抢同一个视觉重拍。</span></div>
+      </div>
+  </div>
+
+  <!-- 02 每日新鲜：只保留博主导演与方法 -->
+  <div class="sec alt" id="fresh">
+    <div class="sec-head"><span class="n serif">02</span><h2>每日新鲜</h2></div>
+    <div class="sec-sub">博主导演拆解 + 其他博主 AI 方法 · 近 7 天可核实 · 每条配图或视频</div>
+    <p class="fresh-note">竞品已独立为「竞品速递」；这里只保留博主新内容，并按导演与其他方法两个内容组整理。</p>
+
+  <!-- 02A 导演 -->
+  <div class="subsec" id="director" style="margin-top:28px;padding-top:0;border-top:0">
+    <div class="subsec-head"><span class="sn">02A · DIRECTING</span><h3>博主导演拆解 · 探路AI</h3></div>
+    <p class="fresh-note">分镜 · 剪辑 · 转场 · 拉片反推；只统计一次「每日新鲜」，不与方法区重复。</p>
+
+    <div data-page-node-id="WOJK2dGQDC9Yzaz647lIl5" class="card">
+      <span data-page-node-id="emUGHVozAco6p7Fat37BRd" class="tag p0">P0</span><span data-page-node-id="DWRmFra4DxURef8tfe3spT" class="tag">名单内 · X</span><span data-page-node-id="QHBGMBrEC9QCVEZ18yCDs3" class="tag warn">转载页非原帖</span>
+      <h3 data-page-node-id="iSSGtFcDaI9tbIw8LCbm3v">GPT-6.3 Astra 做视频的原理、核心能力与实操流程 — 探路AI @TanLuAI</h3>
+      <div data-page-node-id="HhzumrAUFP3fWAV5D9kKav" class="meta">
+        <b data-page-node-id="rsIVUnDjVzKrB1Pxsbn4eY">作者/来源</b>：探路AI @TanLuAI（X，图鉴 X 10 人之一）｜<b data-page-node-id="q1fRbOMaL52MzKH8E0S2Jf">原发布日期</b>：2026-12-22（转载页标注）<br data-page-node-id="F7gxAVFAEvMZP4pAOO4zeG">
+        <b data-page-node-id="mT7tCcP33g8aTt2YlWHQBi">数据</b>：点赞/转发/浏览 <b data-page-node-id="0gb4LbAf0qn1FikxvL1uSg">未核实</b>（X 原帖需登录，转载页无互动数）<br data-page-node-id="piivP0B1x92y2GX3spIQUb">
+        <b data-page-node-id="ydkJgydNQfUOPtBVK14rSQ">原链接</b>：<a data-page-node-id="ZCUfZG3X7NSuspPgCFfrIS" href="https://x.com/TanLuAI/status/2134967171281309889">x.com/TanLuAI/status/2134967171281309889</a><br data-page-node-id="nSoWfFFcfymtIAQkFXXkkI">
+        <b data-page-node-id="PREGsF6jvXQRXHYVavRgRc">本轮真打开</b>：<a data-page-node-id="5eCJkdYz1rJvixq6Dre2Dq" href="https://ai-pulse-lab.com/tips/tutorial-2134967171281309889">AI Pulse 转载页</a>（页面底部注明「转载自作者的 X 长文」）
+      </div>
+      <div data-page-node-id="RJgS8ekabimXvxwFilXeUk" class="label">事实摘要</div>
+      <p data-page-node-id="hzY64oA7rlJpknCBVNAOZ4">作者以「全局分镜+声音时间表」为唯一时序基准，给出零基础做完整视频的五步法，每步附可直接抄的提示词模板；并实测了模型原生听音卡点、盲审成片的能力边界。成片本轮未逐帧看，只读了拆解、提示词全文与 4 张原帖配图静帧。</p>
+      <div data-page-node-id="Tpn6gP9lqGJ0TbudQmgLa8" class="label">拆解</div>
+      <ul data-page-node-id="A4ijHiJFOqqD8EJoK4EnUT">
+        <li data-page-node-id="QWW7SaC45HzrGxoX7MDr1F"><b data-page-node-id="MEZeIyiaFHviXsT8VOAqA4">①流程/工具链</b>：Codex + GPT-6.3 Astra 写 HTML5/Canvas/Remotion、Three.js/Blender 脚本，FFmpeg 合成；摸底目录→锁时间表→试核心镜→并行补齐全片→音画复查后重渲染。</li>
+        <li data-page-node-id="VEGuCRGFxUf6Y51flT2tEO"><b data-page-node-id="mKILjcmUJxEs3IF5VdMVXL">②提示词结构</b>：先「先不写画面渲染代码，请规划分镜与声音时间总表并存为全局配置」；再「只单独跑通第 X 镜，低清有声、快起慢停缓动曲线、留可拖进度预览页」；最后「读取初剪视频结合音画复查，重新逐帧高清渲染」。</li>
+        <li data-page-node-id="BrnbNuaQRvk3H7iAZQls3q"><b data-page-node-id="N5Fdlw0fFOpDBDqostGgKx">③成本与坑</b>：正常 ChatGPT 付费订阅即可用；持久推理明显增加额度（官方宣传片多场景三维渲染挂机 5 小时、初剪耗几千万 Token）；纯听卡点 14 下鼓点 9 下误差 ≤0.2s、漏 1、最大偏 0.45s；盲审能抓文字裁切但漏音效推迟与掉帧。</li>
+        <li data-page-node-id="aKDkhbWDEBARmjfoj0B4zB"><b data-page-node-id="BgdqPXdslJBOZ7YQAA8Bfp">④可复现</b>：五步各带完整模板；共用锚点穿框转场与常规硬切的同屏对比、局部改稿只重画一镜均在配图与正文给出。</li>
+      </ul>
+      <div data-page-node-id="piXJPMiDQ6t2qL1e3Fuu9d" class="use">
+        <span data-page-node-id="6wgF9UPBhjdM1fgPDmEZzF">运营</span><span data-page-node-id="HoJqmBKkyJFT3K299B2YL4">一版多皮肤/多文案批量出片时，用全局时间表做版本管理，改节奏只改表。</span>
+        <span data-page-node-id="lv4pQZLQHRKbNX6PCpSkA9">做图</span><span data-page-node-id="50DtFNAEwcCdWqCfVJsKG1">文字安全边距、风格参考图先行、共用锚点构图，可直接迁移到 KV 延伸版式。</span>
+        <span data-page-node-id="ckXJq6KFhAkiHgZFkxUm3w">做视频</span><span data-page-node-id="AfTKBjo3b9xaOAtWzUxlZQ">UI 动效/数据图表/三维白模预演走代码渲染；写实人物微表情仍走实拍或视频生成模型。</span>
+      </div>
+      <p data-page-node-id="64XfPoW1aqGKwC9zv1ghhL" style="margin-top:14px;font-size:12.5px;color:var(--muted)"><b data-page-node-id="vUSAwZPwOSF3G60BHJOvt4">编辑注</b>：下一步可试「穿框转场」替代版本 CG 段落的溶解转场，并把卡点从原生听音改为代码测拍对齐帧率。</p>
+    </div>
+
+    <div data-page-node-id="Ae5OFvClpvVcq2sBErEAtm" class="label">拉片反推 · 结构层（缩略图内嵌行内）</div>
+    <p data-page-node-id="xdNEHaVSigdxWFPEbxq9PY" style="font-size:13px;color:var(--muted);margin-top:0">以下为 @TanLuAI 演示短片「工作台 → 海岛灯塔」6 秒段落的同屏对比反推，配图来自其 X 原帖配图（经 AI Pulse 转载页可见）。<b data-page-node-id="wUaCvb7kKh8fjMuyLYxLen">成片未逐帧看</b>，只据作者拆解与静帧说明做结构层反推，不冒充拉片实测。</p>
+
+    <div data-page-node-id="Q7q0clhgJDGqioss0wfI2D" class="shot" style="animation-delay:.05s">
+      <img data-page-node-id="CEILczMBG6PcQhDxEaNBk3" src="assets/shot_948.jpg" alt="9.48 秒：左黑场，右四格卡片工作台">
+      <div data-page-node-id="pOAhaDnwWHgAIMny1E8RtH"><div data-page-node-id="Go6sUzrxSFEZOXXSO4Y0pc" class="t">09.48s · 全景 / 界面俯视机位</div>
+        <div data-page-node-id="zBdxfb7IRfFAIgRpBw1VXq" class="h">匀速硬切 vs 穿框转场：起点</div>
+        <div data-page-node-id="BrHBfUMPWZIdHumL2W6L65" class="d">左列常规「压暗淡出硬切」已到<b data-page-node-id="etYMnCMzYfJHKmsTFZfTqc">纯黑场</b>，前后两个空间被切断；右列仍是可编辑工程工作台，四格分镜卡片、输出规格 1080P·60FPS / 16:9 / 00:20 / 分镜 04 与底部波形全部在画。<b data-page-node-id="Uf43aUAsD0MDkfXNlgBAHy">运镜动机</b>：相机准备沿快起慢停缓动曲线推进选中卡片边框（专业镜头名：push-in / dolly-in with easing）。</div></div>
+    </div>
+    <div data-page-node-id="2ClIMbrHP1kqvHLDu3bC8Z" class="shot" style="animation-delay:.12s">
+      <img data-page-node-id="IB4JqopnCNrlbUQWcxILTe" src="assets/shot_998.jpg" alt="9.98 秒：左彩色灯塔成片，右线框灯塔与卡片">
+      <div data-page-node-id="lzP8kZnwOmKDLaiznlItsw"><div data-page-node-id="uqQObnGoHf8YuYFgl5QzRp" class="t">09.98s · 中远景 / 相机穿框</div>
+        <div data-page-node-id="Wrk6EgpyahGcIRMWOvEIcW" class="h">共用锚点接上了，不是切镜</div>
+        <div data-page-node-id="Ofj8ePvlN7E6wrVR7mI7iv" class="d">左列黑场后直接给出<b data-page-node-id="BhTPHAzkHHx0KX1AcIbDC1">彩色灯塔成片</b>（无过渡）；右列四格卡片放大、第 03 格已变成<b data-page-node-id="mc27rzCG7fA0tLU4ca77Up">白色三维线框灯塔</b>，卡片边框即转场锚点。<b data-page-node-id="HtBT5P3W9qUZhS78icEYwn">运镜动机</b>：相机穿过同一元素边界进入三维场景（frame-through transition / match-cut on a shared anchor），几何连续所以观众读作「进去了」而非「切了」。</div></div>
+    </div>
+    <div data-page-node-id="rXlasGgbATQy8KlOGMeR9t" class="shot" style="animation-delay:.19s">
+      <img data-page-node-id="T6HEhhgA0kvnCGUds8aJBf" src="assets/shot_1155.jpg" alt="11.55 秒：左光束扫过成片，右线框灯塔">
+      <div data-page-node-id="Qj6Oz97vFuwqObvbaYJCZT"><div data-page-node-id="auZmCSxVrJxjPR6GvONOUX" class="t">11.55s · 远景 / 逐层上色</div>
+        <div data-page-node-id="tpcCGSF6tA38XVVfMl9nYG" class="h">线框 → 上色点亮，转场完成</div>
+        <div data-page-node-id="dhwGnqmOgw10I5ePcTbVws" class="d">左列灯塔光束扫过、海面与月亮成片；右列线框结构完整保留，正是「逐层上色点亮」的前一拍。<b data-page-node-id="sG1BWLih2uYJu1QHWsG6IW">剪辑/脚本创意</b>：把「工程可编辑」本身做成视觉母题，接的是 12-27 已沉淀的「动作触发转场」之外的另一条路——<b data-page-node-id="W7QGIS4sygfYj1yZfUhi3a">元素锚点触发转场</b>；改第 2 镜风格与把穿框时刻从 9.5s 提到 9.0s 对齐鼓点，只重画一镜。</div></div>
+    </div>
+    <div data-page-node-id="09OiyloE5dNtJWxqlUHGka" class="shot" style="animation-delay:.26s">
+      <img data-page-node-id="EJVgn8i4FVSBBfJqUoeao9" src="assets/HaDaNKwW0AAY4k5.jpg" alt="14 下鼓点纯听卡点误差对比图">
+      <div data-page-node-id="uGcYRAL65ZFk3JXGtveqoO"><div data-page-node-id="S8JmRrGCt86iAXszD4OJoK" class="t">实测证据 · 卡点审计</div>
+        <div data-page-node-id="ZwSGMt8fTrXWaMhlCqQNGm" class="h">原生听音 ≠ 精确卡点</div>
+        <div data-page-node-id="FpO8xjHM2jl6UHbrEENeJy" class="d">作者实测 20 秒 14 下低音鼓：纯听 13 下，其中 <b data-page-node-id="lzzW01jBBlxXBXtIaqPE3s">9 下误差 ≤0.20s、4 下 &gt;0.20s、漏 1 下、最大一处早 0.45s</b>。结论：粗定位交给原生听音，精确卡点补检测代码对齐帧率。</div></div>
+    </div>
+    <div data-page-node-id="xQkySkKjXnCbBoUD86y4GA" class="shot" style="animation-delay:.33s">
+      <img data-page-node-id="UhEUp2HGK5djCHEaS97qia" src="assets/HaDaSc3WgAA0NXI.jpg" alt="五步法流程图：摸底目录→锁时间表→试核心镜→合成初剪→审片导出">
+      <div data-page-node-id="wDljUi6SZKPKHsKGtVPRBa"><div data-page-node-id="26evt66vlCxVWuM77tgE2C" class="t">工作流 · 五步法</div>
+        <div data-page-node-id="83FvP34P8VAqhTSlFGz6vY" class="h">摸底目录 → 锁时间表 → 试核心镜 → 合成初剪 → 审片导出</div>
+        <div data-page-node-id="SJKLao6scF0kkGgBAeVxo6" class="d">「锁时间表」一步把分镜与节拍先钉死，「试核心镜」只做低清排雷，最后才高清成片——与图图 Elle 的「线框→白模→成品」三步自查同构：<b data-page-node-id="5E7WERCXwSC3ThLQVDoXWu">把昂贵错误挡在生成之前</b>。</div></div>
+    </div>
+  </div>
+
+  <!-- 02B 其他博主方法 -->
+  <div class="subsec" id="methods">
+    <div class="subsec-head"><span class="sn">02B · AI WORKFLOWS</span><h3>其他博主 · 用 AI 的最新方法提炼</h3></div>
+    <p class="fresh-note">工作流 · 提示词结构 · 成本与坑 · 可复现；图图 Elle 与 MAX 各只收录一次。</p>
+
+    <div data-page-node-id="7jhy9NfVscgumY9F1wRo4i" class="card">
+      <span data-page-node-id="XVLcxrcI7mZ0sL03CcDVp1" class="tag p0">P0</span><span data-page-node-id="0YLvyeN3SLe7h9CmhakLKC" class="tag">新增推荐 · X</span><span data-page-node-id="pKLflOcklnNA0BgMCBchKf" class="tag warn">转载页非原帖</span>
+      <h3 data-page-node-id="DNW83jqa7Qp0zW8s1slcNP">不懂 Blender 和 AE，用 AI 给爸的工厂拍工业片（附提示词）— 图图 Elle @Elleelledu</h3>
+      <div data-page-node-id="SOhppTMON04YodzhEwQim8" class="meta">
+        <b data-page-node-id="MpwpmO5qydBTD9Hyicjjiu">作者/来源</b>：图图 Elle @Elleelledu（X，名单外）｜<b data-page-node-id="GBs3pCDMeD7Wrung6qUxaf">原发布日期</b>：2026-12-24（转载页标注）<br data-page-node-id="HcnpFRzSpX5DN3DyFRKlcx">
+        <b data-page-node-id="9urPvb3utNm2ndobNveBJh">数据</b>：<b data-page-node-id="2xyzcXVrDfatkWUb0AUJHr">作者本人说法</b>「成片发到 X 不到一天，浏览量近 4.5 万、涨粉 300 多」；点赞/转发 <b data-page-node-id="q47FEt8VD96ZurDObwNE3B">未核实</b><br data-page-node-id="cyKtiAKvFfCeRRVetjrEQT">
+        <b data-page-node-id="scwMOGPNaFhEE0cSNWAyQ6">原链接</b>：<a data-page-node-id="tauxBdDR656f7ce1qS0hPv" href="https://x.com/Elleelledu/status/2135935729666756769">x.com/Elleelledu/status/2135935729666756769</a>（引用推文 <a data-page-node-id="YFmol2hxVqiw5JdsQFKP7l" href="https://x.com/i/status/2134988850334413020">2134988850334413020</a>）<br data-page-node-id="IAWlPuDj5Zh2uuzsiADjRb">
+        <b data-page-node-id="nZ0X7e1mHRc0PiXGpgNXCe">本轮真打开</b>：<a data-page-node-id="TM815QmicnDazKQAomx8wj" href="https://ai-pulse-lab.com/tips/tutorial-2135935729666756769">AI Pulse 转载页</a>（注明「转载自作者的 X 长文」）
+      </div>
+      <div data-page-node-id="s1dEqyOgfODCZeIEYedM6b" class="media">
+        <img data-page-node-id="BIerhDQL5mZCtRVnWU0Q3E" src="assets/elle_flow.png" alt="图图 Elle 工业宣传片五板块与 68 秒时间轴流程图">
+        <div data-page-node-id="oyvSjRThMCrt54IjGKBd6c" class="cap">配图：五板块 + 68 秒时间轴。<b data-page-node-id="YfIeb93YgqDZ4XqzHYHafG">编辑整理流程图，非原帖截图</b>（X 原帖媒体本轮无法匿名读取，不拿别人的图冒充）。</div>
+      </div>
+      <div data-page-node-id="jV8AvlvCRObiy0wkOyjBYi" class="label">事实摘要</div>
+      <p data-page-node-id="aWXVw1Mhkc2WFihwI8ADuR">作者用 GPT-6.3 Astra + Blender MCP + 即梦 CLI 为自家制冷设备厂做 68 秒 4K 工业宣传片，把配音/BGM、3D 建模、AE 动效复刻、音效混音、文案交付五板块全流程公开，每板块附「可直接抄的提示词」，文末给一键开跑的总控指令。</p>
+      <div data-page-node-id="yWqonAsiVVefrj8gteSmtj" class="label">拆解</div>
+      <ul data-page-node-id="EKmKFowteo65MyQrHlBVCI">
+        <li data-page-node-id="58FXX8FveE2ioOpPO0WC1j"><b data-page-node-id="UiPkAdFftKRYMcJrC8yjzw">①流程/工具链</b>：即梦画布→MiniMax Speech 2.8 HD 试音，Seed Music 1.0 出 BGM；Blender Python 参数化建模；包图网 AE 模板做参考再用 Blender/OpenCV/FFmpeg 代码复刻；Mgulifes Botanica v4 音效包三轨混音。</li>
+        <li data-page-node-id="XZI3KYnJoWjioO4tdwA4xp"><b data-page-node-id="4NHa8OnJG3hLFILGf1Gnlt">②提示词结构</b>：三段式看图自查（线框→白模→成品）+ 主动标出 3 处结构偏差；斜切转场写死 25fps/10 帧/第 5 帧上新字/字幕独立分层；68 秒分镜每镜一句旁白、一个主动作、一个声效落点。</li>
+        <li data-page-node-id="PcOWCzWvvhC25QlVyZQq9k"><b data-page-node-id="Hxc0SQRkivTry1nCxNayDU">③成本与坑</b>：不用图生视频是为省抽卡 + 保结构一致性（风机数/单双机不能被改）；本机 M3 Pro / Cycles CPU / 5 采样降噪 / 5 秒 720p 125 帧 = 6 分 48 秒；云 GPU 25 帧一批、断点只补坏帧；5 类穿帮清单。</li>
+        <li data-page-node-id="zP97UraMGBY1mmwB2JQsmW"><b data-page-node-id="GuDLgaiyGk07m93faeOGs3">④可复现</b>：product-list.csv 逐款建、6 帧 3×2 验片网格、三轨分轨交付（-14 LUFS / -1.5 dBTP）、ffprobe 校验帧数与音画同步、总控指令一键开跑。</li>
+      </ul>
+      <div data-page-node-id="pTDG8fkAXGI42oPgyZ7zMf" class="use">
+        <span data-page-node-id="bRHBFhyS0QnWvp66RrsDMu">运营</span><span data-page-node-id="4zeDtY7lCypX31HcQEFHe0">「短、小、美」文案公式（单句 5–15 字、前 9 秒三句对仗、一个核心底层词）适合武器/干员卖点短片。</span>
+        <span data-page-node-id="rzKs02hIPB171YAa2kyg5h">做图</span><span data-page-node-id="3SAg7sY9k1sF96qDmCub1w">5 类穿帮清单与统一光向色温的分屏出图法，可当 KV 组图的验收标准。</span>
+        <span data-page-node-id="12zZVqKDXwQuveCpN3xmHc">做视频</span><span data-page-node-id="xKwoMO46AV7ivykdvotOZv">结构一致性交给 3D 灰模、节奏交给声音三轨卡点；掠过声早 6 帧、字幕独立分层可直接抄。</span>
+      </div>
+      <p data-page-node-id="F1lzDfrQwdIyWnbN6sM1mT" style="margin-top:14px;font-size:12.5px;color:var(--muted)"><b data-page-node-id="zgqVm5LkzdQFWMJ0uwGVJr">编辑注</b>：下一步可试把 6 帧验片网格 + 三轨分轨并入版本 CG 的交付验收单。评论区说法（「给甲方、乙方、第三方都打了个广告」）与作者本人说法分开标注；页面顶部「关键事实」为平台 AI 总结，非作者原话。</p>
+    </div>
+
+    <div data-page-node-id="9iqp03D6u3Mblcy5qnjKwX" class="card">
+      <span data-page-node-id="Yts9uCwfrvJBg5GHLCdbmh" class="tag p1">P1</span><span data-page-node-id="nXy05KIdmZOWTRPyelJFJw" class="tag">新增推荐 · X</span><span data-page-node-id="OpGBD5YIm0Qq2o7vSBKmfZ" class="tag warn">付费合作 · 编辑改编非原帖</span>
+      <h3 data-page-node-id="wCt31xwTQx6DySwSG4aE08">How To Create Ultra-Realistic AI Videos（先做静帧，附全部提示词）— MAX @maxxmalist</h3>
+      <div data-page-node-id="LVhYJ9Begt573nIshGcIr7" class="meta">
+        <b data-page-node-id="zXZ7LCTDlaWL3GAWAaFPeQ">作者/来源</b>：MAX @maxxmalist（X，名单外）｜<b data-page-node-id="tyvsDT8VhD3FtGdXEnT1nO">原发布日期</b>：2026-12-23（X 文章）｜改编页 2026-12-24<br data-page-node-id="OHWeAMk29woq47O5QfEo1Y">
+        <b data-page-node-id="1e3aNSFAz038VXqxAaGr3i">数据</b>：点赞/浏览 <b data-page-node-id="eAed9BgclOgRY13lEbTU6H">未核实</b>；<b data-page-node-id="RU4ECtyNMcSXoWj841eljt">作者本人标注该文为与 Dreamina 的付费合作</b><br data-page-node-id="eTLJ2BJRMasaoPC5EQG7gd">
+        <b data-page-node-id="KB9EB484nYPSfQ8GHnl6zh">原链接</b>：<a data-page-node-id="BepDVAlU5UftK714p0722U" href="https://x.com/maxxmalist/status/2135828543925788891">x.com/maxxmalist/status/2135828543925788891</a><br data-page-node-id="oF22ycTbhmYkAHKigd9G5T">
+        <b data-page-node-id="TrXO2R8UTLJr1b1jR6KOkS">本轮真打开</b>：<a data-page-node-id="5HGlNCeMD0EnpwzwjsjDJA" href="https://www.subclip.app/zh/blogs/how-to-make-realistic-ai-videos">Subclip 改编页</a>（「来源与致谢」注明文字表述与 Subclip 操作步骤由编辑完成；图片与三段视频均为 MAX 原文素材）
+      </div>
+      <div data-page-node-id="88kZtjoDqDCrUfiCCSDGMj" class="media">
+        <video data-page-node-id="HUEtdsAHkeidQo5q9Ut1VL" controls="" playsinline="" preload="metadata" poster="assets/max_perfume-ugc-test.jpg">
+          <source data-page-node-id="QBbz8W9qUZCDrWZNHICEPH" src="assets/max_perfume-ugc-test.mp4" type="video/mp4">
+        </video>
+        <div data-page-node-id="Zg5Q0gaMJXGeJjn6Mm8CFK" class="cap">配视频：MAX 的 10 秒口播片段（角色设定图 + 产品设定图驱动，30 词台词）；素材来自其 X 文章，经 Subclip 改编页发布。</div>
+        <div data-page-node-id="vvOi2WUHsfxMis4jYOiOCY" class="media-grid">
+          <div data-page-node-id="NrRtAS5df4BXMEHcN38BtA"><img data-page-node-id="k3F5mU6ZLXHP4ssBmqjq97" src="assets/max_character-sheet.webp" alt="MAX 角色设定图：全身正/侧/背 + 面部正/侧/三分之四"><div data-page-node-id="EEbV3LevmyQhGIGqZjBTaX" class="cap">角色设定图六分格</div></div>
+          <div data-page-node-id="dEbKElIY7r2V0DV0q7BIvL"><img data-page-node-id="lmrAdyVDwo5YqxfbTm2Axo" src="assets/max_product-sheet.webp" alt="MAX 产品设定图：产品四视图"><div data-page-node-id="WmRBifCA4FdmlA3Gb2Cwz9" class="cap">产品设定图四视图</div></div>
+        </div>
+      </div>
+      <div data-page-node-id="nrAhOvnTeIV1z1oHQBKXFw" class="label">事实摘要</div>
+      <p data-page-node-id="GH8iVYDMmKS2tmdfYP2nEe">作者公开一套六步写实 AI 视频工作流：先在便宜静帧里定画面风格，用角色/产品设定图锁一致性，最后才把视频秒数花在值得的那一帧上；附全部可复制提示词与五个毁片错误。按「甄别工具推广」标注证据降级：方法可用，工具选型结论不照搬。</p>
+      <div data-page-node-id="poVVt8drDpIKqpyMZjldhE" class="label">拆解</div>
+      <ul data-page-node-id="M4T50ROueqRExNAqurDwWL">
+        <li data-page-node-id="OAv9ibtTGdyQp3HoHTPiqA"><b data-page-node-id="pdkRqmhFUIgXTOHAma84V9">①流程/工具链</b>：Nano Banana 3 静帧/设定图 → HappyWan 口播 → Seedance 2.5 主镜 → PixVerse V7 低成本测开头 → Codex/Claude Code 批量生成。</li>
+        <li data-page-node-id="3vevlrCqO1IuDrH6eSB9YW"><b data-page-node-id="s2nDpbOh7huBcjV0f3ZFii">②提示词结构</b>：静帧写得像真实手机前置摄像头照片（毛孔、不均匀肤色、轻微压缩、禁用 beautiful/8K）；每镜四部分主体/动作/运镜/声音，`Shot 1 (00:00.0-00:03.5)` 时间码 + 每镜 Sound 行；台词每秒约 3 词、结尾留半秒静止、`no BGM, subtitles, watermarks, or logos`。</li>
+        <li data-page-node-id="u23Q8FQH2epzOCIqfv5lLf"><b data-page-node-id="qOp77LqPAJ5KzBm5AVNVJA">③成本与坑</b>：视频按秒计费、重抽 12 次等于付 12 条；五个毁片错误＝提示词塞太满/叠加多种运镜/台词词数过多/大幅度快动作/漏写 no subtitles no music。</li>
+        <li data-page-node-id="I0siekhfhWLNzJei4SYbJc"><b data-page-node-id="DtaycGoVHV2R9QfXZTq5Fd">④可复现</b>：完整角色设定图、产品设定图、口播、电影感三镜、动画、PixVerse 变体、Agent 批量 brief 七段提示词全部照录原文；批量写死 Budget cap 与「先给估算计划、等批准」。</li>
+      </ul>
+      <div data-page-node-id="ofc5wdjqBaOjjUmNVeF37N" class="use">
+        <span data-page-node-id="hq9o8oYwOqxTqO9tbMC7WC">运营</span><span data-page-node-id="9NXMoDPr4BBnDouet1n4eh">「一次只改一个变量测开头、胜出版才上贵模型」可作为素材 A/B 的成本规则。</span>
+        <span data-page-node-id="RpCE7YXCtu8L3yCF07yEAM">做图</span><span data-page-node-id="fUB2ieETQ2unuXuoGlsOtS">角色/产品设定图分格规范可直接用于周边与道具一致性锁定。</span>
+        <span data-page-node-id="HYhaXEVBrNoR5oJU7mbYzC">做视频</span><span data-page-node-id="p4at5BqbM1URLjq6k5gSFX">五个毁片错误进吐稿自检；每镜只用一种运镜、情绪写成看得见的身体动作。</span>
+      </div>
+      <p data-page-node-id="9clv1OYLlgBmZG6N8FACfG" style="margin-top:14px;font-size:12.5px;color:var(--muted)"><b data-page-node-id="Rxdb0CpsWyhFiUltdURo6I">编辑注</b>：优先级降为 P1 仅因付费合作与改编口径，不影响方法本身；原帖互动数待可登录核实后再升级。</p>
+    </div>
+  </div>
+  </div>
+
+  <!-- 03 AI快讯：来自当日常规 AIGC 日报，不与博主新增混算 -->
+  <div class="sec" id="ainews">
+    <div class="sec-head"><span class="n serif">03</span><h2>AI快讯</h2></div>
+    <div class="sec-sub">常规 AIGC 日报 · 8 条完整保留 · 安全 / 研究 / 平台 / 创作工具</div>
+    <p class="fresh-note">这一栏恢复此前的常规 AI 提炼，与「每日新鲜」的竞品和博主监控分开计数。事实与数据沿用今日已发布的 AIGC 日报，原始信源与完整编辑点评见原期。</p>
+    <div class="media"><img src="assets/aigc_daily_20261228.png" alt="2026年12月28日常规AIGC日报海报总览"><div class="cap">配图：今日常规 AIGC 日报海报总览；非外部新闻原帖配图。</div></div>
+    <p class="source-line">完整原期：<a href="../../../docs/ai-daily/ai-daily-card-20261228-toc.html">AIGC 日报 · 2026.12.28 · 第 136 期</a></p>
+
+    <div class="news-grid">
+      <div class="news-card"><span class="tag p0">P0 · AI 安全</span><h3>Mistral Vibe 沙箱遭入侵，约 50 天后才通知</h3>
+        <p>11 月 3–4 日的未授权访问可能波及源码、文档、对话与 API 密钥，12 月 24 日才邮件通知客户。</p><p class="takeaway"><b>提炼</b>：云端 Agent 工作区按一次性环境管理，长期密钥不入沙箱，定期轮换。</p></div>
+      <div class="news-card"><span class="tag p0">P0 · AI 网攻</span><h3>50 余家支付机构银企直连被 AI 辅助攻破</h3>
+        <p>攻击者渗透企业 ERP / OA，借合法签名与无人值守接口划款；金蝶、用友发布紧急处置指引。</p><p class="takeaway"><b>提炼</b>：自动化越强，关键打款越要保留白名单、限额与人工复核。</p></div>
+      <div class="news-card"><span class="tag p0">P0 · 政策护栏</span><h3>Gemini 上线密码分析防护</h3>
+        <p>Google DeepMind 禁止用模型削弱广泛部署的加密体系，同时保留防御、PQC 迁移、教学与数学证明场景。</p><p class="takeaway"><b>提炼</b>：敏感实现与玩家隐私不要丢进通用模型试错，合规边界要前置到提示词。</p></div>
+      <div class="news-card"><span class="tag p0">P0 · AI 数学</span><h3>OpenAI 放出完整强 BSD 证明与 Lean 文件</h3>
+        <p>8 篇约 2478 页预印本在弱形式公布 6 天后推出，配套形式化证明；独立机器检查已启动，同行评审仍未完成。</p><p class="takeaway"><b>提炼</b>：AI 负责产出，脚本负责确定性校验；活动规则、概率与版本口径同理。</p></div>
+      <div class="news-card"><span class="tag p1">P1 · 开发平台</span><h3>AI Studio 将向外部 Agent 开放免费部署</h3>
+        <p>Logan Kilpatrick 点名 Antigravity、Codex、Claude Code、Open Code；当前为早期体验，正式开放日期与额度未公布。</p><p class="takeaway"><b>提炼</b>：宣发原型可走「写完即上线」，但免费层限额与账号资格仍需实测。</p></div>
+      <div class="news-card"><span class="tag p1">P1 · 组织变革</span><h3>三星废除 13 年编程认证，转向 AI 应用能力</h3>
+        <p>能力评价从编程熟练度转向 AI 应用，既有认证与津贴保留；外部生成式 AI 已进入更多工作流程。</p><p class="takeaway"><b>提炼</b>：团队培训从「会不会写」转向「能否拆任务、验收并控制风险」。</p></div>
+      <div class="news-card"><span class="tag p1">P1 · 智能体成本</span><h3>Perplexity 两款开源编排模型限免至 1 月 31 日</h3>
+        <p>DeepSeek V4.1 Flash 与 Amazon Ergo 1.0 可在应用和 CLI 中承担拆任务、挑工具与评估，再调用闭源旗舰执行。</p><p class="takeaway"><b>提炼</b>：可试「开源编排 + 旗舰执行」分层，把成本花在真正需要旗舰能力的步骤。</p></div>
+      <div class="news-card"><span class="tag">P2 · 创作工具</span><h3>Higgsfield Genkai：任意视频转动漫并接入 Claude MCP</h3>
+        <p>提供数十种动漫风格，可生成新镜头角度与冲击帧；通过 <code>/genkai</code> 接入提示词与分镜产线。</p><p class="takeaway"><b>提炼</b>：适合前置测试二次元联动风格，跨镜一致性仍靠设定表与关键帧人工把关。</p></div>
+    </div>
+  </div>
+
+  <!-- 04 沉淀文件 -->
+  <div data-page-node-id="SDD1ZUHUAVdGSO2CHgZxVk" class="sec alt" id="files">
+    <div class="sec-head"><span class="n serif">04</span><h2>沉淀文件</h2></div>
+    <div data-page-node-id="nhrbQj1HwpZwLVuocHIDot" class="files">
+      · <a data-page-node-id="bbVuqJcRnCUrLBdlwFY7mE" href="2026-12-28-试跑-全局时间表与共用锚点转场.md">2026-12-28-试跑-全局时间表与共用锚点转场.md</a>（当日沉淀，格式照规则范本）<br data-page-node-id="nPDEd5stGGlcw5OrupAhRd">
+      · <a data-page-node-id="HDtWLDiVaqwhlYunfCdkZz" href="方法模板-增补-2026-12-28-试跑.md">方法模板-增补-2026-12-28-试跑.md</a>（G/H/I + C 检查项新增 5 条）<br data-page-node-id="pYiuz8gGH6VepfzHbY6K6F">
+      · <code data-page-node-id="K6ayVnvXdZykoIuPjmDrfK" data-pnid-children="zZnTCQpFlTtRxojFgCoqqV">E:/catwang-llm-wiki/output/creator-watch/2026-12-28/</code>
+    </div>
+  </div>
+
+  <footer>小柒AI日报 · 固定板块：竞品速递 / 每日新鲜 / AI快讯 / 沉淀文件 · 每日新鲜只含导演与其他博主方法 · 每条配图或视频 · 名单 20 人（X 10 + 小红书 10）＋名单外固定追踪 · 07:30 学习沉淀 / 09:59 推送</footer>
+</div>
+<script data-page-node-id="jHPofNd0rpku34hz28Ajai" data-pnid-children="yDmaUdvuWDHn7oMzZ6TDOo">
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a, .mobilebar nav a'));
+  function mark(id){
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+  }
+  if('IntersectionObserver' in window){
+    var visible = new Map();
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0); });
+      var best = '', ratio = 0;
+      visible.forEach(function(v,k){ if(v > ratio){ ratio = v; best = k; } });
+      if(best) mark(best);
+    }, {rootMargin:'-12% 0px -62% 0px', threshold:[0, .1, .25, .5, .75]});
+    document.querySelectorAll('.sec[id]').forEach(function(s){ io.observe(s); });
+  }
+  links.forEach(function(a){
+    a.addEventListener('click', function(){ mark(a.getAttribute('href').slice(1)); });
+  });
+  /* 归档改为当前文档内浮层：本地与预览均不跨文件，避免面板拦截外部路径。 */
+  var archivePanel = document.getElementById('archive-panel');
+  function openArchive(){
+    archivePanel.classList.add('open');
+    archivePanel.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  }
+  function closeArchive(){
+    archivePanel.classList.remove('open');
+    archivePanel.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  Array.prototype.slice.call(document.querySelectorAll('a[href="../index.html"]')).forEach(function(a){
+    a.setAttribute('href','#archive-panel');
+    a.addEventListener('click', function(e){ e.preventDefault(); openArchive(); });
+  });
+  document.querySelector('.archive-close').addEventListener('click',closeArchive);
+  document.querySelector('.archive-current').addEventListener('click',function(){
+    closeArchive();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  archivePanel.addEventListener('click',function(e){ if(e.target === archivePanel) closeArchive(); });
+  document.addEventListener('keydown',function(e){ if(e.key === 'Escape') closeArchive(); });
+})();
+</script>
+
+
+</body></html>
