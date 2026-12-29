@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.29</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.29 &middot; 星期二 &middot; 第 137 期 &middot; 8 条速报</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">i. i. 人工智能法草案 · MAGI-2 开源 · FCA 警示</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>⚖️ 立法 · 开源 · 授权</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>中国人工智能法草案提请初审</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>Sand.ai 开源 MAGI-2</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>英国 FCA 警示 AI 智能体</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">ii. ii. Umber Finch · 混元 Hypa · M4 并发账本</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>🔍 检测 · 具身 · 容量</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">4.</span>Claude 桌面版暗藏检测模块</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">5.</span>腾讯混元发布 Hypa</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">6.</span>MiniMax M4 亮相 InferenceX</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">iii. iii. Codex Cloud iOS · 南京词元券</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>📱 原型 · 补贴</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">7.</span>Codex Cloud 支持 iPhone 实时预览</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">8.</span>南京启动首批词元券兑付</a>
+  </div>
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.29 &middot; Tue &middot; Issue 137</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>AI 的「权责清单」在年末被一次写清</strong> —— <strong>立法线</strong>中国《人工智能法（草案）》提请全国人大常委会初审，6 章 81 条把分级分类监管与全生命周期安全写进基础性立法；<strong>授权线</strong>英国 FCA 告诫别把银行密码交给 AI 智能体、汇丰等银行已禁止智能体登录，Anthropic 则因 Claude Desktop 隐藏设备检测模块「Umber Finch」紧急叫停；<strong>能力线</strong>Sand.ai 开源 482B 音视频底座 MAGI-2，腾讯混元用五个接口把编程智能体接进机器人，MiniMax M4 把 2.74T 模型并发账本摊在 InferenceX，Codex Cloud 让 iPhone 直接写并试玩 iOS 应用，南京把「词元券」补贴兑付到企业账上</p>
+    <div class="header-meta">
+      <span class="meta-tag">⚖️ 立法 · 开源 · 授权</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🔍 检测 · 具身 · 容量</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">📱 原型 · 补贴</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.29 &middot; 第 137 期</span>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. i. 人工智能法草案 · MAGI-2 开源 · FCA 警示</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">⚖️ 立法 · 开源 · 授权</div>
+    <div class="section-sub">权责清单、开源权属与智能体授权边界，在同一天被重新写清</div>
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">6 章 81 条：中国人工智能法草案提请初审</span>
+        <span class="card-tag">⚖️ 国内 / 基础立法 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 28 日</strong>，《中华人民共和国人工智能法（草案）》提请<strong>十四届全国人大常委会第二十六次会议</strong>初次审议，由国务院提出议案、司法部部长贺荣受委托作说明。这是我国 AI 领域<strong>基础性、综合性立法</strong>，共 <strong>6 章 81 条</strong>，覆盖总体要求、促进发展、加强治理、国际合作与法律责任。草案明确国家建立人工智能协调机制、构建覆盖<strong>全生命周期</strong>的安全风险防治体系，提出<strong>分级分类治理机制</strong>与动态适应监管，对「关键人工智能」作特别规定，并对不履行安全义务、导致严重后果及危害 AI 自身安全等行为明确法律责任</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">立法层级</div><div class="data-value">基础性综合法</div></div>
+        <div class="data-chip"><div class="data-label">篇幅</div><div class="data-value">6 章 81 条</div></div>
+        <div class="data-chip"><div class="data-label">监管机制</div><div class="data-value">分级分类 / 动态</div></div>
+        <div class="data-chip"><div class="data-label">重点</div><div class="data-value">关键人工智能</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">482B 音视频底座：Sand.ai 开源 MAGI-2</span>
+        <span class="card-tag">🎬 海外 / 开源视频 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 28 日</strong>，Sand.ai 开放 <strong>MAGI-2</strong> 底座权重与推理代码，Higgsfield 同日宣布完整开源并独家上线 <strong>MAGI-2.5</strong>，vLLM-Omni 与 SGLang 首日支持。MAGI-2 为 <strong>482B 总参数、每 token 激活约 27B</strong> 的 MoE 音视频扩散 Transformer，视频、音频与文本 token 共享时间轴，单次前向同步输出 <strong>540p/720p 画面与 44.1kHz 立体声</strong>，16 步去噪且无需 CFG。代价是 bf16 主体约 965GB、官方要求 <strong>8 张约 240GB 显存 GPU</strong>；许可为非商用免费、商用（含企业内部评估）须单独书面授权</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">参数规模</div><div class="data-value">482B / 27B 激活</div></div>
+        <div class="data-chip"><div class="data-label">输出</div><div class="data-value">720p + 立体声</div></div>
+        <div class="data-chip"><div class="data-label">硬件门槛</div><div class="data-value">8×240GB GPU</div></div>
+        <div class="data-chip"><div class="data-label">许可</div><div class="data-value">非商用免费</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">别交银行密码：英国 FCA 警示 AI 智能体</span>
+        <span class="card-tag">🏦 海外 / 金融监管 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 29 日</strong>，英国<strong>金融行为监管局（FCA）</strong>警告消费者切勿将银行账户密码或登录凭据交给 AI 智能体。调研显示<strong>八分之一</strong>受访成年人愿让智能体代投 <strong>100 英镑</strong>且不逐笔确认，18–24 岁人群近三分之一用过个人 AI 智能体，成年人整体比例 16%。FCA 战略总监夏洛特·克拉克强调「向 AI 求助」与「授权它替你办事」是两码事，须先查清访问权限并划清边界；<strong>汇丰等英国银行已禁止客户用 AI 智能体登录账户或发起支付</strong>，FCA 上月亦警告智能体涉足受监管金融服务将触发监管行动</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">愿代投 100 镑</div><div class="data-value">1/8 成年人</div></div>
+        <div class="data-chip"><div class="data-label">18–24 岁用过</div><div class="data-value">近 1/3</div></div>
+        <div class="data-chip"><div class="data-label">银行态度</div><div class="data-value">汇丰等已封禁</div></div>
+        <div class="data-chip"><div class="data-label">监管切口</div><div class="data-value">授权边界</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. ii. Umber Finch · 混元 Hypa · M4 并发账本</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🔍 检测 · 具身 · 容量</div>
+    <div class="section-sub">桌面端的暗、机器人侧的进与推理集群的算力账，同日摊开</div>
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">153 次系统查询：Claude 桌面版暗藏检测模块</span>
+        <span class="card-tag">🔍 海外 / 隐私争议 / P0</span>
+      </div>
+      <div class="card-desc">开源项目 LiteLoaderCC 逆向 Windows 版 Claude Desktop 发现加密模块 <strong>Umber Finch</strong>，由服务端下发密钥解密执行 WebAssembly。离线测试执行 <strong>153 次系统查询、生成 136 个字段</strong>，涵盖硬件标识、TPM、监听端口、代理与 hosts、杀软状态及主窗口 5 秒键鼠事件次数；真实登录请求 26 项检查、回传 20 个直接字段与 8291 字节加密报告。Anthropic 工程师 Addy Osmani 称系打击账号农场与转售的<strong>反滥用测试</strong>、未读聊天内容且已关闭，<strong>20.3155.2 版已移除</strong>，但涉及用户范围与数据留存仍未披露</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">离线查询</div><div class="data-value">153 次 / 136 字段</div></div>
+        <div class="data-chip"><div class="data-label">真实请求</div><div class="data-value">26 项检查</div></div>
+        <div class="data-chip"><div class="data-label">主要争议</div><div class="data-value">无告知无开关</div></div>
+        <div class="data-chip"><div class="data-label">现状</div><div class="data-value">已叫停并移除</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">五个接口操控机器人：腾讯混元发布 Hypa</span>
+        <span class="card-tag">🤖 国内 / 具身智能 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 28 日</strong>，腾讯混元公布物理世界智能体 <strong>Hypa</strong> 与后训练模型 <strong>Hy4-Hypa</strong>：不另造机器人专用系统，直接复用 Claude Code / Codex 脚手架，仅通过 <strong>/spec、/status、/observe、/act、/finish 五个接口</strong>操控机器人，并隐藏物体真值位姿与通关信号。以 30 万条通用 + 10 万条机器人轨迹训练后，RoboDojo 与 RoboTwin 2.0 双臂桌面基准成功率由 <strong>34.0% 升至 64.7%</strong>，Token 消耗降约 <strong>66%</strong>、单任务成本从 1.28 美元降至 0.52 美元；RoboCasa365 跨本体任务由 23% 升至 46%。混元计划开源统一 RUA 框架</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">接口数</div><div class="data-value">5 个基础接口</div></div>
+        <div class="data-chip"><div class="data-label">成功率</div><div class="data-value">34.0% → 64.7%</div></div>
+        <div class="data-chip"><div class="data-label">Token 消耗</div><div class="data-value">约 −66%</div></div>
+        <div class="data-chip"><div class="data-label">跨本体</div><div class="data-value">23% → 46%</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">2432 并发上机：MiniMax M4 亮相 InferenceX</span>
+        <span class="card-tag">📊 国内 / 推理容量 / P1</span>
+      </div>
+      <div class="card-desc"><strong>12 月 28 日</strong>，MiniMax 将旗舰 <strong>M4</strong>（2.74T 总参数 / 66B 激活 / 1M 上下文）提交至 SemiAnalysis <strong>InferenceX</strong> 基准，在 GB300 NVL72 上给出一组容量权衡：<strong>1,800 并发</strong>时每 GPU 输出 1,084 tokens/s、P90 首 token 等待 <strong>4.01 秒</strong>；拉到 <strong>2,432 并发</strong>输出增至 1,291 tokens/s（+19%），P90 首 token 等待却近三倍至 <strong>11.29 秒</strong>。M4 通过共享 KV 向量把主注意力分支每 token KV 占用降至此前设计四分之一，配合 MFlashKV 冷热分层。权重尚未发布，属上线前容量预览</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">模型规模</div><div class="data-value">2.74T / 66B</div></div>
+        <div class="data-chip"><div class="data-label">1,800 并发</div><div class="data-value">4.01s 首 token</div></div>
+        <div class="data-chip"><div class="data-label">2,432 并发</div><div class="data-value">11.29s 首 token</div></div>
+        <div class="data-chip"><div class="data-label">KV 占用</div><div class="data-value">降至 1/4</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. iii. Codex Cloud iOS · 南京词元券</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">📱 原型 · 补贴</div>
+    <div class="section-sub">手机直接写并试玩应用，地方把 AI 用量补贴兑现到账</div>
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">不用 Xcode：Codex Cloud 支持 iPhone 实时预览</span>
+        <span class="card-tag">📱 海外 / 开发工具 / P1</span>
+      </div>
+      <div class="card-desc"><strong>12 月 28 日</strong>，OpenAI 宣布 <strong>Codex Cloud 新增 iPhone / iPad 应用实时预览</strong>：用户在电脑或 iPhone 上用自然语言描述需求，Codex 在云端构建代码，聊天旁直接出现可交互预览，边试玩边改，<strong>无需本地配置 Xcode</strong>。官方演示中，一句「给滑雪游戏加后空翻」让 Codex 为 Powderline 加上 Flip 按钮并交给用户试玩。面向 ChatGPT Plus / Pro / Business 的 Codex Cloud 用户，手机端可用私密链接打开；仅支持部分 SwiftUI、暂不支持 Android 与 Apple Watch，<strong>签名与安装原生应用仍需 Mac + Xcode</strong></div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">支持设备</div><div class="data-value">iPhone / iPad</div></div>
+        <div class="data-chip"><div class="data-label">本地环境</div><div class="data-value">无需 Xcode</div></div>
+        <div class="data-chip"><div class="data-label">可用人群</div><div class="data-value">Plus / Pro / Business</div></div>
+        <div class="data-chip"><div class="data-label">边界</div><div class="data-value">签名仍需 Mac</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">单主体最高 500 万：南京启动首批词元券兑付</span>
+        <span class="card-tag">🎫 国内 / 产业政策 / P1</span>
+      </div>
+      <div class="card-desc">南京市工信局、市财政局启动 <strong>2026—2027 年首批词元券兑付</strong>，<strong>12 月 28 日起线上登记</strong>（至 2027 年 1 月 10 日），兑付 2026 年 7 月 1 日至 10 月 31 日实际完成的智算服务费用。词元券分模型调用与智算租赁两类，单主体年度原则上仅可申领一类：<strong>模型调用补贴不超 50%、最高 500 万元</strong>，调用模型须已通过中央网信办备案；智算租赁对 OPC 最高 25 万元、其他主体最高 500 万元。申报门槛包括智算支出满 <strong>1 万元</strong>、与供算方无关联、未获其他财政支持，经区级审核与第三方审计公示后拨付</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">登记窗口</div><div class="data-value">12.28–01.10</div></div>
+        <div class="data-chip"><div class="data-label">模型调用</div><div class="data-value">≤50% / 500 万元</div></div>
+        <div class="data-chip"><div class="data-label">智算租赁</div><div class="data-value">最高 500 万元</div></div>
+        <div class="data-chip"><div class="data-label">硬门槛</div><div class="data-value">备案模型 / 满 1 万元</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这组新闻可以用一句话概括：<strong>三条线在同一天被写到了纸上——立法给 AI 划出全生命周期的责任框架，监管把「求助」与「授权」切开，桌面客户端的隐藏扫描则提醒我们：连装在自己电脑里的 AI，也该有一份看得见的权限说明书。</strong></p>
+    <p><strong>① 立法 · 开源 · 授权（#1–#3）</strong>。中国《人工智能法（草案）》6 章 81 条提请初审，以分级分类和动态适应监管覆盖全生命周期，并对「关键人工智能」设特别规定（#1）；Sand.ai 开放 482B/27B 激活的音视频联合生成底座 MAGI-2，但 8×240GB 硬件门槛与非商用许可让「开源」和「可商用」再次分道扬镳（#2）；英国 FCA 直接警告勿向 AI 智能体交银行密码，汇丰等银行已封禁智能体登录与支付（#3）。</p>
+    <p><strong>② 检测 · 具身 · 容量（#4–#6）</strong>。Claude Desktop 的 Umber Finch 模块在离线测试中做了 153 次系统查询，Anthropic 称系反滥用测试并已叫停，但透明度与数据留存仍待交代（#4）；腾讯混元 Hypa 复用 Claude Code / Codex 脚手架、只加五个接口就把双臂桌面成功率从 34.0% 提到 64.7%，Token 降约 66%（#5）；MiniMax M4 在 InferenceX 上把吞吐和首 token 延迟并排摊开——并发从 1,800 提到 2,432，产出多 19%，首 token P90 却从 4.01 秒拖到 11.29 秒（#6）。</p>
+    <p><strong>③ 原型 · 补贴（#7–#8）</strong>。Codex Cloud 让 iPhone 直接对话写并试玩 iOS 应用、无需本地 Xcode，但签名上架仍离不开 Mac（#7）；南京启动首批词元券兑付，按实际消耗的备案模型调用与智算支出补贴、单主体最高 500 万元，把「用起来」变成可兑现的政策账（#8）。</p>
+    <p>最值得并排读的是 <strong>#1、#3 与 #4</strong>：立法在写「全生命周期风险防治」，金融监管在切「求助」与「授权」，桌面客户端的暗扫描则暴露了告知缺口。三者指向同一个问题——当 AI 开始替人操作账户、文件和电脑，<strong>权限说明书、最小授权与人工复核</strong>必须写在产品前面，而不是等争议之后再补公告。</p>
+    <p>今天最高分给到 <strong>#1 中国人工智能法草案初审（9.5 / P0）</strong>：这不是某款模型的迭代，而是基础性综合立法第一次进入最高立法机关审议程序，分级分类与「关键人工智能」特别规定将定义未来数年的合规基线；配合 #3 的 FCA 警示与 #4 的设备检测争议，「授权边界」正从行业自律走向法条与监管动作。</p>
+    <p>五条可执行线索：<strong>① 建台账</strong>——按 #1 整理海报 / 视频 / CG 的 AI 参与记录与素材授权链路；<strong>② 最小权限</strong>——按 #3 让自动化投放与结算坚持敏感操作二次确认、禁代持主账号密码；<strong>③ 客户端审计</strong>——按 #4 对生产机上的 AI 桌面端核对权限与数据回传条款；<strong>④ 接口化封装</strong>——按 #5 把 Blender / 渲染管线封装为少量稳定接口，让智能体写代码编排；<strong>⑤ 体验预算先行</strong>——按 #6 给实时交互助手先定首 token 延迟上限，再决定并发规模，并关注 #8 的词元券申报窗口。</p>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
+
+
