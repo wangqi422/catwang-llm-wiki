@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>小柒AI日报 · 2026-12-30 · 微信简介</title>
+<style>
+  :root{
+    --bg:#F2EEDF;--ink:#2A241B;--muted:#746B5D;
+    --pink:#E1A4C2;--lemon:#D6DD63;--blush:#E8C9B6;--sage:#B7C7A8;
+    --line:rgba(42,36,27,.14);--card:rgba(255,255,255,.57);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;width:1080px;height:1440px;overflow:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:"Work Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  .poster{width:1080px;height:1440px;padding:54px 72px 38px;display:flex;flex-direction:column}
+  .serif{font-family:"Cormorant Garamond","Songti SC","Noto Serif SC","SimSun",Georgia,serif}
+  .kicker{font-family:"Cormorant Garamond","Songti SC","SimSun",Georgia,serif;font-style:italic;font-size:18px;letter-spacing:.035em;color:#665E52;line-height:24px}
+  .title-row{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
+  h1{font-family:"Cormorant Garamond","Songti SC","Noto Serif SC","SimSun",Georgia,serif;font-size:72px;font-weight:500;letter-spacing:-.045em;line-height:1.12;margin:0}
+  .dots{display:flex;gap:12px;padding:0 2px 0 24px}
+  .dots i{display:block;width:26px;height:26px;border-radius:50%}
+  .dots i:nth-child(1){background:var(--pink)}.dots i:nth-child(2){background:var(--lemon)}.dots i:nth-child(3){background:var(--blush)}.dots i:nth-child(4){background:var(--sage)}
+  .lead{font-size:20px;line-height:1.55;margin:0;color:#40382E;letter-spacing:.005em;max-width:900px}
+  .meta{display:flex;gap:24px;align-items:center;border-top:1px solid var(--line);margin-top:20px;padding-top:13px;font-size:13px;font-weight:650;letter-spacing:.06em;color:#5B5246}
+  .meta span:last-child{margin-left:auto;font-weight:500;color:var(--muted)}
+  .hero{margin:20px -72px 0;background:var(--pink);padding:24px 72px}
+  .hero-card{min-height:120px;border-radius:21px;background:rgba(255,255,255,.62);display:grid;grid-template-columns:72px 1fr auto;align-items:center;padding:18px 24px;gap:12px}
+  .num{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:44px;line-height:1;font-weight:400}
+  .hero-label,.pair-label{font-size:11px;line-height:1.3;font-weight:750;letter-spacing:.12em;color:#6A5B62;margin-bottom:6px}
+  .hero-title{font-size:26px;line-height:1.35;font-weight:750;letter-spacing:-.02em}
+  .hero-sub{font-size:13px;margin-top:8px;color:#6A5B62;letter-spacing:.04em}
+  .source-tag{display:inline-block;padding:5px 10px;border-radius:8px;background:rgba(214,221,99,.5);font-size:12px;font-weight:650;white-space:nowrap}
+  .hero .source-tag{align-self:center;background:rgba(255,255,255,.45)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .pair-card{min-height:116px;border-radius:17px;background:var(--card);padding:16px 18px;display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:start}
+  .pair-card .num{font-size:34px;margin-top:2px}
+  .pair-label{color:var(--muted)}
+  .pair-title{font-size:17px;line-height:1.42;font-weight:700;letter-spacing:-.01em}
+  .pair-sub{font-size:12px;line-height:1.4;color:var(--muted);margin-top:5px}
+  .category-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:18px}
+  .category-grid .section{margin-top:0;min-width:0}
+  .section{margin-top:18px}
+  .section-label{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+  .section-label h2{font-family:"Cormorant Garamond","Songti SC","SimSun",Georgia,serif;font-style:italic;font-weight:400;font-size:19px;margin:0;color:#6C6254}
+  .section-label span{font-size:12px;color:var(--muted);letter-spacing:.1em}
+  .rows{border-top:1px solid transparent}
+  .row{min-height:42px;display:grid;grid-template-columns:46px 1fr auto;align-items:center;border-bottom:1px solid var(--line);gap:8px}
+  .row .num{font-size:19px;color:#665E52}
+  .row-title{font-size:17px;line-height:1.35;font-weight:550;letter-spacing:.005em}
+  .row-tag{font-size:11px;color:var(--muted);letter-spacing:.08em;padding-left:12px}
+  .news-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+  .news-item{min-height:48px;display:grid;grid-template-columns:34px 1fr;align-items:center;border-bottom:1px solid var(--line);gap:6px}
+  .news-item .num{font-size:16px;color:#746B5D}
+  .news-item .row-title{font-size:14px;font-weight:520;line-height:1.3}
+  .news-item:nth-child(odd){border-right:1px solid var(--line);padding-right:18px}
+  .news-item:nth-child(even){padding-left:2px}
+  .compact .row{min-height:56px;grid-template-columns:34px minmax(0,1fr);padding:6px 0;gap:2px 6px;align-content:center}
+  .compact .row .num{font-size:18px;grid-row:1 / span 2}
+  .compact .row-title{font-size:15px;line-height:1.3}
+  .compact .row-tag{grid-column:2;padding-left:0;font-size:10px;line-height:1.2;margin-top:2px}
+  .bottom{margin-top:auto}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+  .stat{height:78px;border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .stat:nth-child(1){background:var(--pink)}.stat:nth-child(2){background:var(--lemon)}.stat:nth-child(3){background:var(--blush)}.stat:nth-child(4){background:var(--sage)}
+  .stat-label{font-family:"Cormorant Garamond","Songti SC","SimSun",Georgia,serif;font-size:14px;color:#4C4338}
+  .stat-value{font-family:"Cormorant Garamond","Songti SC","SimSun",Georgia,serif;font-size:26px;line-height:1.15;margin-top:4px}
+  .tagline{margin-top:16px;min-height:72px;border-radius:17px;background:rgba(232,201,182,.23);padding:15px 24px;display:flex;flex-direction:column;justify-content:center}
+  .tagline-main{font-size:21px;line-height:1.4;font-weight:550;letter-spacing:.01em}
+  .tagline-sub{font-size:13px;color:var(--muted);margin-top:4px}
+  footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-family:"Cormorant Garamond","Songti SC","SimSun",Georgia,serif;font-style:italic;font-size:13px;color:#7A7061}
+</style>
+</head>
+<body>
+<main class="poster">
+  <header>
+    <div class="kicker">Creator Watch · Daily Brief · 2026.12.30 · 周三</div>
+    <div class="title-row">
+      <h1>小柒 <span style="font-style:italic">AI 日报</span></h1>
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <p class="lead">今天的 9 条，主线是构图连续与素材分工 —— 竞品看三款官方新动作，博主学能直接复用的导演与工程方法。</p>
+    <div class="meta"><span>竞品 3 条</span><span>每日新鲜 2 条</span><span>AI快讯 4 条</span><span>SOFT EDITORIAL</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div class="num">01</div>
+      <div>
+        <div class="hero-label">每日新鲜 · 博主导演拆解</div>
+        <div class="hero-title">冷逸：统一凸弧 + 0 帧硬切，八组主体像同一条片</div>
+        <div class="hero-sub">同位置同曲率 · 128 BPM · 第 7 秒重音 · 文字避开弧区</div>
+      </div>
+      <span class="source-tag">今日重点</span>
+    </div>
+  </section>
+
+  <section class="pair">
+    <div class="pair-card">
+      <div class="num">02</div>
+      <div><div class="pair-label">竞品速递 · 官方动态</div><div class="pair-title">三角洲烟花反问 / 暗区 S8 上线 / CODM Neon Throttle</div><div class="pair-sub">官方 YouTube / B站具体原帖 · 3 / 3 官方源</div></div>
+    </div>
+    <div class="pair-card">
+      <div class="num">03</div>
+      <div><div class="pair-label">AI快讯 · 独立补扫</div><div class="pair-title">安全、隐私、世界模型与移动创作工具，4 条扫完</div><div class="pair-sub">Google / Claude / SeedWorld / Codex Cloud</div></div>
+    </div>
+  </section>
+
+  <div class="category-grid">
+    <section class="section compact">
+      <div class="section-label"><h2>竞品速递 · 3 条</h2><span>OFFICIAL</span></div>
+      <div class="rows">
+        <div class="row"><div class="num">01</div><div class="row-title">三角洲：烟花短片反问“撤离是唯一结局？”</div><div class="row-tag">官方 YouTube · 12.29</div></div>
+        <div class="row"><div class="num">02</div><div class="row-title">暗区无限：S8 双地图、权限机制与免费角色</div><div class="row-tag">官方 B站 · 12.29</div></div>
+        <div class="row"><div class="num">03</div><div class="row-title">CODM：用队友 POV 短梗包装 Neon Throttle</div><div class="row-tag">官方 YouTube · 12.27</div></div>
+      </div>
+    </section>
+
+    <section class="section compact">
+      <div class="section-label"><h2>每日新鲜 · 2 条</h2><span>WORKFLOWS</span></div>
+      <div class="rows">
+        <div class="row"><div class="num">01</div><div class="row-title">冷逸：同弧锚点 + 0 帧硬切 + 节拍重音</div><div class="row-tag">导演拆解 · 8 个代表帧</div></div>
+        <div class="row"><div class="num">02</div><div class="row-title">卡兹克：真人、实拍、AI、代码动效四分法</div><div class="row-tag">博主方法 · 工程资产复用</div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><h2>AI快讯 · 4 条</h2><span>SECURITY / RESEARCH / TOOLS</span></div>
+    <div class="news-grid">
+      <div class="news-item"><div class="num">01</div><div class="row-title">Google 披露 Gemini 测试环境遭未授权访问</div></div>
+      <div class="news-item"><div class="num">02</div><div class="row-title">Claude 关闭并移除反欺诈测试</div></div>
+      <div class="news-item"><div class="num">03</div><div class="row-title">字节 Seed 发布 SeedWorld 1.0 Preview</div></div>
+      <div class="news-item"><div class="num">04</div><div class="row-title">Codex Cloud 手机构建并预览 iOS 应用</div></div>
+    </div>
+  </section>
+
+  <div class="bottom">
+    <section class="stats">
+      <div class="stat"><div class="stat-label">竞品速递</div><div class="stat-value">3 条</div></div>
+      <div class="stat"><div class="stat-label">每日新鲜</div><div class="stat-value">2 条</div></div>
+      <div class="stat"><div class="stat-label">AI快讯</div><div class="stat-value">4 条</div></div>
+      <div class="stat"><div class="stat-label">竞品官方源</div><div class="stat-value">3 / 3</div></div>
+    </section>
+    <section class="tagline">
+      <div class="tagline-main">今日招式：同弧锚点锁连续，素材四分法定分工。</div>
+      <div class="tagline-sub">先画一条弧，再选八组主体；先标四类素材，再开模型。完整拆解见 H5。</div>
+    </section>
+    <footer><span>小柒AI日报 · 每日 09:59 推送</span><span>catwang-llm-wiki</span></footer>
+  </div>
+</main>
+</body>
+</html>
