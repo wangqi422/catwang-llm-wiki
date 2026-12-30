@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.30 &middot; 星期三 &middot; 第 138 期 &middot; 8 条速报</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">i. 代码失窃 · 国会作证 · TPU 换座</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>🔐 资产 · 问责 · 算力</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>两款 Gemini 4 代码失窃，FBI 介入</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>五大 AI 巨头 CEO 明年 2 月赴国会</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>谷歌 TPU 产量或追平英伟达</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">ii. 朗兰兹证明 · SeedWorld · MiniCPM-o 5.5</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>🧮 证明 · 世界 · 交互</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">4.</span>1800 万行 AI 证明朗兰兹</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">5.</span>字节发布 SeedWorld 4D 世界</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">6.</span>面壁开源 MiniCPM-o 5.5</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">iii. 蚂蚁灵波 60 亿 · TinyASR 换协议</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🤖 具身 · 端侧</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">7.</span>蚂蚁灵波完成 60 亿元 A 轮</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">8.</span>Telegram TinyASR 改用 Apache 2.0</a>
+  </div>
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.30 &middot; Wed &middot; Issue 138</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>AI 的「资产账本」在同一天被摊开</strong> —— <strong>资产线</strong>谷歌两款 Gemini 4 模型代码副本被窃、Alphabet 报备 SEC 且 FBI 介入，五大 AI 巨头 CEO 被约赴国会作证，谷歌 TPU 明年产量或追平英伟达、Meta 包租 Crux AI 算力；<strong>能力线</strong>匿名 1800 万行 Lean 朗兰兹证明进入 MIT 核验，字节 SeedWorld 把子弹时间做成可编程 4D 世界，面壁开源全双工 MiniCPM-o 5.5，蚂蚁灵波拿下 60 亿元 A 轮，Telegram 把 75 语种端侧语音模型换成 Apache 2.0</p>
+    <div class="header-meta">
+      <span class="meta-tag">🔐 资产 · 问责 · 算力</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🧮 证明 · 世界 · 交互</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🤖 具身 · 端侧</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.30 &middot; 第 138 期</span>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. 代码失窃 · 国会作证 · TPU 换座</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🔐 资产 · 问责 · 算力</div>
+    <div class="section-sub">代码柜、听证席与算力订单，在同一天被重新点名</div>
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">两款 Gemini 4 代码失窃，FBI 介入</span>
+        <span class="card-tag">🔐 海外 / 模型安全 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 29 日</strong>，谷歌确认 <strong>12 月 24 日至 25 日</strong>圣诞期间，攻击者利用涉及员工登录凭证的漏洞侵入托管 Gemini 模型的独立云端测试环境，获取 <strong>Gemini 4 Hydrogen</strong> 与 <strong>Gemini 4 Carbon</strong> 部分版本代码副本，随后访问被阻断。母公司 Alphabet 同日向 SEC 提交 <strong>Form 8-K</strong>，按第 1.05 项「重大网络安全事件」报备；据《金融时报》与彭博社，<strong>FBI 已介入调查</strong>。谷歌称未发现模型篡改、内部人员参与或客户与训练数据被访问，也未触及未发布下一代模型，但<strong>未正面说明模型权重是否外泄</strong>，成为最大风险变量；当日股价跌约 1.6%</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">披露日期</div><div class="data-value">12 月 29 日</div></div>
+        <div class="data-chip"><div class="data-label">受影响模型</div><div class="data-value">Hydrogen / Carbon</div></div>
+        <div class="data-chip"><div class="data-label">监管动作</div><div class="data-value">SEC 8-K / FBI</div></div>
+        <div class="data-chip"><div class="data-label">最大悬念</div><div class="data-value">权重是否外泄</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">五大 AI 巨头 CEO 明年 2 月赴国会作证</span>
+        <span class="card-tag">🏛️ 海外 / 监管问责 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 29 日</strong>，美国众议院能源与商务委员会宣布，<strong>OpenAI 奥尔特曼、Anthropic 阿莫代伊、Alphabet 皮查伊、Meta 扎克伯格、SpaceX 马斯克</strong>将于 <strong>2027 年 2 月 9 日</strong>集体出席听证会，就 AI 风险与监管作证，五人均未收到传票即同意出席，这将是新一届国会首批听证会之一。即将出任委员会主席的民主党众议员帕隆表示，国会已准备好制定「强大且具执行力的安全护栏」；议题覆盖 AI 安全、企业责任、算法透明度、深度伪造、未成年人保护，以及数据中心扩张推高的居民用电成本</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">听证日期</div><div class="data-value">2027.02.09</div></div>
+        <div class="data-chip"><div class="data-label">出席人数</div><div class="data-value">5 位 CEO</div></div>
+        <div class="data-chip"><div class="data-label">政治背景</div><div class="data-value">民主党掌控国会</div></div>
+        <div class="data-chip"><div class="data-label">重点议题</div><div class="data-value">安全 / 电力成本</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">谷歌 TPU 产量或追平英伟达，Meta 包租</span>
+        <span class="card-tag">⚡ 海外 / 算力格局 / P0</span>
+      </div>
+      <div class="card-desc">路透社 <strong>12 月 30 日</strong>援引知情人士称，谷歌正把自研 <strong>TPU</strong> 销售范围从自家数据中心扩大到外部客户，预计 <strong>2027 年在台积电等代工厂的新品产量与英伟达大致持平</strong>；另一知情人士称，<strong>Meta 已同意租用谷歌与黑石合资企业 Crux AI 持有的 2027 年大部分 TPU 算力</strong>。谷歌此前已与甲骨文、Crux AI 建立销售渠道；相关方均未正面确认。英伟达仍称需求超过供应、预计下一财年营收增长 <strong>75%</strong>，但客户对 CUDA 迁移顾虑下降、AMD 与自研芯片进入常规备选，议价权正成为真正变量</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">比较口径</div><div class="data-value">2027 新品产量</div></div>
+        <div class="data-chip"><div class="data-label">大客户动作</div><div class="data-value">Meta 包租 TPU</div></div>
+        <div class="data-chip"><div class="data-label">英伟达预期</div><div class="data-value">下财年 +75%</div></div>
+        <div class="data-chip"><div class="data-label">未确认项</div><div class="data-value">排产与租约金额</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. 朗兰兹证明 · SeedWorld · MiniCPM-o 5.5</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🧮 证明 · 世界 · 交互</div>
+    <div class="section-sub">机器在重算数学的地基，也在重写镜头的语法</div>
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">1800 万行 AI 证明朗兰兹，MIT 核验中</span>
+        <span class="card-tag">🧮 海外 / AI for Math / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 29 日</strong>，匿名开发者在 GitHub 上传 <strong>constantterm/gln</strong>（Apache-2.0），以 Lean 给出约 <strong>1816 万行代码、129496 个文件、近 100 GB 数据</strong>的证明，声称覆盖数域上 GL_n 的<strong>朗兰兹互反</strong>、大黎曼假设、拉马努金–塞尔伯格猜想等 <strong>29 项主定理、3858 条形式化定理</strong>。据《科学美国人》，作者使用了 AI；MIT 数学家 Andrew Sutherland 用 Claude Code 在隔离 AWS 环境独立核验，截至 29 日 15:25 UTC，<strong>8 项检查通过 5 项、1 项运行、2 项因 99.7 GB 导出过大暂无结论，拒绝数为 0</strong>。核验只证明代码自洽，不等于命题表述正确，也尚未经过同行评议</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">代码规模</div><div class="data-value">1816 万行 Lean</div></div>
+        <div class="data-chip"><div class="data-label">主定理</div><div class="data-value">29 项 / 3858 条</div></div>
+        <div class="data-chip"><div class="data-label">MIT 核验</div><div class="data-value">5/8 通过 · 0 拒绝</div></div>
+        <div class="data-chip"><div class="data-label">关键提醒</div><div class="data-value">非同行评议</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">字节发布 SeedWorld：4D 世界与子弹时间</span>
+        <span class="card-tag">🎬 国内 / 世界模型 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 29 日晚</strong>，字节跳动 Seed 推出 <strong>SeedWorld 世界模型</strong>，探索 Programmable World Model 范式，把空间布局、物体运动、相机视角与事件逻辑拆成可独立设定的变量，控制能力可开放为接口。模型可基于图像、视频、草图与三维几何体构建<strong> 4D 世界</strong>，沿指定相机轨迹生成未见新视角，并可让时间定格、镜头继续移动实现<strong>「子弹时间」</strong>；支持键鼠、自然语言与拖拽轨迹交互，保持物理、记忆与视听一致性，同步生成视频、环境音、对白与音乐。官方称 <strong>SeedWorld 1.0 Preview</strong> 在五项公开基准取得最佳结果，目前仅面向受邀企业开放</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">核心范式</div><div class="data-value">可编程世界模型</div></div>
+        <div class="data-chip"><div class="data-label">招牌能力</div><div class="data-value">4D / 子弹时间</div></div>
+        <div class="data-chip"><div class="data-label">基准成绩</div><div class="data-value">5 项公开最佳</div></div>
+        <div class="data-chip"><div class="data-label">开放范围</div><div class="data-value">受邀企业 Preview</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">面壁开源全双工模型 MiniCPM-o 5.5</span>
+        <span class="card-tag">🎙️ 国内 / 开源多模态 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 29 日</strong>，面壁智能 OpenBMB 以 <strong>Apache-2.0</strong> 正式开源 <strong>MiniCPM-o 5.5</strong> 权重，采用 <strong>35B-A3B MoE</strong> 架构、每次仅激活约 3B 参数，可在「边听、边看、边说」的同时<strong>思考与调用工具</strong>。OmniAgent-Flow 每秒循环判断开口、继续听或调用工具，把实时音视频、语音、推理与工具调用交错在同一时间线；LES 2.0 将显存从 <strong>42.4 GiB 降至 7.58 GiB（−82%）</strong>，P95 帧级决策延迟从 2.28s 降至 <strong>0.88s</strong>，已在 iPad 跑通实时交互。Omni-StreamingEval 76.6、FDB v1.5 86.4，vLLM-Omni 与 SGLang-Omni 首日支持</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">参数架构</div><div class="data-value">35B-A3B MoE</div></div>
+        <div class="data-chip"><div class="data-label">显存优化</div><div class="data-value">42.4→7.58 GiB</div></div>
+        <div class="data-chip"><div class="data-label">P95 延迟</div><div class="data-value">0.88 秒</div></div>
+        <div class="data-chip"><div class="data-label">开源协议</div><div class="data-value">Apache-2.0</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. 蚂蚁灵波 60 亿 · TinyASR 换协议</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">🤖 具身 · 端侧</div>
+    <div class="section-sub">资本与开放协议，从两头把物理与终端的门槛往下压</div>
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">蚂蚁灵波完成 60 亿元 A 轮融资</span>
+        <span class="card-tag">🤖 国内 / 具身智能 / P1</span>
+      </div>
+      <div class="card-desc"><strong>12 月 29 日</strong>，蚂蚁集团旗下具身智能公司<strong>蚂蚁灵波科技</strong>宣布完成 <strong>60 亿元人民币 A 轮融资</strong>，20 余家产业与财务机构参投，包括中国电信人工智能基金、汇川产投、蓝思科技、深创投、君联资本、北京机器人基金、春华资本、中信证券投资等，蚂蚁集团持续跟投，资金用于<strong>具身原生基础模型研发与商业化落地</strong>。据《经济参考报》，这是国内具身智能行业<strong>单笔融资第二高</strong>，仅次于小鹏机器人 8 月的 9 亿美元首轮，略高于宇树科技上市后净募约 59.17 亿元；本轮未披露估值。公司主打机器人「通用大脑」，已开源 LingBot-VLA 2.0 并在工业上下料、线束整理、物流分拣与药房拣选落地</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">融资规模</div><div class="data-value">60 亿元 A 轮</div></div>
+        <div class="data-chip"><div class="data-label">行业位次</div><div class="data-value">单笔第二高</div></div>
+        <div class="data-chip"><div class="data-label">技术路线</div><div class="data-value">具身原生通用大脑</div></div>
+        <div class="data-chip"><div class="data-label">落地场景</div><div class="data-value">工业 / 物流 / 药房</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">Telegram TinyASR 改用 Apache 2.0</span>
+        <span class="card-tag">🗣️ 海外 / 端侧语音 / P1</span>
+      </div>
+      <div class="card-desc"><strong>12 月 29 日</strong>，Telegram 将端侧离线语音识别栈 <strong>TinyASR</strong> 及全部检查点由 <strong>GPL-3.0-or-later 切换为 Apache 2.0</strong>，闭源商业项目可免费集成，模型同日登顶 Hugging Face 全站榜。该栈为约 <strong>60M 参数</strong>的 INT4 量化 Zipformer 系列，38 个语言包覆盖 <strong>75 种语言及文字变体</strong>，单包 gzip 后仅 <strong>30–38 MiB</strong>，以多线程 Rust 库 + C API 提供 ARM / x86-64 / WebAssembly 内核，CPU 离线运行；官方自测在 197 个共享测试集中 193 项优于 Whisper Small，FLEURS 阿拉伯语词错率 5.0%，全部 40 个模型 float32 检查点与微调脚本同步开放</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">协议变更</div><div class="data-value">GPL→Apache 2.0</div></div>
+        <div class="data-chip"><div class="data-label">模型规模</div><div class="data-value">约 60M / INT4</div></div>
+        <div class="data-chip"><div class="data-label">语言覆盖</div><div class="data-value">75 种 / 30–38 MiB</div></div>
+        <div class="data-chip"><div class="data-label">对比成绩</div><div class="data-value">193/197 胜 Whisper Small</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>今天这组新闻可以用一句话概括：<strong>同一天里，AI 的「钥匙」「位子」和「账本」被人同时翻检——员工凭证撬开了 Gemini 4 的代码柜，五位掌门被约到国会解释规则，Meta 则把明年大部分 TPU 算力租进了自己的账本；而 1800 万行 Lean 证明与 SeedWorld 的子弹时间又提醒我们，这台机器一边在重算数学的地基，一边在重写镜头的语法。</strong></p>
+    <p><strong>① 资产 · 问责 · 算力（#1–#3）</strong>。谷歌确认两款 Gemini 4 模型代码副本被窃、Alphabet 报备 SEC 且 FBI 介入，公告却未正面回应权重是否外泄，成为最大悬念（#1）；五大 AI 企业 CEO 将于 2027 年 2 月 9 日集体赴众议院作证，监管重心从宽松转向有约束力的护栏与电力成本（#2）；路透社曝谷歌 TPU 明年新品产量或追平英伟达、Meta 包租 Crux AI 大部分 2027 年算力，CUDA 护城河开始松动（#3）。</p>
+    <p><strong>② 证明 · 世界 · 交互（#4–#6）</strong>。匿名作者用 AI 写出约 1816 万行 Lean 朗兰兹证明，MIT 核验 5/8 通过且 0 拒绝，但代码自洽不等于命题表述正确（#4）；字节 SeedWorld 把视角、运动、事件与时间解耦，4D 世界与子弹时间把生成从「抽卡」推向「导演式控制」（#5）；面壁开源 35B-A3B 全双工 MiniCPM-o 5.5，用 LES 2.0 把显存压到 7.58 GiB，让边听边看边说边调用工具跑上 iPad（#6）。</p>
+    <p><strong>③ 具身 · 端侧（#7–#8）</strong>。蚂蚁灵波拿下 60 亿元 A 轮，资本继续押注机器人「通用大脑」与工业物流场景交付（#7）；Telegram 把 75 语种端侧 ASR TinyASR 换成 Apache 2.0，30–38 MiB 单包离线跑，直接打开闭源商用集成路径（#8）。</p>
+    <p>最值得并排读的是 <strong>#1、#2 与 #4</strong>：一边是前沿模型的核心代码被传统凭证漏洞撬开，一边是掌门人被请进国会讨论规则，另一边是 AI 生成的 1800 万行证明让数学家不得不建一套机器核验流程。三件事指向同一个转折——<strong>「信任」正在从口头的承诺，变成可审计的权限、可披露的事件与可复现的验收清单</strong>。</p>
+    <p>今天最高分给到 <strong>#1 Gemini 4 代码失窃（9.5 / P0）</strong>：这是头部 AI 公司首次公开承认自研前沿模型代码副本被盗，还叠加 SEC 重大事件报备与 FBI 介入；权重去向未明之前，所有依赖闭源前沿模型的团队都该重新审视自己的密钥、测试环境与供应链条款。</p>
+    <p>五条可执行线索：<strong>① 最小权限</strong>——按 #1 把 API 密钥、预览环境与权重仓库做隔离和独立审计；<strong>② 授权台账</strong>——按 #2 为欧美投放的 AI 素材提前备好披露、肖像与声音授权证据链；<strong>③ 多供应商配置</strong>——按 #3 让视频生成与渲染管线不绑定单一云/芯片，用比价压成本；<strong>④ 导演式预演</strong>——按 #5 申请 SeedWorld 候补，用 1–2 个枪械或地图分镜试跑子弹时间工作流；<strong>⑤ 本地字幕初稿</strong>——按 #8 用 TinyASR 做多语种预告片与采访离线转写，上线前按目标语种实测词错率。</p>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
+
+
+
