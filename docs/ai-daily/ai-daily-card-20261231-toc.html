@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2026.12.31</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2026.12.31 &middot; 星期四 &middot; 第 139 期 &middot; 8 条速报</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">i. Grok 5 · 蒸馏门 · MAI 性价比</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>🏆 真本事 · 抄近道 · 性价比</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>Grok 5 beta 开放超所有前沿模型</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>NYT 曝 SpaceX 蒸馏 Claude 训练 Grok</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>微软 MAI：前沿智能无需前沿价</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">ii. Qwen 图像 · 专利判例 · 算力资本</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>🎨 图像 · 判例 · 算力</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">4.</span>阿里 Qwen-Image-3.5 百轮编辑</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">5.</span>最高法：AI 不能当专利发明人</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">6.</span>甲骨文借款 157 亿购 Jalapeño</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">iii. 蚂蚁语音 · Kimi 生命科学</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🎙️ 语音 · 垂直</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">7.</span>蚂蚁开源全双工 LLaDA3.0-Live</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">8.</span>Kimi 生命科学套件 20 项技能</a>
+  </div>
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2026.12.31 &middot; Thu &middot; Issue 139</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>AI 把「真本事」和「抄近道」同时端上了桌</strong> —— <strong>能力线</strong>马斯克官宣 Grok 5 beta 开放、号称在 Tesla/SpaceX 真实工程基准上超越所有公开前沿模型，微软用 MAI 年度回顾把「前沿智能、无需前沿价」写成标语，阿里 Qwen-Image-3.5 把百轮编辑做成像素级稳态；<strong>代价线</strong>《纽约时报》起底 SpaceX 偷用 Claude 蒸馏训练 Grok 一年多、马斯克承认主动叫停却强调 1205 亿美元算力合作照旧，最高法终审一锤定音 AI 不能当专利发明人，甲骨文则借博通 157 亿美元贷款把 OpenAI 定制芯片 Jalapeño 收进自己口袋</p>
+    <div class="header-meta">
+      <span class="meta-tag">🏆 真本事 · 抄近道 · 性价比</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🎨 图像 · 判例 · 算力</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🎙️ 语音 · 垂直</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2026.12.31 · 第 139 期</span>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Grok 5 · 蒸馏门 · MAI 性价比</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🏆 真本事 · 抄近道 · 性价比</div>
+    <div class="section-sub">能力官宣、训练捷径与价格锚点，同一天被摆上台面</div>
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">Grok 5 beta 开放，马斯克称超所有前沿模型</span>
+        <span class="card-tag">🏆 海外 / 前沿模型 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 31 日</strong>，马斯克在 X 官宣 <strong>Grok 5 测试版（beta）已向部分用户开放</strong>，用于收集反馈、打磨「仍显粗糙之处」。他给出高调判断：在 <strong>Tesla 与 SpaceX 的部分真实工程基准</strong>上，Grok 5 「已超越目前所有公开发布的前沿模型，且仍在持续提升」，因此「命名为 Grok 5 是理所当然的」。按此前披露的技术轮廓，Grok 5 参数规模约 <strong>6 万亿（6T）</strong>、混合专家架构、原生支持多模态与实时视频理解，训练依托 xAI 吉瓦级超算集群 <strong>Colossus 2</strong>；马斯克此前曾预计 Grok 5 有约 <strong>10% 概率触及 AGI</strong>。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">官宣日期</div><div class="data-value">12 月 31 日</div></div>
+        <div class="data-chip"><div class="data-label">参数规模</div><div class="data-value">约 6 万亿 MoE</div></div>
+        <div class="data-chip"><div class="data-label">叙事口径</div><div class="data-value">真实工程基准</div></div>
+        <div class="data-chip"><div class="data-label">算力底座</div><div class="data-value">Colossus 2</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">NYT 曝 SpaceX 蒸馏 Claude 训练 Grok</span>
+        <span class="card-tag">🔐 海外 / 模型安全 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 30 日</strong>，《纽约时报》援引十余名现职与前 SpaceX 员工报道：过去一年多，SpaceX 工程师<strong>持续对比 Grok 与 Anthropic 模型的回答，有时直接把 Claude 回复上传给 Grok 作训练数据</strong>，并曾启动专项训练 Grok 编程能力——原计划收集 <strong>100 万个</strong>分步编程示例（约 <strong>5000 亿 token</strong> 完整任务轨迹），收集约 <strong>10 万个</strong>后停止。这种「用一个模型输出训练另一个」即<strong>蒸馏（distillation）</strong>，Anthropic 条款明令禁止。Anthropic 交涉后，SpaceX 关停涉及数百名员工的项目、参与者访问权限被永久切断。马斯克同日长文反驳，称是<strong>自己因「数据污染」主动叫停</strong>、几天内即恢复、Tesla 上周已与 Anthropic 签长期协议；并强调 Grok 训练量约 <strong>130 万亿 token</strong>，少量 Claude 示例「无关紧要」。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">计划采集</div><div class="data-value">100 万示例 / 5000 亿 token</div></div>
+        <div class="data-chip"><div class="data-label">实际停止</div><div class="data-value">约 10 万示例</div></div>
+        <div class="data-chip"><div class="data-label">执行手段</div><div class="data-value">机构→个人→第三方账户</div></div>
+        <div class="data-chip"><div class="data-label">算力绑定</div><div class="data-value">协议最高 1205 亿美元</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">微软 MAI 年度回顾：前沿智能无需前沿价</span>
+        <span class="card-tag">💰 海外 / 模型矩阵 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 30 日</strong>，微软 AI 发布 <strong>MAI 2026 年度回顾</strong>，把全年主线概括为「<strong>前沿智能，无需前沿价格</strong>」：<strong>MAI Code 2</strong> 在四项编码基准达 <strong>GPT-6.1 Sol 的 98%</strong>、成本约为其 <strong>40%</strong>；<strong>MAI Cyber 2 Flash</strong> 在 CyberGym-E2E 击败 GPT-6 Astra、单任务成本不到其 <strong>2%</strong>；<strong>MAI Image 2.7</strong> 登顶 Artificial Analysis 图像编辑榜、成本仅为 GPT Image 2.6 Sunburst (max) 的 <strong>五分之一</strong>；<strong>MAI Transcribe 2 Streaming</strong> 以准确率首次登顶。落地规模上，MAI 已帮助 <strong>300 万开发者</strong>在 GitHub Copilot 写软件，<strong>Dragon Copilot</strong> 每月支持 <strong>1000 万次</strong>临床对话；AT&T 定制的 MAI Code 2 Flash 在 5G 网络分析中以 GPT-6.1 Sol <strong>1/50 成本</strong>胜出。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">编码性价比</div><div class="data-value">98% 能力 / 40% 成本</div></div>
+        <div class="data-chip"><div class="data-label">安全性价比</div><div class="data-value">胜 Astra / <2% 成本</div></div>
+        <div class="data-chip"><div class="data-label">图像编辑</div><div class="data-value">AA 榜登顶 / 1/5 价</div></div>
+        <div class="data-chip"><div class="data-label">落地规模</div><div class="data-value">300 万开发者</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. Qwen 图像 · 专利判例 · 算力资本</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🎨 图像 · 判例 · 算力</div>
+    <div class="section-sub">从像素级编辑到司法划界，再到芯片的金融杠杆</div>
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">阿里 Qwen-Image-3.5：百轮编辑像素级稳</span>
+        <span class="card-tag">🎨 国内 / 图像生成 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 30 日</strong>，阿里通义实验室发布图像生成与编辑一体模型 <strong>Qwen-Image-3.5</strong>，支持文生图、图生图与<strong>多轮连续编辑</strong>：官方演示<strong>连续编辑上百轮仍保持像素级一致</strong>（家书案例 <strong>158 轮</strong>、蒙娜丽莎换装 <strong>500 轮</strong>），一次最多输入 <strong>10 张参考图</strong>融合，并<strong>原生输出 RGBA 四通道透明图像</strong>、原生渲染数十种语言文字。榜单亮眼：<strong>Image Edit Arena 1481 分并列第 3</strong>（较前代 2.1 的 1363 分提升 118 分）、<strong>物体增删替换子项第 1</strong>，助力阿里升至总榜第 2 实验室；Artificial Analysis 口径图像编辑榜第 5、<strong>每千张价格降至约 12 美元</strong>（较 3.0-Pro 低 70%），fal 等平台已同步上线、最高 4.2 megapixels 与 1:8~8:1 宽高比。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">连续编辑</div><div class="data-value">最高 500 轮像素级稳</div></div>
+        <div class="data-chip"><div class="data-label">参考图</div><div class="data-value">单次最多 10 张</div></div>
+        <div class="data-chip"><div class="data-label">透明输出</div><div class="data-value">原生 RGBA 四通道</div></div>
+        <div class="data-chip"><div class="data-label">榜单 / 价格</div><div class="data-value">编辑榜第3 / 降 70%</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">最高法终审：AI 不能作为专利发明人</span>
+        <span class="card-tag">⚖️ 国内 / 监管判例 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 30 日报道</strong>，最高人民法院知识产权法庭对泰勒以人工智能系统「<strong>达布斯（DABUS）</strong>」为发明人的专利驳回复审案作出<strong>终审判决</strong>：驳回上诉、维持原判，明确<strong>人工智能系统不属于民事主体，不能被认定为专利法意义上的发明人</strong>。判决同时给出关键平衡点——<strong>否定 AI 作为发明人，并不意味着 AI 完成的发明不能被授予专利</strong>，AI 辅助产生的成果仍可依现行规则归属到合格申请人名下。这是中国最高审判机关首次在终审层面就「AI 能否当发明人」表态，与英美此前对 DABUS 案的裁判口径趋同。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">案名</div><div class="data-value">DABUS 专利驳回复审</div></div>
+        <div class="data-chip"><div class="data-label">裁判结果</div><div class="data-value">终审维持原判</div></div>
+        <div class="data-chip"><div class="data-label">核心认定</div><div class="data-value">AI 非民事主体</div></div>
+        <div class="data-chip"><div class="data-label">全球口径</div><div class="data-value">与英美趋同</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">甲骨文借款 157 亿购 OpenAI 芯片 Jalapeño</span>
+        <span class="card-tag">⚡ 海外 / 算力资本 / P0</span>
+      </div>
+      <div class="card-desc">据 The Information <strong>12 月 30 日报道</strong>，甲骨文已安排向博通借款至多 <strong>157 亿美元</strong>，采购 OpenAI 定制数据中心芯片 <strong>Jalapeño</strong>（OpenAI 与博通联合设计、主要用于 AI 推理）。交易的特殊之处在<strong>供应商出资</strong>：博通作为芯片设计制造方，反过来为甲骨文采购提供贷款。甲骨文或将<strong>直接拥有这批芯片再出租给 OpenAI</strong>，总采购金额可能超过贷款规模——等于把「OpenAI 想要的定制芯片」先收进自己资产负债表，再以租赁形式喂给 OpenAI。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">贷款规模</div><div class="data-value">至多 157 亿美元</div></div>
+        <div class="data-chip"><div class="data-label">出资方</div><div class="data-value">博通（供应商融资）</div></div>
+        <div class="data-chip"><div class="data-label">芯片用途</div><div class="data-value">OpenAI AI 推理</div></div>
+        <div class="data-chip"><div class="data-label">商业模式</div><div class="data-value">甲骨文持有再转租</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. 蚂蚁语音 · Kimi 生命科学</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">🎙️ 语音 · 垂直</div>
+    <div class="section-sub">全双工对话与学科工具箱，把门槛往自然与专业两头压</div>
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">蚂蚁开源全双工语音模型 LLaDA3.0-Live</span>
+        <span class="card-tag">🎙️ 国内 / 开源语音 / P1</span>
+      </div>
+      <div class="card-desc"><strong>12 月 30 日</strong>，蚂蚁集团 inclusionAI 开源中英双语<strong>全双工语音模型 LLaDA3.0-Live</strong>，可在说话的同时持续接收用户语音、<strong>用户插话时能停下倾听</strong>。其 Thinker 采用<strong>混合专家架构，总参数 79 亿、每词元激活 13 亿</strong>，Talker 输出 <strong>24 kHz</strong> 语音。同系列还发布<strong>LLaDA3.0-Air-Preview</strong>——超 <strong>1000 亿参数</strong>视觉语言模型，采用 <strong>Self-Spec 自投机解码</strong>：用块扩散并行起草 token、再用单次自回归验证，<strong>无需独立草稿模型</strong>即可加速推理。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">模型规模</div><div class="data-value">79 亿 MoE / 激活 13 亿</div></div>
+        <div class="data-chip"><div class="data-label">核心能力</div><div class="data-value">全双工 · 可打断倾听</div></div>
+        <div class="data-chip"><div class="data-label">音频输出</div><div class="data-value">24 kHz</div></div>
+        <div class="data-chip"><div class="data-label">姊妹模型</div><div class="data-value">Air-Preview 千亿级 VLM</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">Kimi 发布生命科学套件，集成 20 项科研技能</span>
+        <span class="card-tag">🧬 国内 / 垂直应用 / P1</span>
+      </div>
+      <div class="card-desc"><strong>12 月 30 日</strong>，月之暗面发布「<strong>Kimi 生命科学</strong>」套件，已在 <strong>Kimi Work</strong> 和 <strong>Kimi.com</strong> 同步上线。套件集成约 <strong>20 个专业科研技能</strong>，连接 <strong>PubMed、Open Targets、ChEMBL、UniProt</strong> 等 <strong>10 余个生物医学数据库</strong>，支持<strong>靶点评估、组学分析、蛋白质设计、科研绘图</strong>等任务；官方称这是早期版本、欢迎反馈。这是 Kimi 开放权重模型向垂直专业领域延伸的一次产品化落地，把通用模型包装成「开箱即用」的学科工具箱。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">科研技能</div><div class="data-value">约 20 项</div></div>
+        <div class="data-chip"><div class="data-label">数据库</div><div class="data-value">10+ 生物医学源</div></div>
+        <div class="data-chip"><div class="data-label">上线入口</div><div class="data-value">Kimi Work / Kimi.com</div></div>
+        <div class="data-chip"><div class="data-label">版本阶段</div><div class="data-value">早期版本</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>年末最后一天，AI 圈可以用一句话概括：<strong>「真本事」和「抄近道」被同时端上桌——马斯克一边高调官宣 Grok 5 beta 超所有前沿模型，一边被起底 SpaceX 偷用 Claude 蒸馏训练 Grok 一年多，而这场纠纷并未打断双方 1205 亿美元的算力合作。</strong></p>
+    <p><strong>① 真本事 · 抄近道 · 性价比（#1–#3）</strong>。马斯克官宣 Grok 5 beta 开放、用 Tesla/SpaceX 真实工程基准替代公开榜单立起「工程实用」卖点（#1）；NYT 起底 SpaceX 一年多偷用 Claude 蒸馏训练 Grok、原计划采集 100 万示例，防蒸馏的执行边界被看清——条款无强制力、落地靠账户体系（#2）；微软 MAI 年度回顾把「98% 能力 / 40% 甚至 2% 价格」做成护城河，卡位性价比帕累托前沿（#3）。</p>
+    <p><strong>② 图像 · 判例 · 算力（#4–#6）</strong>。阿里 Qwen-Image-3.5 把百轮编辑做成像素级稳态、原生 RGBA 透明输出、价格降 70%（#4）；最高法对 DABUS 案终审明确 AI 不能当专利发明人、却为 AI 完成的发明留专利通道（#5）；甲骨文向博通借款 157 亿美元采购 OpenAI 定制芯片 Jalapeño，供应商融资把算力军备的金融杠杆推到极致（#6）。</p>
+    <p><strong>③ 语音 · 垂直（#7–#8）</strong>。蚂蚁开源全双工可打断的 LLaDA3.0-Live，把语音交互推向真人级自然度（#7）；Kimi 生命科学套件用「通用模型 + 学科技能包 + 直连权威库」切入垂直域、从源头压住幻觉（#8）。</p>
+    <p>最值得并排读的是 <strong>#1、#2 与 #3</strong>：同一天里，一家公司既能官宣「超越所有前沿模型」，也能被曝「偷用对手模型」，而第三家则把「不争最强、只争最划算」写成战略。三件事指向同一个转折——<strong>前沿 AI 的竞争，正从单一的能力榜，分裂成「能力叙事 / 训练手段 / 价格锚点」三条战线</strong>。</p>
+    <p>今天最高分给到 <strong>#1 Grok 5 beta 开放（9.5 / P0）</strong>：6 万亿参数、跑在 Colossus 2 上、用真实工程基准替代公开榜，这是年末最重的一次能力官宣；但它与蒸馏门同框出现，也提醒我们「本事」与「近道」的边界，比官宣里写的更模糊。</p>
+    <p>五条可执行线索：<strong>① 工程实用话术</strong>——按 #1 用真实产线案例而非跑分截图展示素材生成能力；<strong>② 权属合规</strong>——按 #2、#5 留意第三方 AI 产出的条款权属边界，AI 生成素材署名与权属可据最高法口径稳定预期；<strong>③ 单位成本选型</strong>——按 #3、#4 把「单位成本」而非「榜单第一」作为图像/语音工序选型主指标；<strong>④ 可迭代素材</strong>——按 #4 用百轮不崩 + 原生透明底做角色立绘、装备换色的多版本迭代；<strong>⑤ 技能包思维</strong>——按 #8 把武器数值、地图数据做成技能包接进通用模型，快速搭宣发专用助手。</p>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
+
+
+
