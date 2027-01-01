@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2027.01.01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2027.01.01 &middot; 星期五 &middot; 第 140 期 &middot; 8 条速报</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">i. Grok 5 · River-1 · 加州水印</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>🏆 模型账 · 合规账</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>Grok 5 评测揭晓：AA 60 分</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>River AI 开源 2.66T 基座</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>加州水印法生效，开源也管</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">ii. Qwen 语音 · MAI 安全 · TRACE</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>🎙️ 语音 · 防御 · 实名</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">4.</span>Qwen-Audio-4 三模型齐发</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">5.</span>MAI Cyber 2 Flash 上线 MDASH</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">6.</span>TRACE 法案：开源实名下载</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">iii. 谷歌涨价 · 太空数据中心</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>⚡ 电价 · 云价 · 算力</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">7.</span>Gemini Flash API 今日翻倍</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">8.</span>FCC 批 8.8 万颗太空算力卫星</a>
+  </div>
+  <div class="sidebar-dots">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--lemon)"></i>
+    <i style="background:var(--blush)"></i>
+    <i style="background:var(--sage)"></i>
+  </div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches">
+      <i style="background:var(--pink)"></i>
+      <i style="background:var(--lemon)"></i>
+      <i style="background:var(--blush)"></i>
+      <i style="background:var(--sage)"></i>
+    </div>
+    <div class="header-kicker">AI Daily Report &middot; 2027.01.01 &middot; Fri &middot; Issue 140</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>2027 第一天，AI 把模型账、合规账、电力账同时摊开</strong> —— <strong>模型线</strong>Grok 5 用 1.8T 循环架构拿下 AA 60 分、11 天 22 万卡训完，River AI 用 4 人 60 天开源 2.66T 基座隔空对垒，阿里 Qwen-Audio-4 三款语音模型齐发；<strong>账单线</strong>加州隐藏水印法零时生效、《TRACE 法案》把实名登记推向开源下载，谷歌 Gemini Flash API 价格翻倍，微软把漏洞发现成本压到 11%，FCC 给 8.8 万颗太空数据中心开了绿灯，而美国 6 座燃煤电厂正为 AI 用电紧急延迟退役</p>
+    <div class="header-meta">
+      <span class="meta-tag">🏆 模型账 · 合规账</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">🎙️ 语音 · 防御 · 实名</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">⚡ 电价 · 云价 · 算力</span>
+      <span class="meta-tag">&middot;</span>
+      <span class="meta-tag">2027.01.01 · 第 140 期</span>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-chrome">
+      <span class="section-kicker">i. Grok 5 · River-1 · 加州水印</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🏆 模型账 · 合规账</div>
+    <div class="section-sub">两条训练路线隔空对垒，开源合规同一天落锤</div>
+    <div class="card" id="item-1">
+      <div class="card-chrome">
+        <span class="card-num">1</span>
+        <span class="card-title">Grok 5 评测揭晓：AA 60 分、11 天训完</span>
+        <span class="card-tag">🏆 海外 / 前沿模型 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 31 日晚至元旦</strong>，SpaceXSI 披露 <strong>Grok 5 为 1.8 万亿参数循环 Transformer</strong>，用 <strong>100 万亿 token、22 万块 NVIDIA GPU 历时 11 天</strong>训完，首个基于全新 C++ 技术栈的模型；3.6T 循环模型已训 <strong>35%</strong>。第三方 <strong>Artificial Analysis 综合智能指数 60 分</strong>（Grok 4.7 为 34 分，+25），与 Gemini 4 Neon (xhigh) 持平，仅次于 Opus 5.6（65）与 GPT-6.3 Astra（61）；<strong>AA-Briefcase 1822 Elo 登顶</strong>、演示质量 +325 Elo，幻觉率 <strong>6%</strong>，Terminal-Bench-Science 从 <strong>13% 飙至 79%</strong>。API <strong>$2/$6</strong> 每百万 token 测试半价，Grok Bot 首次回复提速约 60%，Demo 一次会话调度 <strong>2.9 万智能体写 450 万行代码</strong>重建曼哈顿 4.5 万余栋建筑。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">架构</div><div class="data-value">1.8T 循环 Transformer</div></div>
+        <div class="data-chip"><div class="data-label">训练</div><div class="data-value">22 万卡 / 11 天 / 100T</div></div>
+        <div class="data-chip"><div class="data-label">AA 指数</div><div class="data-value">60 分（+25）</div></div>
+        <div class="data-chip"><div class="data-label">API 定价</div><div class="data-value">$2 / $6 测试半价</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-2">
+      <div class="card-chrome">
+        <span class="card-num">2</span>
+        <span class="card-title">River AI 开源 2.66T 基座 River-1-Base</span>
+        <span class="card-tag">🔓 海外 / 开放权重 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 31 日</strong>，xAI 联创 <strong>Igor Babuschkin</strong> 创办的 River AI 发布开放权重基座 <strong>River-1-Base</strong>：总参数 <strong>2.66 万亿</strong>、每 token 激活 <strong>528 亿</strong>，原生 <strong>100 万 token 上下文</strong>。每层 <strong>1536 个细粒度专家仅激活 16 个</strong>，稀疏度约 <strong>96:1</strong>，官方称公开自回归基础模型之最，结合 Engram 条件记忆。<strong>4 人团队约 60 天</strong>在 <strong>2304 张 GB300</strong> 上用 <strong>15.42 万亿 token</strong> 从零训完，自研 Rust + CUDA 栈维持 <strong>57.3% MFU、97.7% 24 小时 goodput</strong>（约 138 万 GPU 小时，估算约 750 万美元）。权重已上 Hugging Face，许可要求下游模型保留「River」命名，Perplexity 将做后训练并接入 Perplexity Computer。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">总参数</div><div class="data-value">2.66T / 52.8B 激活</div></div>
+        <div class="data-chip"><div class="data-label">上下文</div><div class="data-value">原生 100 万 token</div></div>
+        <div class="data-chip"><div class="data-label">稀疏度</div><div class="data-value">96:1（1536 选 16）</div></div>
+        <div class="data-chip"><div class="data-label">团队与卡</div><div class="data-value">4 人 60 天 / 2304 GB300</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-3">
+      <div class="card-chrome">
+        <span class="card-num">3</span>
+        <span class="card-title">加州水印法今日生效，开源模型也管</span>
+        <span class="card-tag">⚖️ 海外 / 监管合规 / P0</span>
+      </div>
+      <div class="card-desc"><strong>2027 年 1 月 1 日</strong>，加州《AI 透明度法》新阶段生效：<strong>AB 853</strong> 禁止「生成式 AI 系统托管平台」明知故犯地提供输出未嵌隐藏来源标记的图像/视频/音频 AI 系统，覆盖任何供加州用户下载源码或权重的站点——<strong>免费开源同样适用，Hugging Face 与 GitHub 被点名</strong>；<strong>SB 1000</strong> 取消百万月活门槛，把义务扩大到<strong>任何向加州公众提供生成式 AI 系统的个人开发者</strong>。隐藏标记须含提供方名称、系统版本、日期时间与唯一 ID，且「永久或极难移除」；每次违规罚 <strong>5000 美元</strong>。月活超 200 万的社交/搜索/消息平台须检测并展示标记；新售相机与手机默认标记要求延至 <strong>2028 年 1 月 1 日</strong>。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">生效日</div><div class="data-value">2027 年 1 月 1 日</div></div>
+        <div class="data-chip"><div class="data-label">管辖范围</div><div class="data-value">免费开源 / 个人开发者</div></div>
+        <div class="data-chip"><div class="data-label">罚则</div><div class="data-value">每次 5000 美元</div></div>
+        <div class="data-chip"><div class="data-label">设备期限</div><div class="data-value">2028 年起新机</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-chrome">
+      <span class="section-kicker">ii. Qwen 语音 · MAI 安全 · TRACE</span>
+      <span class="section-count">3 items</span>
+    </div>
+    <div class="section-title">🎙️ 语音 · 防御 · 实名</div>
+    <div class="section-sub">能力往自然走，成本与安全往工程走</div>
+    <div class="card" id="item-4">
+      <div class="card-chrome">
+        <span class="card-num">4</span>
+        <span class="card-title">阿里 Qwen-Audio-4 三款语音模型齐发</span>
+        <span class="card-tag">🎙️ 国内 / 语音模型 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 31 日</strong>，通义实验室发布 <strong>Qwen-Audio-4</strong> Live / TTS / ASR 三款专项模型：<strong>Live</strong> 原生全双工，应答延迟 <strong>625 毫秒</strong>、FDB 六项拿五项第一、打断后回应率 <strong>94.5%</strong>，前后台协同可「边听边说、边聊边办」；<strong>TTS</strong> 支持 <strong>138 种语言、24 种中文方言</strong>，音色与风格解耦，新增目标时长控制与情绪/重音标签，拿下 <strong>Artificial Analysis 语音合成与声音复刻双榜全球第一</strong>，DRAMA-Eval 中文 CER <strong>2.16%</strong>、英文 WER <strong>3.69%</strong>；<strong>ASR</strong> 覆盖 <strong>153 种语言</strong>，16 个重点语种错误率较上代<strong>降 42.2%</strong>，支持分角色实时转写与视觉上下文。部分后训练跑在平头哥真武 810；Live <strong>¥0.003/秒</strong>、送 36,000 秒免费额度。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">Live 延迟</div><div class="data-value">应答 625 毫秒</div></div>
+        <div class="data-chip"><div class="data-label">TTS 榜单</div><div class="data-value">AA 双项全球第一</div></div>
+        <div class="data-chip"><div class="data-label">语种覆盖</div><div class="data-value">TTS 138 / ASR 153</div></div>
+        <div class="data-chip"><div class="data-label">ASR 降错</div><div class="data-value">重点语种 -42.2%</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-5">
+      <div class="card-chrome">
+        <span class="card-num">5</span>
+        <span class="card-title">微软 MAI Cyber 2 Flash 上线 MDASH</span>
+        <span class="card-tag">🛡️ 海外 / 安全智能体 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 31 日</strong>，微软把自研安全专用模型 <strong>MAI Cyber 2 Flash</strong> 接入智能体漏洞发现平台 <strong>MDASH</strong>，日本东部/法国中部/美国西部预览客户自动升级。内部评测漏洞发现成功率 <strong>85.14%</strong>（GPT-6 Cyber 为 <strong>90.70%</strong>），<strong>推理成本仅约 11%</strong>；Foundry <strong>五折促销至 2027-05-31</strong> 后有效成本约 <strong>5%</strong>。Web App Pen Test 引导式已验证利用 <strong>60.2%</strong>（GPT-5.5 为 64.9%）、白盒 <strong>39.3%</strong>（42.9%），成本低 <strong>25–70 倍</strong>；两模型独立发现合并后白盒覆盖 <strong>42.9%→53.6%</strong>。微软援引 CyberWarBench：最强开源攻击方中位成本 <strong>$0.58/次</strong>，最强防御方 Claude Mythos 5.2 为 <strong>$13.05/次</strong>，相差约 22 倍。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">漏洞发现</div><div class="data-value">85.14% vs 90.70%</div></div>
+        <div class="data-chip"><div class="data-label">推理成本</div><div class="data-value">约 11%（促销约 5%）</div></div>
+        <div class="data-chip"><div class="data-label">渗透测试</div><div class="data-value">比 GPT-5.5 低 25–70 倍</div></div>
+        <div class="data-chip"><div class="data-label">组合覆盖</div><div class="data-value">42.9% → 53.6%</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-6">
+      <div class="card-chrome">
+        <span class="card-num">6</span>
+        <span class="card-title">美《TRACE 法案》要求开源模型实名下载</span>
+        <span class="card-tag">📋 海外 / 开源监管 / P0</span>
+      </div>
+      <div class="card-desc"><strong>12 月 30 日报道</strong>，美国两党众议员 <strong>Gottheimer 与 Moolenaar</strong> 提出 <strong>《TRACE 法案》（H.R. 11301）</strong>，已交众议院能源和商务委员会。平台在用户上传或下载「受覆盖模型」前须核验身份：下载者提供<strong>真实姓名、来源国、机构、核验邮箱与电话</strong>，<strong>每次下载记录日期、IP 与模型名</strong>，命令行拉权重同样计入；上传者个人出示政府证件、企业提交注册文件与受益人身份。覆盖「外国关切实体」开发或衍生的模型与工具，<strong>微调、合并、量化版本穿透监管</strong>，商务部可自设参数门槛。平台每次违规最高罚 <strong>5 万美元</strong>、每条虚假注册罚 <strong>1 万美元</strong>；法案点名 <strong>Hugging Face 与 GitHub</strong>。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">法案编号</div><div class="data-value">H.R. 11301</div></div>
+        <div class="data-chip"><div class="data-label">登记字段</div><div class="data-value">姓名 / 电话 / IP / 模型</div></div>
+        <div class="data-chip"><div class="data-label">穿透范围</div><div class="data-value">微调 / 合并 / 量化</div></div>
+        <div class="data-chip"><div class="data-label">平台罚则</div><div class="data-value">每次最高 5 万美元</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-chrome">
+      <span class="section-kicker">iii. 谷歌涨价 · 太空数据中心</span>
+      <span class="section-count">2 items</span>
+    </div>
+    <div class="section-title">⚡ 电价 · 云价 · 算力</div>
+    <div class="section-sub">2027 开年的第一张账单，写在 API 与电网上</div>
+    <div class="card" id="item-7">
+      <div class="card-chrome">
+        <span class="card-num">7</span>
+        <span class="card-title">谷歌 Gemini Flash API 今日涨价 100%</span>
+        <span class="card-tag">💸 海外 / API 成本 / P0</span>
+      </div>
+      <div class="card-desc"><strong>2027 年 1 月 1 日起</strong>，谷歌 <strong>Gemini 3.8 Flash 与 3.6 Flash</strong> 付费 API <strong>全档位翻倍</strong>：标准档输入 <strong>$0.75→$1.50</strong>、输出（含思考 token）<strong>$3.75→$7.50</strong> 每百万 token；Batch <strong>$0.375/$1.875→$0.75/$3.75</strong>、Priority <strong>$1.35/$6.75→$2.70/$13.50</strong>，上下文缓存读取与存储同步翻倍。语音侧 <strong>3.8 Flash TTS</strong> 文本输入 <strong>$0.50→$1.00</strong>、音频输出 <strong>$9→$18</strong>。谷歌早已注明优惠截至 12 月 31 日，属促销到期回归标准价而非临时调涨；<strong>Gemini 3.5/3.1 Flash-Lite 与 Gemini 4 Carbon 不涨</strong>（3.5 Lite 仍 $0.30/$2.50，4 Carbon $4/$20）。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">标准档输入</div><div class="data-value">$0.75 → $1.50</div></div>
+        <div class="data-chip"><div class="data-label">标准档输出</div><div class="data-value">$3.75 → $7.50</div></div>
+        <div class="data-chip"><div class="data-label">同步翻倍</div><div class="data-value">Batch / Priority / 缓存</div></div>
+        <div class="data-chip"><div class="data-label">未调价</div><div class="data-value">Flash-Lite / 4 Carbon</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-8">
+      <div class="card-chrome">
+        <span class="card-num">8</span>
+        <span class="card-title">FCC 批 8.8 万颗太空数据中心卫星</span>
+        <span class="card-tag">🛰️ 海外 / 算力基建 / P1</span>
+      </div>
+      <div class="card-desc"><strong>12 月 31 日</strong>，FCC 空间局批准英伟达投资的 <strong>Starcloud</strong> 部署最多 <strong>8.8 万颗</strong>近地轨道数据中心卫星，分布 <strong>5 个太阳同步轨道壳层</strong>，日常传输几乎全靠<strong>星间激光链路</strong>——这是继 11 月 SpaceX 获批 <strong>100 万颗</strong> Starmind 之后第二张太空数据中心许可，蓝色起源亦在申请逾 5.1 万颗。Starcloud 2025 年 11 月已发射搭载 <strong>H100</strong> 的 Starcloud-1 并在轨跑 Gemma；计划 2027 年 1 月发射性能至少 10 倍的液冷 Starcloud-2，2028 年用星舰发射单颗约 2.5 吨的 Starcloud-3，全网络计算功率预计超 <strong>20 GW</strong>，2033 年起部署、2040 年完成。同日对照：美国能源部因 AI 数据中心用电激增，令 <strong>5 州 6 座燃煤电厂延迟退役</strong>，Sherco 机组待命至 2027-03-31。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">批准规模</div><div class="data-value">最多 8.8 万颗卫星</div></div>
+        <div class="data-chip"><div class="data-label">轨道方案</div><div class="data-value">5 个太阳同步壳层</div></div>
+        <div class="data-chip"><div class="data-label">规划功率</div><div class="data-value">超 20 GW</div></div>
+        <div class="data-chip"><div class="data-label">同日对照</div><div class="data-value">6 座煤电厂延迟退役</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>2027 年第一天，AI 圈没放慢脚步，反倒把账本摊得更开：<strong>能力越跑越快，水印、实名、电价、算力基建却在同一天集中结账。</strong></p>
+    <p><strong>① 模型账 · 合规账（#1–#3）</strong>。Grok 5 的 1.8T 循环架构、22 万卡 11 天与 AA 60 分把能力写成第三方可复核的数字（#1）；River-1-Base 用 4 人 60 天、2304 张 GB300 开源 2.66T 给出小团队高稀疏的另一种答案（#2）；加州 AB 853 / SB 1000 零时生效，免费开源模型与个人开发者同样须隐藏水印（#3）。</p>
+    <p><strong>② 语音 · 防御 · 实名（#4–#6）</strong>。Qwen-Audio-4 把全双工对话、目标时长配音与 153 语种识别一次性推到工程可用（#4）；微软 MAI Cyber 2 Flash 用 11% 成本把防御方拉回可持续调用区间（#5）；《TRACE 法案》则把实名登记与下载 IP 留痕推向开源平台（#6）。</p>
+    <p><strong>③ 电价 · 云价 · 算力（#7–#8）</strong>。Gemini Flash API 今日全档翻倍、Flash-Lite 与 4 Carbon 按兵不动，倒逼任务分层路由（#7）；FCC 批出第二张太空数据中心许可，同日 6 座煤电厂却被紧急拉回待命——一「上天」一「返岗」，指向同一个电力硬约束（#8）。</p>
+    <p>今天最高分给到 <strong>#1 Grok 5 评测与训练账单揭晓（9.5 / P0）</strong>：2.9 万智能体写 450 万行代码重建曼哈顿的 Demo，与 1/3 的单任务成本一起，把「多智能体并行搭 3D 场景」从炫技推向可核算的工程能力。</p>
+    <p>五条可执行线索：<strong>① 合规留痕</strong>——按 #3 为海外投放的 AI 素材记录模型、时间与来源凭证，确认 SynthID / C2PA 标记随导出保留；<strong>② 依赖盘点</strong>——按 #6 镜像关键开源权重与分词器，预留平台实名核验的替代路径；<strong>③ 成本分层</strong>——按 #5、#7 把低难度批量工序下沉到低价模型，关键落点再上前沿复核；<strong>④ 配音工程化</strong>——按 #4 用目标时长控制 + 情绪标签对齐 PV 分镜与多语种本地化；<strong>⑤ 3D 场景提效</strong>——按 #1、#2 关注长上下文开放权重与多智能体并行搭建在概念场景量产上的投入产出。</p>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
+
+
+
+
