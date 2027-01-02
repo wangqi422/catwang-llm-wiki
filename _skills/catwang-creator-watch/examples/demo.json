@@ -1,0 +1,85 @@
+{
+  "date": "2027-01-03",
+  "run_at": "2027-01-03T09:30:00+08:00",
+  "demo": true,
+  "title": "本地排版验证",
+  "conclusion": "这是模拟展示，不是日报事实。",
+  "scan_log": "离线模拟测试；未联网采集真实来源。",
+  "cards": [
+    {
+      "section": "competition",
+      "game": "delta",
+      "status": "empty",
+      "reason": "模拟空期：不虚构官方视频。"
+    },
+    {
+      "section": "competition",
+      "game": "arena",
+      "status": "empty",
+      "reason": "模拟空期：不虚构官方视频。"
+    },
+    {
+      "section": "competition",
+      "game": "codm",
+      "status": "empty",
+      "reason": "模拟空期：不虚构官方视频。"
+    },
+    {
+      "status": "new",
+      "title": "演示卡片（模拟，不是真实资讯）",
+      "published_at": "2027-01-03T08:00:00+08:00",
+      "source": "模拟输入，不代表真实作者",
+      "facts": "仅用于验证本地脚本输出结构。",
+      "evidence": "虚构测试，不是外部观察或新闻。",
+      "application": "测试模板和归档。",
+      "priority": "P1",
+      "metrics": "未核实（模拟）",
+      "method_steps": [
+        "输入资料",
+        "输出结构",
+        "验收"
+      ],
+      "section": "director",
+      "event_key": "demo-director",
+      "url": "https://example.invalid/demo-director"
+    },
+    {
+      "status": "new",
+      "title": "演示卡片（模拟，不是真实资讯）",
+      "published_at": "2027-01-03T08:00:00+08:00",
+      "source": "模拟输入，不代表真实作者",
+      "facts": "仅用于验证本地脚本输出结构。",
+      "evidence": "虚构测试，不是外部观察或新闻。",
+      "application": "测试模板和归档。",
+      "priority": "P1",
+      "metrics": "未核实（模拟）",
+      "method_steps": [
+        "输入资料",
+        "输出结构",
+        "验收"
+      ],
+      "section": "method",
+      "event_key": "demo-method",
+      "url": "https://example.invalid/demo-method"
+    },
+    {
+      "status": "new",
+      "title": "演示卡片（模拟，不是真实资讯）",
+      "published_at": "2027-01-03T08:00:00+08:00",
+      "source": "模拟输入，不代表真实作者",
+      "facts": "仅用于验证本地脚本输出结构。",
+      "evidence": "虚构测试，不是外部观察或新闻。",
+      "application": "测试模板和归档。",
+      "priority": "P1",
+      "metrics": "未核实（模拟）",
+      "method_steps": [
+        "输入资料",
+        "输出结构",
+        "验收"
+      ],
+      "section": "news",
+      "event_key": "demo-news",
+      "url": "https://example.invalid/demo-news"
+    }
+  ]
+}

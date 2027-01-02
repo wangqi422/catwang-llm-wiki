@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "competition": [
+    {
+      "game": "delta",
+      "name": "三角洲行动",
+      "channels": [
+        "https://www.youtube.com/@DeltaForceGame",
+        "https://space.bilibili.com/3494376565115651"
+      ]
+    },
+    {
+      "game": "arena",
+      "name": "暗区突围",
+      "channels": [
+        "https://space.bilibili.com/1915056903",
+        "https://space.bilibili.com/3546578394548722"
+      ],
+      "discovery": "Arena Breakout / Arena Breakout Infinite 官方 YouTube/X（核实账号归属）"
+    },
+    {
+      "game": "codm",
+      "name": "CODM",
+      "channels": [
+        "https://www.youtube.com/@callofdutymobile",
+        "https://www.youtube.com/@CallofDuty"
+      ],
+      "discovery": "使命召唤手游官方 B站动态与国际服官方 X；端游频道仅品牌补充"
+    }
+  ],
+  "creator_roster": {
+    "status": "partial_verified_from_published_issues",
+    "expected_fixed_count": 20,
+    "known_confirmed": [
+      "https://x.com/TanLuAI",
+      "https://x.com/leaf_sanren"
+    ],
+    "historical_observed_not_auto_promoted": [
+      {
+        "name": "图图 Elle",
+        "url": "https://x.com/Elleelledu"
+      },
+      {
+        "name": "MAX",
+        "url": "https://x.com/maxxmalist"
+      },
+      {
+        "name": "Orkas",
+        "url": "https://orkas.ai/blog/"
+      },
+      {
+        "name": "DOR",
+        "url": "https://clip.dor.gg/zh-CN/blog/"
+      },
+      {
+        "name": "冷逸",
+        "url": "https://www.51cto.com/article/864879.html"
+      },
+      {
+        "name": "数字生命卡兹克",
+        "url": "https://www.163.com/dy/article/LFA5UJ2B055627NS.html"
+      },
+      {
+        "name": "TechHalla",
+        "url": "https://x.com/techhalla"
+      },
+      {
+        "name": "Densitylucky",
+        "url": "https://x.com/Densitylucky"
+      },
+      {
+        "name": "aiwarts",
+        "url": "https://x.com/aiwarts"
+      },
+      {
+        "name": "林月半子的AI笔记",
+        "url": "https://www.woshipm.com/ai/6520843.html"
+      }
+    ],
+    "note": "先从旧任务的实际图鉴与排除名单补齐20人。该文件只确认两位明确名单内账号，不把历史案例自动转正；不恢复剔除账号。"
+  },
+  "ai_news": {
+    "aggregator": "https://aihot.news/api/v1/items?mode=all&window=24h&limit=100",
+    "institution_handles": [
+      "@OpenAI",
+      "@GoogleDeepMind",
+      "@nvidia",
+      "@NVIDIAIAI",
+      "@AnthropicAI",
+      "@MetaAI",
+      "@deepseek_ai",
+      "@Alibaba_Qwen",
+      "@midjourney",
+      "@Kimi_Moonshot",
+      "@MiniMax_AI",
+      "@BytedanceTalk",
+      "@DeepMind",
+      "@GoogleAI",
+      "@GroqInc",
+      "@Hailuo_AI",
+      "@MIT_CSAIL",
+      "@BMData"
+    ],
+    "individual_handles": [
+      "@elonmusk",
+      "@sama",
+      "@zuck",
+      "@demishassabis",
+      "@DarioAmodei",
+      "@karpathy",
+      "@ylecun",
+      "@geoffreyhinton",
+      "@ilyasut",
+      "@AndrewYNg",
+      "@Jeffdean",
+      "@drfefei",
+      "@Thom_Wolf",
+      "@danielamodei",
+      "@gdb",
+      "@GaryMarcus",
+      "@JustinLin610",
+      "@stetepete",
+      "@ESYudkowsky",
+      "@erikbryn",
+      "@alliekmiller",
+      "@tunguz",
+      "@Ronald_vanLoon",
+      "@DeepLearnt07",
+      "@nigewillson",
+      "@petitegeek",
+      "@YuHelenYu",
+      "@TamaraMcCleary",
+      "@swyx",
+      "@joshwoodward",
+      "@kevinwli",
+      "@petergyang",
+      "@thenanyu",
+      "@realmadhuuguru",
+      "@catwu",
+      "@trtq212",
+      "@amasad",
+      "@rauchg",
+      "@alexalbert__",
+      "@levie",
+      "@ryolu__matturck",
+      "@zarazhangrui",
+      "@nikunj",
+      "@danshipper",
+      "@adityaag"
+    ],
+    "priority_handles": [
+      "@zarazhangrui",
+      "@danshipper",
+      "@swyx",
+      "@karpathy",
+      "@rauchg",
+      "@amasad"
+    ],
+    "media": [
+      "https://www.jiqizhixin.com/",
+      "https://www.qbitai.com/",
+      "https://36kr.com/",
+      "https://www.ithome.com/",
+      "https://huggingface.co/blog",
+      "https://github.com/trending",
+      "https://news.ycombinator.com/",
+      "https://arxiv.org/",
+      "https://www.reddit.com/r/MachineLearning/",
+      "https://www.reddit.com/r/LocalLLaMA/"
+    ],
+    "count_note": "旧文本称65；实际列名18机构+45个人=63个不同账号。保留实际名单，不补虚构。"
+  },
+  "reference_repo": "https://github.com/wangqi422/catwang-llm-wiki",
+  "history_through": "2027-01-02"
+}
