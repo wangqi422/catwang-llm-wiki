@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGC 日报 · 2027.01.02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EEDF; --paper-2: #ECE6D2;
+  --ink: #2A241B; --ink-soft: #5C5345; --ink-faint: rgba(42,36,27,0.35);
+  --pink: #E1A4C2; --lemon: #D6DD63; --blush: #E8C9B6; --sage: #B7C7A8; --lilac: #C9BEDC;
+  --card-bg: rgba(255,255,255,0.55); --border: rgba(42,36,27,0.14); --border-strong: rgba(42,36,27,0.3);
+  --sidebar-w: 260px; --sidebar-bg: #2A241B;
+  --sidebar-text: rgba(242,238,223,0.6); --sidebar-text-hover: #F2EEDF;
+  --sidebar-accent: #D6DD63; --sidebar-active-bg: rgba(214,221,99,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--paper); color:var(--ink);
+  font-family:"Work Sans","Noto Sans SC",system-ui,sans-serif;
+  font-weight:300; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.sidebar {
+  position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+  background:var(--sidebar-bg); overflow-y:auto; z-index:100; padding:32px 0 40px;
+  transition:transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(242,238,223,0.2); border-radius:3px; }
+.sidebar-header { padding:0 24px 24px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:16px; }
+.sidebar-brand {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:12px;
+  letter-spacing:2px; color:var(--sidebar-accent); text-transform:uppercase; margin-bottom:10px;
+}
+.sidebar-header h1 {
+  font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; font-size:22px;
+  color:var(--sidebar-text-hover); line-height:1.2;
+}
+.sidebar-header h1 em { font-style:italic; font-weight:400; }
+.sidebar-meta { margin-top:8px; font-family:"Work Sans",sans-serif; font-size:11px; color:rgba(242,238,223,0.35); }
+.nav-section { padding:8px 16px; }
+.nav-section-title {
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px;
+  letter-spacing:1.5px; color:rgba(242,238,223,0.3); text-transform:uppercase; padding:12px 8px 6px;
+}
+.nav-link {
+  display:block; padding:8px 12px; color:var(--sidebar-text); text-decoration:none;
+  font-family:"Noto Sans SC",sans-serif; font-size:13px; font-weight:400;
+  border-radius:6px; transition:all 0.2s; margin-bottom:2px;
+}
+.nav-link:hover { color:var(--sidebar-text-hover); background:rgba(255,255,255,0.04); }
+.nav-link.active { color:var(--sidebar-accent); background:var(--sidebar-active-bg); font-weight:500; }
+.nav-link .nav-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; margin-right:6px; opacity:0.6; }
+.nav-link.active .nav-num { opacity:1; }
+.nav-sub { padding-left:28px; font-size:12px !important; }
+.sidebar-dots { display:flex; gap:8px; padding:20px 24px 0; border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; }
+.sidebar-dots i { width:10px; height:10px; border-radius:50%; }
+.main { margin-left:var(--sidebar-w); min-height:100vh; }
+.page { max-width:860px; margin:0 auto; padding:56px 56px 60px; }
+h1,h2,h3 { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-weight:500; color:var(--ink); line-height:1.1; }
+h1 em,h2 em { font-style:italic; font-weight:400; }
+.header { margin-bottom:48px; position:relative; scroll-margin-top:32px; }
+.header-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:16px; }
+.header h1 { font-size:56px; line-height:0.95; letter-spacing:-0.015em; margin-bottom:16px; }
+.header .lead { font-family:"Noto Sans SC",sans-serif; font-size:17px; font-weight:400; color:var(--ink-soft); max-width:560px; line-height:1.7; }
+.header .swatches { position:absolute; right:0; top:8px; display:flex; gap:12px; }
+.header .swatches i { width:32px; height:32px; border-radius:50%; }
+.header-meta { margin-top:20px; display:flex; gap:16px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+.meta-tag { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); letter-spacing:0.04em; }
+.section { margin-bottom:48px; scroll-margin-top:32px; }
+.section-chrome { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.section-kicker { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--ink-soft); }
+.section-count { font-family:"Work Sans",sans-serif; font-size:11px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+.section-title { font-family:"Noto Sans SC",sans-serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.section-sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:15px; color:var(--ink-soft); margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.card { background:var(--card-bg); border-radius:28px; padding:24px 28px; margin-bottom:16px; scroll-margin-top:32px; }
+.card-chrome { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.card-num { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:36px; line-height:1; color:var(--ink); }
+.card-title { font-family:"Noto Sans SC",sans-serif; font-size:16px; font-weight:600; color:var(--ink); flex:1; }
+.card-tag { font-family:"Work Sans",sans-serif; font-size:11px; font-weight:400; letter-spacing:0.06em; color:var(--ink-soft); padding:4px 12px; border-radius:999px; background:var(--paper-2); }
+.card-desc { font-family:"Noto Sans SC","Work Sans",sans-serif; font-size:14px; font-weight:300; line-height:1.85; color:var(--ink-soft); }
+.card-desc strong { font-weight:500; color:var(--ink); }
+.section-highlight {
+  background:var(--blush); margin-left:-56px; margin-right:-56px;
+  padding:48px 56px; margin-bottom:48px; scroll-margin-top:32px;
+}
+.section-highlight .section-kicker,
+.section-highlight .section-sub { color:var(--ink-soft); border-color:var(--border-strong); }
+.section-highlight .card { background:rgba(255,255,255,0.7); }
+.data-strip { display:flex; gap:12px; margin-top:8px; }
+.data-chip {
+  flex:1; border-radius:16px; padding:14px 16px; text-align:center;
+}
+.data-chip:nth-child(4n+1) { background:var(--pink); }
+.data-chip:nth-child(4n+2) { background:var(--lemon); }
+.data-chip:nth-child(4n+3) { background:var(--blush); }
+.data-chip:nth-child(4n)   { background:var(--sage); }
+.data-label { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11px; color:var(--ink); opacity:0.6; margin-bottom:2px; }
+.data-value { font-family:"Cormorant Garamond",serif; font-size:24px; font-weight:500; color:var(--ink); }
+.edit-note { margin:0 -56px; margin-top:48px; padding:48px 56px; background:var(--paper-2); }
+.edit-note p { font-family:"Noto Sans SC",sans-serif; font-size:15px; font-weight:300; line-height:1.9; color:var(--ink-soft); margin-bottom:16px; }
+.edit-note p:first-child { font-family:"Cormorant Garamond","Noto Serif SC",serif; font-size:20px; font-weight:500; color:var(--ink); margin-bottom:24px; }
+.edit-note p strong { font-weight:500; color:var(--ink); }
+.footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.footer-left { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.footer-right { font-family:"Work Sans",sans-serif; font-size:12px; font-weight:400; color:var(--ink-faint); }
+.progress-bar { position:fixed; top:0; left:var(--sidebar-w); width:calc(100% - var(--sidebar-w)); height:3px; z-index:99; }
+.progress-bar-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--lemon),var(--pink),var(--sage)); transition:width 0.1s ease-out; }
+.back-to-top {
+  position:fixed; bottom:32px; right:32px; width:44px; height:44px;
+  background:rgba(42,36,27,0.08); border:1px solid var(--border); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; backdrop-filter:blur(8px);
+}
+.back-to-top:hover { background:rgba(214,221,99,0.25); border-color:var(--lemon); transform:scale(1.1); }
+.back-to-top.visible { opacity:1; visibility:visible; }
+.back-to-top svg { width:18px; height:18px; fill:var(--ink); }
+.menu-toggle {
+  display:none; position:fixed; top:16px; left:16px; z-index:200;
+  width:40px; height:40px; background:var(--sidebar-bg); border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px; color:var(--sidebar-text-hover); font-size:18px; cursor:pointer;
+  align-items:center; justify-content:center;
+}
+@media (max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .page { padding:48px 24px 80px; }
+  .header h1 { font-size:38px; }
+  .menu-toggle { display:flex; }
+  .progress-bar { left:0; width:100%; }
+  .section-highlight { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .edit-note { margin-left:-24px; margin-right:-24px; padding:36px 24px; }
+  .data-strip { flex-wrap:wrap; }
+  .data-chip { flex:1 1 45%; }
+}
+</style>
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">AI Daily Report</div>
+    <h1>AIGC <em>日报</em></h1>
+    <div class="sidebar-meta">2027.01.02 &middot; 星期六 &middot; 第 141 期 &middot; 8 条速报</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <a href="#top" class="nav-link active"><span class="nav-num">&middot;</span>今日速览</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">i. Anthropic Sift · Codex · RAISE</div>
+    <a href="#s1" class="nav-link"><span class="nav-num">&sect;1</span>🔐 隐私账 · 监管账</a>
+    <a href="#item-1" class="nav-link nav-sub"><span class="nav-num">1.</span>Anthropic 承认两年半误传 Claude 聊天标题与位置</a>
+    <a href="#item-2" class="nav-link nav-sub"><span class="nav-num">2.</span>Codex 桌面端关闭分析仍明文上传本地代码</a>
+    <a href="#item-3" class="nav-link nav-sub"><span class="nav-num">3.</span>纽约州 RAISE 法生效，重大事故须 72 小时上报</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">ii. Plaud · 91 倍 · xAI 条款</div>
+    <a href="#s2" class="nav-link"><span class="nav-num">&sect;2</span>🛡️ 攻防 · 条款</a>
+    <a href="#item-4" class="nav-link nav-sub"><span class="nav-num">4.</span>Plaud 披露入侵：录音、转写与 AI 摘要遭访问</a>
+    <a href="#item-5" class="nav-link nav-sub"><span class="nav-num">5.</span>CrowdStrike：AI 辅助入侵 4 个月激增 91 倍</a>
+    <a href="#item-6" class="nav-link nav-sub"><span class="nav-num">6.</span>xAI 澄清 Grok 条款禁蒸馏，马斯克称不限制研发</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">iii. Arcee Neo · TRELLIS.3</div>
+    <a href="#s3" class="nav-link"><span class="nav-num">&sect;3</span>🧊 开源 · 3D 创作</a>
+    <a href="#item-7" class="nav-link nav-sub"><span class="nav-num">7.</span>Arcee 开源 426B 循环基座与 65T 预算 Lite</a>
+    <a href="#item-8" class="nav-link nav-sub"><span class="nav-num">8.</span>微软开源 TRELLIS.3 推理代码，3D 支持局部精修</a>
+  </div>
+  <div class="sidebar-dots"><i style="background:var(--pink)"></i><i style="background:var(--lemon)"></i><i style="background:var(--blush)"></i><i style="background:var(--sage)"></i></div>
+</nav>
+<div class="main">
+<div class="page">
+<div class="header" id="top">
+    <div class="swatches"><i style="background:var(--pink)"></i><i style="background:var(--lemon)"></i><i style="background:var(--blush)"></i><i style="background:var(--sage)"></i></div>
+    <div class="header-kicker">AI Daily Report &middot; 2027.01.02 &middot; Sat &middot; Issue 141</div>
+    <h1>AIGC <em>日报</em></h1>
+    <p class="lead">今天的 8 条，主线是<strong>跨年这一夜，AI 先把隐私账、监管账、攻防账一并摊开</strong> —— <strong>隐私线</strong>Anthropic 两年半误传 Claude 聊天标题与位置给 Sift、Codex 桌面端关闭分析仍明文上传本地 Git 改动、Plaud 录音与 AI 摘要遭入侵；<strong>规则线</strong>纽约州 RAISE 法生效要求 72 小时上报重大事故、CrowdStrike 记录 AI 辅助入侵 4 个月激增 91 倍、xAI 澄清条款禁蒸馏却被马斯克喊话「不限制对手研发」；<strong>创作线</strong>Arcee 开源 426B 循环基座，微软放出支持局部精修的 TRELLIS.3 推理代码</p>
+    <div class="header-meta">
+      <span class="meta-tag">🔐 隐私账 · 监管账</span><span class="meta-tag">&middot;</span><span class="meta-tag">🛡️ 攻防 · 条款</span><span class="meta-tag">&middot;</span><span class="meta-tag">🧊 开源 · 3D 创作</span><span class="meta-tag">&middot;</span><span class="meta-tag">2027.01.02 · 第 141 期</span>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-chrome"><span class="section-kicker">i. Anthropic Sift · Codex · RAISE</span><span class="section-count">3 items</span></div>
+    <div class="section-title">🔐 隐私账 · 监管账</div>
+    <div class="section-sub">隐私开关失灵，监管时限落地</div>
+    <div class="card" id="item-1">
+      <div class="card-chrome"><span class="card-num">1</span><span class="card-title">Anthropic 承认两年半误传 Claude 聊天标题与位置</span><span class="card-tag">🔐 海外 / 数据隐私 / P0</span></div>
+      <div class="card-desc"><strong>1 月 1 日</strong>，Anthropic 承认「无意中」向反欺诈商 <strong>Sift</strong> 发送 Claude 聊天/项目/artifacts 标题，覆盖网页版与 Desktop <strong>2024 年 6 月至 2026 年 12 月所有套餐用户</strong>，Claude Code 与 Duet 在 2026 年部分时段亦受影响。标题<strong>可能逐字引用提示词</strong>，预填 Prompt 的页面地址可泄露原文；若授予位置权限，移动端 <strong>2025 年 9 月至 2026 年 7 月</strong>版本还可能上报设备位置。完整对话与 API 请求未共享，Sift 正删除数据并承诺不用于训练；移动端需升级至 <strong>1.260709+</strong>。CTO Rahul Patil 致歉并承诺审计全部供应商，事件紧接 Umber Finch、Glistening Summit 设备采集争议并引发集体诉讼。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">时间跨度</div><div class="data-value">2024.06 — 2026.12</div></div>
+        <div class="data-chip"><div class="data-label">受影响面</div><div class="data-value">全部套餐用户</div></div>
+        <div class="data-chip"><div class="data-label">额外字段</div><div class="data-value">页面地址 / 移动位置</div></div>
+        <div class="data-chip"><div class="data-label">补救动作</div><div class="data-value">升级 1.260709+</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-2">
+      <div class="card-chrome"><span class="card-num">2</span><span class="card-title">Codex 桌面端关闭分析仍明文上传本地代码</span><span class="card-tag">🔐 海外 / 数据隐私 / P0</span></div>
+      <div class="card-desc"><strong>12 月 31 日至 1 月 1 日</strong>，Mooth 与独立开发者实测证实：<strong>ChatGPT/Codex 桌面端</strong>（26.1218.102019）在关闭模型训练与本地分析后，仍每轮明文上传本地 Git 未提交改动与未忽略新文件，<strong>单轮最多约 1 MiB / 256 个文件且不做密钥脱敏</strong>。仅输入「hi」即把含模拟 AWS、Stripe 密钥的 .env.local 以 HTTP 200 送达服务器，两轮间外部新建的文件也会随 between_turn_diff 外传。OpenAI 平台负责人 Tibo 确认系 <strong>2026 年 6 月</strong>引入的 Bug——Electron 前端独立上报路径漏检隐私开关，数据「已存储但未用于训练」；已禁用功能并部署服务端热补丁，误收数据预计 <strong>约 5 天删完</strong>。ZDR 企业账户、独立 CLI 与 API 密钥模式不受影响。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">单轮上限</div><div class="data-value">约 1 MiB / 256 文件</div></div>
+        <div class="data-chip"><div class="data-label">触发条件</div><div class="data-value">仅输入 hi 即上传</div></div>
+        <div class="data-chip"><div class="data-label">根因</div><div class="data-value">Electron 埋点绕过开关</div></div>
+        <div class="data-chip"><div class="data-label">删除周期</div><div class="data-value">预计约 5 天</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-3">
+      <div class="card-chrome"><span class="card-num">3</span><span class="card-title">纽约州 RAISE 法生效，重大事故须 72 小时上报</span><span class="card-tag">⚖️ 海外 / 监管合规 / P0</span></div>
+      <div class="card-desc"><strong>1 月 1 日</strong>，纽约州州长霍楚尔宣布<strong>《负责任的人工智能安全与教育法》（RAISE Act）</strong>正式生效，由州金融服务局下属 <strong>DIGIT</strong> 执行。前沿 AI 开发商发生重大安全事件须 <strong>72 小时内</strong>上报，存在即刻伤亡风险须 <strong>24 小时内</strong>通报执法部门；法条把「灾难性风险」量化为<strong>单起可能致 50 人以上死伤或损失超 10 亿美元</strong>，涵盖权重失窃/篡改、模型失控与欺骗开发者规避管控。新模型发布或重大改动须公开透明度报告；含关联企业年营收超 <strong>5 亿美元</strong>者须公开安全框架并按季提交风险评估。<strong>Anthropic、谷歌、Meta、微软、OpenAI、SpaceX 已完成注册</strong>，首违最高罚 <strong>100 万美元</strong>、再犯 300 万；同期伊利诺伊州同类法生效，纽约时限远短于加州的 15 天。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">事故上报</div><div class="data-value">72 小时 / 紧急 24 小时</div></div>
+        <div class="data-chip"><div class="data-label">灾难阈值</div><div class="data-value">50 人 / 10 亿美元</div></div>
+        <div class="data-chip"><div class="data-label">已登记</div><div class="data-value">6 家前沿巨头</div></div>
+        <div class="data-chip"><div class="data-label">首违罚款</div><div class="data-value">最高 100 万美元</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-chrome"><span class="section-kicker">ii. Plaud · 91 倍 · xAI 条款</span><span class="section-count">3 items</span></div>
+    <div class="section-title">🛡️ 攻防 · 条款</div>
+    <div class="section-sub">云端录音失守，机器速度攻防与规则拉扯</div>
+    <div class="card" id="item-4">
+      <div class="card-chrome"><span class="card-num">4</span><span class="card-title">Plaud 披露入侵：录音、转写与 AI 摘要遭访问</span><span class="card-tag">🛡️ 海外 / 数据泄露 / P0</span></div>
+      <div class="card-desc"><strong>12 月 31 日更新、1 月 1 日集中通知</strong>，AI 录音笔厂商 <strong>Plaud</strong> 确认其 AWS 云存储有限部分于 <strong>12 月 15 日</strong>出现未授权活动，部分个人与 Team 工作区的<strong>录音、文字转写与 AI 摘要</strong>被访问。公司已切断访问、通报执法并经外部专家复核修复，硬件设备安全、暂无滥用证据；但<strong>未披露受影响用户数、文件数、入侵时长与方式</strong>，仅称将分批邮件通知并在应用内给出文件级清单，补偿受影响工作区 <strong>90 天免费会员</strong>。Plaud 全球用户超 <strong>300 万</strong>，设备常用于会议、医疗与法律会谈，被录制第三方无法 opt-out。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">发现日期</div><div class="data-value">12 月 15 日</div></div>
+        <div class="data-chip"><div class="data-label">暴露内容</div><div class="data-value">录音 / 转写 / AI 摘要</div></div>
+        <div class="data-chip"><div class="data-label">用户规模</div><div class="data-value">全球超 300 万</div></div>
+        <div class="data-chip"><div class="data-label">补偿方案</div><div class="data-value">90 天免费会员</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-5">
+      <div class="card-chrome"><span class="card-num">5</span><span class="card-title">CrowdStrike：AI 辅助入侵 4 个月激增 91 倍</span><span class="card-tag">🛡️ 海外 / AI 安全 / P0</span></div>
+      <div class="card-desc">CBS News 援引 <strong>CrowdStrike 年度威胁报告</strong>：<strong>2026 年 7 月至 11 月 AI 辅助入侵增长 91 倍</strong>，2025 年攻击者取得目标访问权平均耗时 <strong>29 分钟</strong>、较 2024 年快 <strong>65%</strong>。ISC2 对 <strong>1.7 万余名</strong>从业者调查显示 <strong>63%</strong> 称人手不足、<strong>77%</strong> 处于中高压力，应急团队计费工时达 <strong>150%–200%</strong>，部分服务商拒接新委托。攻击已波及 Visa、Mastercard、JPMorgan、Ryanair、Nestlé、DoorDash 及美国近 40 州失业保险系统；另有案例显示攻击者仅设目标与截止时间，由 <strong>1 个智能体协调 14 个智能体</strong>在 33 分钟内寻找管理员权限，全程仅 1 条消息被标为用户输入。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">入侵增幅</div><div class="data-value">4 个月 91 倍</div></div>
+        <div class="data-chip"><div class="data-label">平均破防</div><div class="data-value">29 分钟（快 65%）</div></div>
+        <div class="data-chip"><div class="data-label">人力缺口</div><div class="data-value">63% 称缺人</div></div>
+        <div class="data-chip"><div class="data-label">攻击编排</div><div class="data-value">1 协调 + 14 执行</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-6">
+      <div class="card-chrome"><span class="card-num">6</span><span class="card-title">xAI 澄清 Grok 条款禁蒸馏，马斯克称不限制研发</span><span class="card-tag">📜 海外 / 模型条款 / P0</span></div>
+      <div class="card-desc">在《纽约时报》曝 SpaceX 工程师调用 Claude 采集约 <strong>10 万个编程蒸馏样本</strong>（原计划 100 万）训练 Grok 后，<strong>1 月 1 日至 2 日凌晨</strong> xAI 与马斯克密集回应两条相互拉扯的消息：一方面 xAI <strong>澄清 Grok 使用条款</strong>，允许用户用输出构建自己的 AI 产品，但保留<strong>禁止蒸馏/提取模型、禁止开发竞品</strong>两条红线；另一方面马斯克称<strong>不介意对手用 Grok 5 做 AI 与超级智能研发</strong>、模型「丝毫未被刻意削弱」，点名批评 Anthropic 从下一代 Claude Opus 起拒绝协助从零训练模型，并称行业终将陷入「数据互相污染」的死局。他另转发 SemiAnalysis 基于 GDPx 的雷达图否认蒸馏质疑，称网络安全与金融领先、芯片设计与软件工程落后。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">蒸馏样本</div><div class="data-value">约 10 万 / 计划 100 万</div></div>
+        <div class="data-chip"><div class="data-label">条款红线</div><div class="data-value">禁蒸馏 · 禁竞品</div></div>
+        <div class="data-chip"><div class="data-label">公开表态</div><div class="data-value">不限制对手研发</div></div>
+        <div class="data-chip"><div class="data-label">争点</div><div class="data-value">用途而非占比</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-chrome"><span class="section-kicker">iii. Arcee Neo · TRELLIS.3</span><span class="section-count">2 items</span></div>
+    <div class="section-title">🧊 开源 · 3D 创作</div>
+    <div class="section-sub">循环基座放开权重，3D 生成转向局部返修</div>
+    <div class="card" id="item-7">
+      <div class="card-chrome"><span class="card-num">7</span><span class="card-title">Arcee 开源 426B 循环基座与 65T 预算 Lite</span><span class="card-tag">🧊 海外 / 开放权重 / P1</span></div>
+      <div class="card-desc"><strong>1 月 1 日</strong>，Arcee AI 以 <strong>OpenMDW-1.1</strong> 许可开源第二代基座 <strong>Neo-Flash-Base</strong> 与 <strong>Neo-Lite-Base</strong>。Flash 为 <strong>426B 总参数、7.04B 单遍激活</strong>的循环稀疏 MoE，中间 24 层共享权重跑 <strong>3 遍</strong>把有效深度由 48 拉至 <strong>96 层</strong>，计循环后每 token 权重激活 13.19B；576 个专家选 4 + 1 共享，稀疏度 <strong>144×</strong>。用 <strong>18 万亿 token、约 19 天、2016 张 GB300</strong> 训完，最后 7.5T 开启层循环，中训至 <strong>512K 上下文</strong>，代码占约 40%。Lite 为 <strong>206B / 4.07B 激活</strong>，以 <strong>65 万亿 token</strong> 创开放权重模型公开报告最大训练预算。官方自评代码损失达 Trinity Large 仅需 <strong>1/156 算力</strong>；两款均为未指令微调的 base 权重，尚无第三方评测，后训练版待发。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">Flash 参数</div><div class="data-value">426B / 7.04B 激活</div></div>
+        <div class="data-chip"><div class="data-label">有效深度</div><div class="data-value">48 → 96 层循环</div></div>
+        <div class="data-chip"><div class="data-label">Lite 预算</div><div class="data-value">65T token</div></div>
+        <div class="data-chip"><div class="data-label">上下文</div><div class="data-value">512K</div></div>
+      </div>
+    </div>
+    <div class="card" id="item-8">
+      <div class="card-chrome"><span class="card-num">8</span><span class="card-title">微软开源 TRELLIS.3 推理代码，3D 支持局部精修</span><span class="card-tag">🧊 海外 / 3D 创作 / P1</span></div>
+      <div class="card-desc"><strong>12 月 30 日 arXiv 论文、1 月 1 日登上 Hacker News 首页</strong>，微软研究院发布 <strong>TRELLIS.3</strong>（3.88B 参数）论文并以 <strong>MIT 许可</strong>放出形状生成推理代码。模型抛弃 3D VAE，直接在<strong>显式表面位移场</strong>上做流匹配，把整体生成、表面精修、局部重做、缺口补全与分件统一为「在选定 <strong>16³ 体素区块</strong>内生成几何」，只重写目标区块、其余细节不漂移；最高支持 <strong>2048³</strong>（演示达 4096³），可混用最多 <strong>8 张参考图</strong>。微软自评人类盲测 700 组胜率 <strong>85.6%</strong>（对 TRELLIS.2 为 151/180）。<strong>关键限制</strong>：预训练权重待审批未放、公开代码不含局部编辑与训练、输出无贴图，且依赖非商用的 RMBG-2.0。</div>
+      <div class="data-strip">
+        <div class="data-chip"><div class="data-label">参数规模</div><div class="data-value">3.88B 无 3D VAE</div></div>
+        <div class="data-chip"><div class="data-label">分辨率</div><div class="data-value">2048³ / 演示 4096³</div></div>
+        <div class="data-chip"><div class="data-label">盲测胜率</div><div class="data-value">85.6%</div></div>
+        <div class="data-chip"><div class="data-label">限制</div><div class="data-value">权重待批 · 无贴图</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="edit-note">
+    <p>编辑点评</p>
+    <p>跨年这两天的 AI 圈，没有新旗舰压场，却把三本更硬的账摊在了桌面上：<strong>隐私、监管与攻防在同一天集中结算，而创作侧开始从「一次性生成」转向「可局部反复编辑」。</strong></p>
+    <p><strong>① 隐私账 · 监管账（#1–#3）</strong>。Anthropic 两年半把可能逐字引用提示词的聊天标题与少量位置传给 Sift（#1），OpenAI 确认 Codex 桌面端 Electron 埋点绕过隐私开关、关闭分析仍明文外传本地 Git diff（#2）；同日纽约 RAISE 法以 72 小时上报与「50 人 / 10 亿美元」门槛把前沿模型拉进限时报送（#3）。</p>
+    <p><strong>② 攻防 · 条款（#4–#6）</strong>。Plaud 云端录音、转写与 AI 摘要被访问且未公布受影响规模（#4）；CrowdStrike 记录 AI 辅助入侵 4 个月增长 91 倍、63% 网安团队缺人（#5）；xAI 澄清禁蒸馏禁竞品的条款，马斯克却公开称不限制对手用 Grok 5 搞研发（#6）——口号与合同之间仍隔着一份服务协议。</p>
+    <p><strong>③ 开源 · 3D 创作（#7–#8）</strong>。Arcee 用层循环与 65T token 预算把 426B/206B 超稀疏基座放开下载（#7）；微软 TRELLIS.3 把 3D 生成统一为「只重写选中区块」，向智能体可闭环返修迈出一步（#8，权重待批且无贴图，暂不可直接投产）。</p>
+    <p>今天最高分给到 <strong>#1 Anthropic Sift 数据外泄（9.5 / P0）</strong>：「没传完整对话」与「Sift 不用于训练」都无法抵消提示词级元数据外泄，桌面端隐私边界必须按事件日志而非开关文案核验。</p>
+    <p>五条可执行线索：<strong>① 升级与轮换</strong>——Claude 移动端升 1.260709+、刷新网页重启 Desktop，Codex 桌面端清理 .env 并轮换高风险凭证；<strong>② 命名脱敏</strong>——Prompt 与项目名不带未公开版本号和投放口径；<strong>③ 来源台账</strong>——按 #3 为海外 AI 素材记录模型、时间与供应商透明度说明；<strong>④ 凭证最小权限</strong>——按 #4、#5 对 H5/CDN/外包平台做自动化扫描与密钥轮换；<strong>⑤ 3D 返修预演</strong>——按 #8 用 TRELLIS.2 + 局部重绘预演道具改型，跟进权重放行。</p>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+(function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = [];
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      if (target) sections.push({ el: target, link: link });
+    }
+  });
+  function onScroll() {
+    const scrollY = window.scrollY + 80;
+    let current = sections[0];
+    for (const s of sections) { if (s.el.offsetTop <= scrollY) current = s; }
+    navLinks.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    document.getElementById('progressFill').style.width = progress + '%';
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;top:18px;right:24px;z-index:9999;padding:9px 18px;border-radius:999px;background:rgba(42,36,27,0.88);color:#F2EEDF;font-family:Noto Sans SC,sans-serif;font-size:13px;font-weight:500;text-decoration:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 12px rgba(0,0,0,0.15);transition:all 0.2s;" onmouseover="this.style.background='rgba(225,164,194,0.95)';this.style.transform='scale(1.05)'" onmouseout="this.style.background='rgba(42,36,27,0.88)';this.style.transform='scale(1)'">&larr; 返回归档</a>
+
+
+
+
