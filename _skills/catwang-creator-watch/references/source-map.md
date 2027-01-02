@@ -15,3 +15,6 @@
 ## 20 人图鉴与常规 AI 信源的区别
 公开试跑明确固定图鉴20人，TanLuAI 及 Leaf Yeah! @leaf_sanren 已明确属名单内；图图 Elle、MAX、aiwarts 明确为新增观察而非转正。其余历史出现者列 sources.json 的 observed，不宣称原完整固定名单；请从现有 WorkBuddy/Codex 图鉴补余18人和已排除名单。不要做成20个虚构账号。
 普通 AIGC 的原 Skill 宣称65个 X 账号，经逐名核对实际18机构＋45个人，共63个唯一 handle；完整逐名列表在 sources.json。机构、实战派、中文生态及工具、中文媒体、GitHub/HN、arXiv/Reddit 全部作为候选发现层。AI HOT 新端点 https://aihot.news/api/v1/items?mode=all&window=24h&limit=100 ，旧域名接口不用。2027-01-02 云端试请求返回406，不承诺本机可用；如不通记录 blocked、用授权来源补查。 
+
+## V1.1 本机补充
+CODM 国服官方 B站 https://space.bilibili.com/417296980/ 已从原 WorkBuddy 任务恢复；英文 RSS https://news.smol.ai/rss.xml 、官方 https://openai.com/news/rss.xml 、https://huggingface.co/blog/feed.xml 、https://github.com/QwenLM/qwen-code/releases.atom 已实测可读取。smol 仍属发现层，需返回原来源。可按需使用 WorkBuddy 已安装 ai-daily-pro、follow-builders、daily-news-digest、agent-reach，但只读采集并核实其现有参数，禁止用旧 AI HOT /api/public 路径或附带 deliver/push 的一条龙命令。原私有图鉴另在本机 local-authority.md，勿打包上传。

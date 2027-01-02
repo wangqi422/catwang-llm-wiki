@@ -4,3 +4,9 @@
 - 生成模拟日报：双 HTML 别名字节一致、六张模拟卡、归档含历史六期与模拟第七期，Markdown、方法模板、微信简介 HTML、JSON 全部存在。仅模拟，不能发布。
 - AI HOT 实网请求返回 HTTP 406，collect 记录 blocked，0 条候选；未绕过。WorkBuddy 需独立测试网络访问并在失败时使用其他公开一手来源。
 - 浏览器实机未验：云端 Chromium 启动器存在，但二进制缺失，Playwright 未能启动。须在 WorkBuddy 可用浏览器检查桌面/390px和跳转。此包未声称完成 WorkBuddy 安装、定时任务、PNG实际截图、在线部署或群发送；现有八卡 AIGC 日报渲染由原仓库脚本负责。
+
+## V1.1 2027-01-02 Windows 实测
+- WorkBuddy 5.14.2 本机已安装 Skill，local_skills 索引记录 enabled / user_invocable。Python 3.12.10 本机结构验证及模拟渲染通过。
+- 复用现有日报微信简介设计 CSS，增加三重点、分区编号与统计；Puppeteer / Chrome 实际本地打开 1440×900、390×844，两尺寸四板块/四项导航无横向溢出，归档弹层、Esc 关闭和真实返回归档均通过。1080×1440 简介图实际截图，footerBottom=1402、1 Hero+2 次级、4 统计，肉眼确认模拟预览。真实每日数据仍须每期验收。
+- AI HOT 本机 HTTP 406 已记录；OpenAI 官方新闻、Hugging Face Blog、Qwen Code Releases、smol.ai RSS 四路只读测试成功，实际返回五条候选元数据，尚未作新闻事实核查，不能作为五条已发布。未绕过访问控制。
+- 既有 WorkBuddy 私有图鉴权威文件已在本机单独恢复（20人 + 观察池/剔除），不在公开 ZIP 内。原定时任务 07:30 / 09:30 / 09:59 存在，未直接改活跃 SQLite、未调用真实推群。WorkBuddy 模型交互试跑仍需界面发起，不能以本地 Python 运行代替。

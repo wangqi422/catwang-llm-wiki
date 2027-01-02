@@ -30,3 +30,6 @@ Windows 命令可用 py -3。打开 preview/index.html 或新期 HTML。工作�
 - references/aigc-profile.md：不同的八条 AIGC 常规日报及原仓库接口。
 - scripts/daily.py：无需额外 Python 依赖，AI HOT 候选采集、结构校验、H5/MD/归档。X、B站、YouTube等其他来源由 WorkBuddy 的授权搜索/阅读能力提供，非全自动跨平台爬虫。采集受限时显式报告。
 - 兼容性边界：本包不含真实 webhook、账号 cookie 或 API Key；WorkBuddy 实机导入、定时执行、目标群授权和实际推送要在你的客户端验证。
+
+## V1.1 更新
+保留原四项导航，新增可独立关闭的归档浮层、真实返回首页与 ScrollSpy；微信简介继承原已确认三重点版式，生成英文/中文 HTML 别名。额外采集四路 RSS/Atom 元数据，缺源时独立核实。公开包不含私有图鉴，已在用户 WorkBuddy 本地的独立 skill 文件中补齐，可用本机授权更新。

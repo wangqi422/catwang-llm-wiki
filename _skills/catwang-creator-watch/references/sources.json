@@ -24,7 +24,8 @@
       "name": "CODM",
       "channels": [
         "https://www.youtube.com/@callofdutymobile",
-        "https://www.youtube.com/@CallofDuty"
+        "https://www.youtube.com/@CallofDuty",
+        "https://space.bilibili.com/417296980/"
       ],
       "discovery": "使命召唤手游官方 B站动态与国际服官方 X；端游频道仅品牌补充"
     }
@@ -78,7 +79,7 @@
         "url": "https://www.woshipm.com/ai/6520843.html"
       }
     ],
-    "note": "先从旧任务的实际图鉴与排除名单补齐20人。该文件只确认两位明确名单内账号，不把历史案例自动转正；不恢复剔除账号。"
+    "note": "完整图鉴由维护者既有私有权威源在本地读取，见可选 local-authority.md；公开包不外发私有清单。候选不自动转正，用户已剔除账号不再监控。"
   },
   "ai_news": {
     "aggregator": "https://aihot.news/api/v1/items?mode=all&window=24h&limit=100",
@@ -167,9 +168,36 @@
       "https://news.ycombinator.com/",
       "https://arxiv.org/",
       "https://www.reddit.com/r/MachineLearning/",
-      "https://www.reddit.com/r/LocalLLaMA/"
+      "https://www.reddit.com/r/LocalLLaMA/",
+      "https://smol.ai/"
     ],
-    "count_note": "旧文本称65；实际列名18机构+45个人=63个不同账号。保留实际名单，不补虚构。"
+    "count_note": "旧文本称65；实际列名18机构+45个人=63个不同账号。保留实际名单，不补虚构。",
+    "other_local_skills": [
+      "ai-daily-pro",
+      "follow-builders",
+      "daily-news-digest",
+      "agent-reach",
+      "aihot",
+      "aihot-official"
+    ],
+    "feeds": [
+      {
+        "name": "OpenAI 官方新闻",
+        "url": "https://openai.com/news/rss.xml"
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml"
+      },
+      {
+        "name": "Qwen Code Releases",
+        "url": "https://github.com/QwenLM/qwen-code/releases.atom"
+      },
+      {
+        "name": "smol.ai 聚合（需溯源）",
+        "url": "https://news.smol.ai/rss.xml"
+      }
+    ]
   },
   "reference_repo": "https://github.com/wangqi422/catwang-llm-wiki",
   "history_through": "2027-01-02"

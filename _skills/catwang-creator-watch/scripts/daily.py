@@ -4,6 +4,8 @@ from pathlib import Path
 from urllib.parse import urlsplit, parse_qs, urlencode, urlunsplit
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 ROOT=Path(__file__).resolve().parents[1]
 CST=dt.timezone(dt.timedelta(hours=8))
 BASE="https://wangqi422.github.io/catwang-llm-wiki/docs/creator-watch/"
@@ -95,6 +97,45 @@ def card(c):
     extra=("<p>"+esc(c.get("freshness_note",""))+"</p>") if c.get("freshness_note") else ""
     cls="news-card" if c["section"]=="news" else "card"
     return f'<article class="{cls}"><span class="tag {c["priority"].lower()}">{esc(c["priority"])}</span><span class="tag">{esc(name)} {esc(c.get("region",""))}</span><h3>{esc(c["title"])}</h3><div class="meta">{esc(c["source"])} · {esc(c["published_at"])} · {esc(c["metrics"])}<br><a href="{esc(c["url"])}" rel="noopener noreferrer">打开原帖 / 原文</a></div>{diagram(c)}<p>{esc(c["facts"])}</p>{extra}<div class="note"><b>证据边界：</b>{esc(c["evidence"])}</div>{steps}<p class="takeaway"><b>应用：</b>{esc(c["application"])}</p><div class="use">{action}</div></article>'
+
+def poster(d,title):
+    date=d["date"]; cards=d["cards"]
+    by={k:[c for c in cards if c["section"] in sections] for k,sections in [("竞品速递",("competition",)),("每日新鲜",("director","method")),("AI快讯",("news",))]}
+    def new(cs):return [c for c in cs if c["status"]=="new"]
+    def short(t,n=42):return t if len(t)<=n else t[:n-1]+"…"
+    def heading(c):return short(c["title"],36) if c["status"]=="new" else GROUPS.get(c.get("game"),"本组")+"：空期"
+    def dominant(cs):return heading(new(cs)[0]) if new(cs) else "无合格新增"
+    a,b,c=[by[k] for k in ("竞品速递","每日新鲜","AI快讯")]
+    totals=[len(new(v)) for v in (a,b,c)]
+    labels=["竞品速递","每日新鲜","AI快讯"]
+    css=(ROOT/"templates/poster.css").read_text(encoding="utf-8")
+    body=f'<main class="poster"><header><div class="kicker">Creator Watch · Daily Brief · {date}</div><div class="title-row"><h1>小柒 <span style="font-style:italic">AI 日报</span></h1><div class="dots"><i></i><i></i><i></i><i></i></div></div><p class="lead">{esc(short(title+" · "+d["conclusion"],80))}</p><div class="meta">'+''.join(f'<span>{k} {v} 条</span>' for k,v in zip(labels,totals))+'</div></header>'
+    body+=f'<section class="hero"><div class="hero-card"><div class="num">01</div><div><div class="hero-label">每日新鲜 · 博主方法</div><div class="hero-title">{esc(dominant(b))}</div><div class="hero-sub">有据可查 · 原帖直链 · 方法可复用</div></div><span class="source-tag">今日重点</span></div></section><section class="pair">'
+    for i,x,cs in [(2,"竞品速递",a),(3,"AI快讯",c)]:body+=f'<div class="pair-card"><div class="num">{i:02d}</div><div><div class="pair-label">{x}</div><div class="pair-title">{esc(dominant(cs))}</div><div class="pair-sub">{len(new(cs))} 条新增 · 一手核验</div></div></div>'
+    body+='</section><div class="category-grid">'
+    for k,cs in [(labels[0],a),(labels[1],b)]:
+        body+=f'<section class="section compact"><div class="section-label"><h2>{k} · {len(new(cs))} 条</h2><span>DAILY</span></div><div class="rows">'
+        for i,item in enumerate(cs):body+=f'<div class="row"><div class="num">{i+1:02d}</div><div class="row-title">{esc(heading(item))}</div><div class="row-tag">{esc(short(item.get("source","空期"),15))}</div></div>'
+        body+='</div></section>'
+    body+='</div><section class="section"><div class="section-label"><h2>AI快讯 · '+str(totals[2])+' 条</h2><span>AI NEWS</span></div><div class="news-grid">'
+    for i,item in enumerate(c):body+=f'<div class="news-item"><div class="num">{i+1:02d}</div><div class="row-title">{esc(heading(item))}</div></div>'
+    if not c:body+='<div class="news-item">未取得合格新增</div>'
+    body+='</div></section><div class="bottom"><section class="stats">'
+    for k,v in zip(labels,totals):body+=f'<div class="stat"><div class="stat-label">{k}</div><div class="stat-value">{v} 条</div></div>'
+    body+=f'<div class="stat"><div class="stat-label">竞品空期</div><div class="stat-value">{len(a)-totals[0]}</div></div></section><section class="tagline"><div class="tagline-main">今日招式：{esc(short(d["conclusion"],55))}</div><div class="tagline-sub">完整事实、引用与方法见 H5。</div></section><footer><span>小柒AI日报 · {date}</span><span>catwang-llm-wiki</span></footer></div></main>'
+    return f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=1080,initial-scale=1"><title>小柒AI日报 · {date} · 微信简介</title><style>{css}</style><body>{body}</body></html>'
+def archive_panel(records,current):
+    rows=""
+    for x in records:
+        if x["date"]==current:continue
+        rows+=f'<a class="archive-past" href="{esc(BASE+x["url"])}"><span class="ad">{esc(x["date"])}</span><span><strong>{esc(x["title"])}</strong><small>{esc(x["summary"])}</small></span></a>'
+    return '<div class="archive-overlay" id="archive-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-label="历史日报"><div class="archive-sheet"><div class="archive-top"><h2 class="serif">日报归档</h2><button class="archive-close" type="button">× 关闭</button></div><button class="archive-current" type="button">当前期 · 返回正文</button>'+rows+'<a href="../index.html">打开完整归档首页 →</a></div></div>'
+ARCHIVE_JS=r"""<script>(()=>{const p=document.getElementById('archive-panel'), close=p.querySelector('.archive-close'), nav=[...document.querySelectorAll('.toc a,.mobilebar nav a')];let prev;
+function show(){prev=document.activeElement;p.classList.add('open');p.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus()}
+function hide(){p.classList.remove('open');p.setAttribute('aria-hidden','true');document.body.style.overflow='';prev?.focus()}
+document.querySelectorAll('[data-archive]').forEach(b=>b.addEventListener('click',show));close.addEventListener('click',hide);p.querySelector('.archive-current').addEventListener('click',hide);p.addEventListener('click',e=>{if(e.target===p)hide()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&p.classList.contains('open'))hide();if(e.key==='Tab'&&p.classList.contains('open')){const a=[...p.querySelectorAll('a[href],button')],f=a[0],l=a[a.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}});
+const mark=id=>nav.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));nav.forEach(a=>a.addEventListener('click',()=>mark(a.hash.slice(1))));if('IntersectionObserver'in window){let r={};let o=new IntersectionObserver(es=>{es.forEach(e=>r[e.target.id]=e.isIntersecting?e.intersectionRatio:0);let id=Object.keys(r).sort((a,b)=>r[b]-r[a])[0];if(id&&r[id])mark(id)},{rootMargin:'-10% 0px -60% 0px',threshold:[0,.1,.25,.5,.75]});document.querySelectorAll('.sec[id]').forEach(x=>o.observe(x))}mark('competition')})();</script>"""
+
 def render(d,out):
     out=Path(out); date=d["date"]; target=out/date
     if target.exists(): raise ValueError("date already exists; never overwrite, compare existing report or use another staging directory")
@@ -105,7 +146,8 @@ def render(d,out):
     cards=d["cards"]; count=lambda s:sum(c["status"]=="new" and c["section"] in s for c in cards)
     title=("【模拟样例 · 非新闻】" if d["demo"] else "")+d["title"]
     head=f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小柒AI日报 {date}</title><style>{css}\nsvg{{width:100%;display:block}}.news-grid svg{{width:100%}}@media(prefers-reduced-motion:reduce){{*{{animation:none!important;scroll-behavior:auto!important}}}}</style>'
-    body=f'<body><div class="progress"></div><aside class="sidebar"><div class="side-brand serif">小柒AI日报</div><div class="side-date">{date} · Asia/Shanghai</div><nav class="toc">{nav()}</nav><a class="back" href="../index.html">← 返回归档</a></aside><div class="mobilebar"><div class="m-title serif">小柒AI日报 · {date}</div><nav>{nav()}</nav><a class="m-back" href="../index.html">← 返回归档</a></div><main class="wrap"><div class="kicker">Creator Watch · Daily Brief</div><h1 class="serif">小柒AI日报</h1><div class="date">{esc(date)} · {esc(title)}</div><div class="hero-rule"></div><p class="conclusion">竞品 {count(["competition"])} 条 · 每日新鲜 {count(["director","method"])} 条 · AI快讯 {count(["news"])} 条</p><div class="band"><h2>今日招式 · 一句话</h2><p>{esc(d["conclusion"])}</p></div>'
+    prior=read(out/"archive-data.json") if (out/"archive-data.json").exists() else read(ROOT/"references/archive-seed.json")
+    body=f'<body>{archive_panel(prior,date)}<div class="progress"></div><aside class="sidebar"><div class="side-brand serif">小柒AI日报</div><div class="side-date">{date} · Asia/Shanghai</div><nav class="toc">{nav()}</nav><button type="button" data-archive class="back">全部期数 →</button><a class="back" href="../index.html">← 返回归档</a></aside><div class="mobilebar"><div class="m-title serif">小柒AI日报 · {date}</div><nav>{nav()}</nav><button type="button" data-archive class="m-back">全部期数 →</button><a class="m-back" href="../index.html">← 返回归档</a></div><main class="wrap"><div class="kicker">Creator Watch · Daily Brief</div><h1 class="serif">小柒AI日报</h1><div class="date">{esc(date)} · {esc(title)}</div><div class="hero-rule"></div><p class="conclusion">竞品 {count(["competition"])} 条 · 每日新鲜 {count(["director","method"])} 条 · AI快讯 {count(["news"])} 条</p><div class="band"><h2>今日招式 · 一句话</h2><p>{esc(d["conclusion"])}</p></div>'
     for i,(sid,name) in enumerate(SECTIONS):
         body+=f'<section class="sec {"alt" if i in (1,3) else ""}" id="{sid}"><div class="sec-head"><span class="n serif">{i+1:02d}</span><h2>{name}</h2></div>'
         if sid=="files": body+='<div class="files"><a href="日报.md">日报 Markdown</a><br><a href="方法模板.md">方法模板</a><br><a href="微信简介.html">微信简介排版</a></div>'
@@ -114,7 +156,7 @@ def render(d,out):
             for s,heading in (("director","02A · 博主导演拆解"),("method","02B · 其他博主 AI 方法")): body+=f'<div class="subsec"><h3>{heading}</h3></div>'+"".join(card(c) for c in cards if c["section"]==s)
         else:body+='<div class="news-grid">'+"".join(card(c) for c in cards if c["section"]=="news")+'</div>' if count(["news"]) else '<p>未取得合格新增；详见采集记录。</p>'
         body+='</section>'
-    page=head+body+'<footer>来源可追溯 · 跨期去重 · 公共素材默认直链 · 群推送另授权</footer></main></body></html>'
+    page=head+body+'<footer>来源可追溯 · 跨期去重 · 公共素材默认直链 · 群推送另授权</footer></main>'+ARCHIVE_JS+'</body></html>'
     for suffix in ("daily","监控日报"):write(target/f"{date}-{suffix}.html",page)
     md=[f"# {date} {title}",d["conclusion"],"## 采集记录",str(d["scan_log"])]
     methods=[f"# {date} 方法沉淀"]
@@ -123,8 +165,8 @@ def render(d,out):
         md += [f'## {c["title"]}',f'来源：{c["url"]}（{c["source"]}；{c["published_at"]}；{c["metrics"]}）',c["facts"],"证据边界："+c["evidence"],"应用："+c["application"]]
         if c.get("method_steps"):methods += [f'## {c["title"]}',f'来源：{c["url"]}',"适用条件与证据："+c["evidence"],*[f'- {x}' for x in c["method_steps"]],"应用："+c["application"]]
     write(target/"日报.md","\n\n".join(md));write(target/"方法模板.md","\n\n".join(methods))
-    short="".join(f'<li>{esc(c["title"])}</li>' for c in cards if c["status"]=="new")
-    write(target/"微信简介.html",f'<!doctype html><meta charset="utf-8"><style>body{{margin:0;background:#F2EEDF;color:#2A241B;font:28px/1.6 sans-serif;width:1080px;min-height:1440px;padding:64px;box-sizing:border-box}}h1{{font-size:76px}}li{{margin:10px 0}}</style><h1>小柒AI日报</h1><p>{esc(date)} · {esc(title)}</p><h2>{esc(d["conclusion"])}</h2><ul>{short}</ul>')
+    poster_page=poster(d,title)
+    for name in ("微信简介.html",f"{date}-微信简介.html",f"{date}-wechat-intro.html"):write(target/name,poster_page)
     dump(target/"report.json",d)
     records=read(out/"archive-data.json") if (out/"archive-data.json").exists() else read(ROOT/"references/archive-seed.json")
     records=[x for x in records if x["date"]!=date];records.append({"date":date,"title":title,"url":f"{date}/{date}-监控日报.html","summary":d["conclusion"],"tags":["当日新期"]});records.sort(key=lambda x:x["date"],reverse=True)
@@ -136,6 +178,30 @@ def render(d,out):
         links.append(f'<a class="item" href="{esc(url)}"><div class="d">{esc(x["date"])}</div><div><h2>{esc(x["title"])}</h2><p>{esc(x["summary"])}</p><span class="open-btn">打开本期日报 →</span></div></a>')
     write(out/"index.html",f'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>{acss}</style><div class="wrap"><div class="kicker">Creator Watch · Archive</div><h1 class="serif">小柒AI日报 · 归档</h1>{"".join(links)}</div>')
     print("RENDERED (local only)",target)
+
+def feed_candidates(feed):
+    # Only title/link/date metadata; stop after 20 entries without retrieving full articles.
+    rows=[]; count=0
+    with urlopen(Request(feed["url"],headers={"User-Agent":"DailyBrief/1.0"}),timeout=10) as r:
+        for _,e in ET.iterparse(r,events=("end",)):
+            if e.tag.rsplit("}",1)[-1] not in ("entry","item"):continue
+            kids={k.tag.rsplit("}",1)[-1]:k for k in e}
+            def val(k):return ((kids[k].text or "").strip() if k in kids else "")
+            link=kids.get("link")
+            u=link.get("href") or val("link") if link is not None else ""
+            date=val("published") or val("pubDate") or val("updated")
+            try:
+                t=utc(date) if "T" in date else parsedate_to_datetime(date).astimezone(CST)
+                if dt.datetime.now(CST)-dt.timedelta(hours=24)<=t<=dt.datetime.now(CST) and u:
+                    rows.append({"title":val("title"),"url":u,"publishedAt":t.isoformat(),"source":feed["name"],"candidate_only":True})
+            except (ValueError,TypeError):pass
+            if len(rows)>=12:break
+            e.clear()
+            # Limit source scan even when all entries are stale.
+            count+=1
+            if count>=20:break
+    return rows
+
 def collect(out):
     # Read-only documented public endpoint. Stop on HTTP failure; no bypass.
     result={"source":"AI HOT","queried_at":dt.datetime.now(CST).isoformat(),"status":"ok","items":[]}
@@ -149,7 +215,21 @@ def collect(out):
             cur=data.get("page",{}).get("nextCursor") or data.get("nextCursor")
             if not cur or len(result["items"])>=100:break
     except Exception as ex:result["status"]="blocked";result["error"]=str(ex)
-    dump(out,result);print(result["status"],len(result["items"]),"candidates, not verified news")
+    result["feed_status"]=[]
+    for feed in read(ROOT/"references/sources.json")["ai_news"].get("feeds",[]):
+        try:
+            rows=feed_candidates(feed);result["items"].extend(rows);result["feed_status"].append({"name":feed["name"],"status":"ok","count":len(rows)})
+        except Exception as ex:result["feed_status"].append({"name":feed["name"],"status":"blocked","error":str(ex)})
+    unique={}
+    for item in result["items"]:
+        u=item.get("url") or item.get("sourceUrl")
+        if not u:continue
+        try:unique.setdefault(canon(u),item)
+        except ValueError:pass
+    result["items"]=list(unique.values())
+    result["aihot_status"]=result["status"]
+    if result["status"]=="blocked" and any(x["status"]=="ok" for x in result["feed_status"]):result["status"]="partial"
+    dump(out,result);print(result["status"],len(result["items"]),"candidates, not verified news",result["feed_status"])
 def main():
     p=argparse.ArgumentParser();sub=p.add_subparsers(dest="cmd",required=True)
     a=sub.add_parser("collect");a.add_argument("--out",required=True)
