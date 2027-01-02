@@ -18,7 +18,7 @@ python scripts/daily.py render --input examples/demo.json --out preview
 Windows 命令可用 py -3。打开 preview/index.html 或新期 HTML。工作区需有写权限。实际日报使用真实报告 JSON，不用 demo。
  
 ## 3. 每日固定任务
-在 WorkBuddy 项目中建立定时任务，建议每日北京时间 09:30（中国时区），任务 prompt 见 WORKBUDDY-DAILY-PROMPT.md。若旧日报同时间生成，建议 Creator Watch 在 10:00 查当天常规 AIGC；缺失则独立补扫。配置以用户实际需求为准；无需另开 ChatGPT 自动化。
+若已有定时任务，只在原项目更新相应任务，不另建重复计划。新用户按实际发布安排选择北京时间，任务 prompt 见 WORKBUDDY-DAILY-PROMPT.md。已有常规 AIGC 与 Creator Watch 时区分两个任务，缺当日稿则独立补扫。配置以用户实际需求为准；无需另开 ChatGPT 自动化。
 官方项目定时任务说明：https://wb.tencentbuddy.com/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Project
 
 试跑通过后，由用户批准目标群、仓库发布范围和每日发送计划，再启用相应安全连接器。群名指定，避免原 Codex 和 WorkBuddy 同时发送。普通八卡 AIGC 与四板块 Creator Watch 是两条产品，不默认同时发送。不要将 webhook URL/key 放 GitHub。
@@ -33,3 +33,6 @@ Windows 命令可用 py -3。打开 preview/index.html 或新期 HTML。工作�
 
 ## V1.1 更新
 保留原四项导航，新增可独立关闭的归档浮层、真实返回首页与 ScrollSpy；微信简介继承原已确认三重点版式，生成英文/中文 HTML 别名。额外采集四路 RSS/Atom 元数据，缺源时独立核实。公开包不含私有图鉴，已在用户 WorkBuddy 本地的独立 skill 文件中补齐，可用本机授权更新。
+
+## V1.2 群消息标准
+新版真正上线用「小柒AI日报全新升级」钩子；平日以当天可核实的反差与实际方法收益写一段引导，1图＋1段＋1链接，仅一次群发。不因空期凑数；同日已归档的首次试跑仅补查未收录内容，不重建。
